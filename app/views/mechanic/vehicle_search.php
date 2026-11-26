@@ -98,23 +98,66 @@
                 value="<?= ($criterio ?? '') === 'placa' ? htmlspecialchars($valor ?? '') : '' ?>" required>
         </div>
         <?php require __DIR__ . '/../components/motorcycle_picker.php'; ?>
-        
 
 
-        
+
+
 
         <div class="mb-2">
             <input name="color" class="form-control" placeholder="Color">
         </div>
 
-        <div class="mb-2">
-            <input name="propietario" class="form-control" placeholder="Propietario"
-                value="<?= ($criterio ?? '') === 'propietario' ? htmlspecialchars($valor ?? '') : '' ?>" required>
+        <div class="mb-3 position-relative">
+            <label for="cliente_busqueda" class="form-label">Propietario / Cliente</label>
+
+            <input
+                type="text"
+                id="cliente_busqueda"
+                name="nuevo_cliente_nombre"
+                class="form-control"
+                placeholder="Escribe el nombre del propietario"
+                autocomplete="off"
+                required>
+
+            <input type="hidden" name="cliente_id" id="cliente_id">
+
+            <div
+                id="sugerencias_clientes"
+                class="list-group position-absolute w-100"
+                style="z-index: 1000;">
+            </div>
+
+            <small id="estado_cliente" class="form-text text-muted">
+                Selecciona un cliente existente o escribe el nombre de uno nuevo.
+            </small>
         </div>
 
         <div class="mb-2">
-            <input name="telefono" class="form-control" placeholder="Teléfono" maxlength="20">
+            <label for="nuevo_cliente_telefono" class="form-label">
+                Teléfono del cliente (opcional)
+            </label>
+            <input
+                type="text"
+                name="nuevo_cliente_telefono"
+                id="nuevo_cliente_telefono"
+                class="form-control"
+                placeholder="Teléfono"
+                maxlength="20">
         </div>
+
+        <div class="mb-3">
+            <label for="nuevo_cliente_correo" class="form-label">
+                Correo electrónico (opcional)
+            </label>
+            <input
+                type="email"
+                name="nuevo_cliente_correo"
+                id="nuevo_cliente_correo"
+                class="form-control"
+                placeholder="Correo electrónico"
+                maxlength="150">
+        </div>
+        
         <div class="mb-2">
             <textarea name="causa" class="form-control" rows="3" placeholder="Falla reportada por el propietario"
                 required></textarea>
@@ -140,12 +183,13 @@
 </div>
 
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Selector de motocicletas
     const picker = document.getElementById('modelo_moto_id');
 
     if (picker) {
-
-        picker.addEventListener('change', function() {
-
+        picker.addEventListener('change', function () {
             const option = this.options[this.selectedIndex];
 
             document.getElementById('marca').value =
@@ -153,8 +197,106 @@
 
             document.getElementById('modelo').value =
                 option.dataset.model ?? '';
-
         });
-
     }
+
+    // Autocompletado de clientes
+    const inputCliente = document.getElementById('cliente_busqueda');
+    const clienteId = document.getElementById('cliente_id');
+    const telefono = document.getElementById('nuevo_cliente_telefono');
+    const correo = document.getElementById('nuevo_cliente_correo');
+    const sugerencias = document.getElementById('sugerencias_clientes');
+    const estado = document.getElementById('estado_cliente');
+
+    if (!inputCliente) return;
+
+    inputCliente.addEventListener('input', async function () {
+
+        // Al modificar el nombre, deja de estar seleccionado el cliente anterior
+        clienteId.value = '';
+        telefono.readOnly = false;
+        correo.readOnly = false;
+
+        sugerencias.replaceChildren();
+
+        const nombre = this.value.trim();
+
+        if (nombre.length < 2) {
+            estado.textContent =
+                'Escribe al menos dos caracteres para buscar clientes.';
+            return;
+        }
+
+        try {
+            const respuesta = await fetch(
+                'index.php?controller=mechanic&action=searchClients&nombre=' +
+                encodeURIComponent(nombre)
+            );
+
+            if (!respuesta.ok) {
+                throw new Error('Error al consultar clientes');
+            }
+
+            const clientes = await respuesta.json();
+
+            if (clientes.error) {
+                throw new Error(clientes.error);
+            }
+
+            if (clientes.length === 0) {
+                estado.textContent =
+                    'No hay coincidencias. Puedes registrar este cliente como nuevo.';
+                return;
+            }
+
+            estado.textContent = 'Selecciona el cliente correcto:';
+
+            clientes.forEach(function (cliente) {
+
+                const opcion = document.createElement('button');
+                opcion.type = 'button';
+                opcion.className = 'list-group-item list-group-item-action';
+
+                const nombre = document.createElement('strong');
+                nombre.textContent = cliente.nombre;
+
+                const datos = document.createElement('small');
+                datos.className = 'd-block text-muted';
+
+                datos.textContent =
+                    (cliente.telefono || 'Sin teléfono') +
+                    (cliente.correo ? ' · ' + cliente.correo : '');
+
+                opcion.appendChild(nombre);
+                opcion.appendChild(datos);
+
+                opcion.addEventListener('click', function () {
+
+                    inputCliente.value = cliente.nombre;
+                    clienteId.value = cliente.id;
+
+                    telefono.value = cliente.telefono || '';
+                    correo.value = cliente.correo || '';
+
+                    telefono.readOnly = true;
+                    correo.readOnly = true;
+
+                    sugerencias.replaceChildren();
+
+                    estado.textContent =
+                        'Cliente existente seleccionado.';
+
+                });
+
+                sugerencias.appendChild(opcion);
+            });
+
+        } catch (error) {
+            console.error(error);
+            estado.textContent =
+                'No fue posible consultar los clientes. Intenta nuevamente.';
+        }
+    });
+
+});
 </script>

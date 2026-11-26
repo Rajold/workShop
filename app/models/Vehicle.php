@@ -8,8 +8,8 @@ require_once __DIR__ . '/BaseModel.php';
 class Vehicle extends BaseModel
 {
     public function findByPlate(string $placa)
-{
-    $stmt = $this->db->prepare("
+    {
+        $stmt = $this->db->prepare("
         SELECT
 
             v.*,
@@ -45,12 +45,12 @@ class Vehicle extends BaseModel
         LIMIT 1
     ");
 
-    $stmt->execute([
-        ':p' => $placa
-    ]);
+        $stmt->execute([
+            ':p' => $placa
+        ]);
 
-    return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
-}
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
 
     public function findByBrand(string $marca)
     {
@@ -60,8 +60,8 @@ class Vehicle extends BaseModel
     }
     // Buscar vehículo por su ID
     public function findById(int $id): ?array
-{
-    $stmt = $this->db->prepare("
+    {
+        $stmt = $this->db->prepare("
         SELECT
 
             v.*,
@@ -97,12 +97,12 @@ class Vehicle extends BaseModel
         LIMIT 1
     ");
 
-    $stmt->execute([
-        ':id' => $id
-    ]);
+        $stmt->execute([
+            ':id' => $id
+        ]);
 
-    return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
-}
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
 
     public function create(array $data): int
     {
@@ -114,7 +114,8 @@ class Vehicle extends BaseModel
             modelo_moto_id,
             color,
             propietario,
-            telefono
+            telefono,
+            cliente_id
         ) VALUES (
             :placa,
             :marca,
@@ -122,7 +123,8 @@ class Vehicle extends BaseModel
             :modelo_moto_id,
             :color,
             :propietario,
-            :telefono
+            :telefono,
+            :cliente_id
         )
     ");
 
@@ -144,6 +146,7 @@ class Vehicle extends BaseModel
             ':propietario' => $data['propietario'] ?? null,
 
             ':telefono' => $data['telefono'] ?? null,
+            ':cliente_id' => $data['cliente_id'] ?? null,
 
         ]);
 
@@ -168,7 +171,8 @@ class Vehicle extends BaseModel
 
             propietario = :propietario,
 
-            telefono = :telefono
+            telefono = :telefono,
+            cliente_id = :cliente_id
 
         WHERE id = :id
     ");
@@ -192,14 +196,16 @@ class Vehicle extends BaseModel
 
             ':telefono' => $data['telefono'] ?? null,
 
+            ':cliente_id' => $data['cliente_id'] ?? null,
+
             ':id' => $id,
 
         ]);
     }
 
     public function updateBasicData(int $id, array $data): bool
-{
-    $stmt = $this->db->prepare("
+    {
+        $stmt = $this->db->prepare("
         UPDATE vehiculos
         SET
             placa = :placa,
@@ -209,14 +215,14 @@ class Vehicle extends BaseModel
         WHERE id = :id
     ");
 
-    return $stmt->execute([
-        ':placa'      => $data['placa'],
-        ':color'      => $data['color'] ?? null,
-        ':propietario'=> $data['propietario'] ?? null,
-        ':telefono'   => $data['telefono'] ?? null,
-        ':id'         => $id
-    ]);
-}
+        return $stmt->execute([
+            ':placa'      => $data['placa'],
+            ':color'      => $data['color'] ?? null,
+            ':propietario' => $data['propietario'] ?? null,
+            ':telefono'   => $data['telefono'] ?? null,
+            ':id'         => $id
+        ]);
+    }
 
     public function all()
     {

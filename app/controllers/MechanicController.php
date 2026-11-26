@@ -10,6 +10,7 @@ class MechanicController extends BaseController
     protected WorkSession $sessionModel;
     protected User $userModel;
     private ModeloMoto $motorcycleModel;
+    private Cliente $clienteModel;
 
     public function __construct(PDO $pdo)
     {
@@ -24,12 +25,14 @@ class MechanicController extends BaseController
         require_once __DIR__ . '/../models/CasePurchase.php';
         require_once __DIR__ . '/../models/MovimientoFinanciero.php';
         require_once __DIR__ . '/../models/CasePurchaseObligation.php';
+        require_once __DIR__ . '/../models/Cliente.php';
 
         $this->vehicleModel = new Vehicle($pdo);
         $this->caseModel = new RepairCase($pdo);
         $this->sessionModel = new WorkSession($pdo);
         $this->userModel = new User($pdo);
         $this->motorcycleModel = new ModeloMoto($pdo);
+        $this->clienteModel = new Cliente($pdo);
     }
 
     public function dashboard(): void
@@ -73,39 +76,147 @@ class MechanicController extends BaseController
     }
 
 
+    public function searchClients(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        // Verificar sesión sin redireccionar a HTML
+        if (empty($_SESSION['user_id'])) {
+            http_response_code(401);
+            echo json_encode([
+                'error' => 'Sesión no autenticada'
+            ]);
+            return;
+        }
+
+        $nombre = trim($_GET['nombre'] ?? '');
+
+        if (mb_strlen($nombre) < 2) {
+            echo json_encode([]);
+            return;
+        }
+
+        try {
+            $clientes = $this->clienteModel->searchByName($nombre);
+
+            echo json_encode(
+                $clientes,
+                JSON_UNESCAPED_UNICODE
+            );
+        } catch (Throwable $e) {
+            http_response_code(500);
+
+            echo json_encode([
+                'error' => 'Error al consultar clientes'
+            ]);
+        }
+    }
+
+
     public function saveVehicle()
     {
         $this->ensureLogged();
 
 
 
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
             $data = [
-                'placa' => trim($_POST['placa']),
-
+                'placa' => trim($_POST['placa'] ?? ''),
                 'marca' => trim($_POST['marca'] ?? ''),
-
                 'modelo' => trim($_POST['modelo'] ?? ''),
-
                 'modelo_moto_id' =>
                 !empty($_POST['modelo_moto_id'])
                     ? (int)$_POST['modelo_moto_id']
                     : null,
-
-                'color' => trim($_POST['color'] ?? ''),
-
-                'propietario' => trim($_POST['propietario'] ?? ''),
-
-                'telefono' => trim($_POST['telefono'] ?? '')
+                'color' => trim($_POST['color'] ?? '')
             ];
 
-            // Crear o actualizar vehículo
-            $existing = $this->vehicleModel->findByPlate($data['placa']);
-            $veh_id = $existing ? (int)$existing['id'] : $this->vehicleModel->create($data);
+            $clienteId = (int)($_POST['cliente_id'] ?? 0);
 
-            if ($existing) {
-                $this->vehicleModel->update($veh_id, $data);
+            $nombreCliente = trim($_POST['nuevo_cliente_nombre'] ?? '');
+            $telefonoCliente = trim($_POST['nuevo_cliente_telefono'] ?? '');
+            $correoCliente = trim($_POST['nuevo_cliente_correo'] ?? '');
+
+            if ($data['placa'] === '') {
+                http_response_code(400);
+                exit('La placa es obligatoria.');
             }
+
+            if ($clienteId <= 0 && $nombreCliente === '') {
+                http_response_code(400);
+                exit('Debes seleccionar un cliente o registrar uno nuevo.');
+            }
+
+            if (
+                $correoCliente !== '' &&
+                !filter_var($correoCliente, FILTER_VALIDATE_EMAIL)
+            ) {
+                http_response_code(400);
+                exit('El correo electrónico no tiene un formato válido.');
+            }
+
+            try {
+                $this->pdo->beginTransaction();
+
+                // Resolver el cliente
+                if ($clienteId > 0) {
+
+                    $cliente = $this->clienteModel->findById($clienteId);
+
+                    if (!$cliente) {
+                        throw new RuntimeException(
+                            'El cliente seleccionado no existe o está inactivo.'
+                        );
+                    }
+                } else {
+
+                    $clienteId = $this->clienteModel->create(
+                        $nombreCliente,
+                        $telefonoCliente !== '' ? $telefonoCliente : null,
+                        $correoCliente !== '' ? $correoCliente : null
+                    );
+
+                    $cliente = $this->clienteModel->findById($clienteId);
+
+                    if (!$cliente) {
+                        throw new RuntimeException(
+                            'No fue posible recuperar el cliente registrado.'
+                        );
+                    }
+                }
+
+                // Mantener compatibilidad con las vistas actuales
+                $data['cliente_id'] = $clienteId;
+                $data['propietario'] = $cliente['nombre'];
+                $data['telefono'] = $cliente['telefono'] ?? '';
+
+                // Crear o actualizar vehículo
+                $existing = $this->vehicleModel->findByPlate($data['placa']);
+
+                if ($existing) {
+                    $veh_id = (int)$existing['id'];
+                    $this->vehicleModel->update($veh_id, $data);
+                } else {
+                    $veh_id = $this->vehicleModel->create($data);
+                }
+
+                $this->pdo->commit();
+            } catch (Throwable $e) {
+
+                if ($this->pdo->inTransaction()) {
+                    $this->pdo->rollBack();
+                }
+
+                error_log('Error al guardar vehículo y cliente: ' . $e->getMessage());
+
+                http_response_code(500);
+                exit('No fue posible guardar el cliente y el vehículo. Revisa el registro de errores.');
+            }
+
+            // A partir de aquí continúa el código actual de apertura del caso.
+
 
             // Nueva: registrar la falla reportada en la tabla "casos"
             $causa = trim($_POST['causa'] ?? '');
