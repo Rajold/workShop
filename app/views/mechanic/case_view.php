@@ -877,16 +877,6 @@
                 </div>
 
             </div>
-            <!-- Botón para cerrar caso -->
-            <button
-                type="button"
-                class="btn btn-warning w-100 mt-3 py-2 fw-semibold"
-                data-bs-toggle="modal"
-                data-bs-target="#modalCerrarCaso">
-
-                🏁 Cerrar caso
-
-            </button>
 
 
         <?php else: ?>
@@ -952,6 +942,226 @@
 
         <?php endif; ?>
 
+
+        <details class="case-collapsible case-collapsible-advances">
+
+            <summary>
+                <span class="case-collapsible-title">
+                    <span class="case-collapsible-icon">📋</span>
+                    <span>Historial de avances</span>
+                </span>
+
+                <span class="case-collapsible-meta">
+                    <?= count($avances) ?>
+                    <?= count($avances) === 1 ? 'registro' : 'registros' ?>
+                </span>
+            </summary>
+
+            <div class="case-collapsible-body">
+                <?php require __DIR__ . '/partials/_advance_history.php'; ?>
+            </div>
+
+        </details>
+
+        <details class="case-collapsible case-collapsible-parts">
+
+            <summary>
+                <span class="case-collapsible-title">
+                    <span class="case-collapsible-icon">🔩</span>
+                    <span>Repuestos utilizados</span>
+                </span>
+
+                <span class="case-collapsible-meta">
+                    <?= count($caseParts) ?>
+                    <?= count($caseParts) === 1 ? 'artículo' : 'artículos' ?>
+                </span>
+            </summary>
+
+            <div class="case-collapsible-body">
+
+                <?php if (!empty($caseParts)): ?>
+
+                    <section class="case-parts-section mb-4">
+
+                        <div class="case-parts-heading">
+                            <div>
+                                <div class="case-parts-eyebrow">DETALLE DEL SERVICIO</div>
+                                <h5 class="case-parts-title">🔩 Repuestos utilizados</h5>
+                                <p class="case-parts-subtitle">
+                                    Piezas y materiales registrados en este caso
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table case-parts-table">
+                                <thead>
+                                    <tr>
+                                        <th>Artículo</th>
+                                        <th class="text-center">Cant.</th>
+                                        <th class="text-end">Precio unitario</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <?php foreach ($caseParts as $part): ?>
+                                        <tr>
+                                            <td>
+                                                <div class="case-part-name">
+                                                    <?= htmlspecialchars(
+                                                        $part['nombre'],
+                                                        ENT_QUOTES,
+                                                        'UTF-8'
+                                                    ) ?>
+                                                </div>
+
+                                                <div class="case-part-brand">
+                                                    <?= htmlspecialchars(
+                                                        $part['marca'] ?? '',
+                                                        ENT_QUOTES,
+                                                        'UTF-8'
+                                                    ) ?>
+                                                </div>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <span class="case-part-quantity">
+                                                    <?= htmlspecialchars(
+                                                        (string)$part['cantidad'],
+                                                        ENT_QUOTES,
+                                                        'UTF-8'
+                                                    ) ?>
+                                                </span>
+                                            </td>
+
+                                            <td class="text-end text-nowrap">
+                                                $<?= number_format(
+                                                        (float)$part['precio_unitario'],
+                                                        0,
+                                                        ',',
+                                                        '.'
+                                                    ) ?>
+                                            </td>
+
+                                            <td class="text-end text-nowrap">
+                                                <strong class="case-part-subtotal">
+                                                    $<?= number_format(
+                                                            (float)$part['subtotal'],
+                                                            0,
+                                                            ',',
+                                                            '.'
+                                                        ) ?>
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </section>
+
+                <?php else: ?>
+
+                    <div class="alert alert-warning mb-0">
+                        No hay repuestos registrados en este caso.
+                    </div>
+
+                <?php endif; ?>
+
+            </div>
+
+        </details>
+
+<?php if (!empty($casePurchases)): ?>
+
+            <details class="case-collapsible case-collapsible-purchases">
+                <summary>
+                    <span class="case-collapsible-title">
+                        <span class="case-collapsible-icon">🛒</span>
+                        <span>Compras directas</span>
+                    </span>
+                    <span class="case-collapsible-meta">
+                        <?= count($casePurchases) ?> <?= count($casePurchases) === 1 ? 'registro' : 'registros' ?>
+                    </span>
+                </summary>
+                <div class="case-collapsible-body p-0">
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-primary text-white">
+                            <strong>🛒 Compras directas</strong>
+                        </div>
+
+                        <div class="card-body p-0">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover table-sm mb-0">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Descripción</th>
+                                            <th class="text-end">Cantidad</th>
+                                            <th class="text-end">Precio unitario</th>
+                                            <th class="text-end">Subtotal</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <?php foreach ($casePurchases as $purchase): ?>
+
+                                            <tr>
+
+                                                <td>
+                                                    <?= htmlspecialchars($purchase['descripcion']) ?>
+                                                </td>
+
+                                                <td class="text-end">
+                                                    <?= number_format(
+                                                        (float)$purchase['cantidad'],
+                                                        2,
+                                                        ',',
+                                                        '.'
+                                                    ) ?>
+                                                </td>
+
+                                                <td class="text-end">
+                                                    $<?= number_format(
+                                                            (float)$purchase['precio_unitario'],
+                                                            0,
+                                                            ',',
+                                                            '.'
+                                                        ) ?>
+                                                </td>
+
+                                                <td class="text-end fw-bold">
+                                                    $<?= number_format(
+                                                            (float)$purchase['subtotal'],
+                                                            0,
+                                                            ',',
+                                                            '.'
+                                                        ) ?>
+                                                </td>
+
+                                            </tr>
+
+                                        <?php endforeach; ?>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </details>
+
+        <?php endif; ?>
 
         <?php if (!empty($caso['id'])): ?>
 
@@ -1275,94 +1485,7 @@
 
 
 
-        <?php if (!empty($casePurchases)): ?>
-
-            <details class="case-collapsible case-collapsible-purchases">
-                <summary>
-                    <span class="case-collapsible-title">
-                        <span class="case-collapsible-icon">🛒</span>
-                        <span>Compras directas</span>
-                    </span>
-                    <span class="case-collapsible-meta">
-                        <?= count($casePurchases) ?> <?= count($casePurchases) === 1 ? 'registro' : 'registros' ?>
-                    </span>
-                </summary>
-                <div class="case-collapsible-body p-0">
-                    <div class="card shadow-sm">
-
-                        <div class="card-header bg-primary text-white">
-                            <strong>🛒 Compras directas</strong>
-                        </div>
-
-                        <div class="card-body p-0">
-
-                            <div class="table-responsive">
-
-                                <table class="table table-hover table-sm mb-0">
-
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Descripción</th>
-                                            <th class="text-end">Cantidad</th>
-                                            <th class="text-end">Precio unitario</th>
-                                            <th class="text-end">Subtotal</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-
-                                        <?php foreach ($casePurchases as $purchase): ?>
-
-                                            <tr>
-
-                                                <td>
-                                                    <?= htmlspecialchars($purchase['descripcion']) ?>
-                                                </td>
-
-                                                <td class="text-end">
-                                                    <?= number_format(
-                                                        (float)$purchase['cantidad'],
-                                                        2,
-                                                        ',',
-                                                        '.'
-                                                    ) ?>
-                                                </td>
-
-                                                <td class="text-end">
-                                                    $<?= number_format(
-                                                            (float)$purchase['precio_unitario'],
-                                                            0,
-                                                            ',',
-                                                            '.'
-                                                        ) ?>
-                                                </td>
-
-                                                <td class="text-end fw-bold">
-                                                    $<?= number_format(
-                                                            (float)$purchase['subtotal'],
-                                                            0,
-                                                            ',',
-                                                            '.'
-                                                        ) ?>
-                                                </td>
-
-                                            </tr>
-
-                                        <?php endforeach; ?>
-
-                                    </tbody>
-
-                                </table>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-            </details>
-
-        <?php endif; ?>
+        
 
 
 
@@ -1661,22 +1784,21 @@
         <?php endif; ?>
 
 
-        <details class="case-collapsible case-collapsible-advances">
+        
 
-            <summary>
-                <span class="case-collapsible-title">
-                    <span class="case-collapsible-icon">📋</span>
-                    <span>Historial de avances</span>
-                </span>
-                <span class="case-collapsible-meta">Consultar registros</span>
-            </summary>
-            <div class="case-collapsible-body">
-                <?php require __DIR__ . '/partials/_advance_history.php'; ?>
-            </div>
-        </details>
+        
 
 
-
+        <?php if ($caso['estado'] === 'abierto'): ?>
+            <!-- Acción final: cerrar el caso después de revisar los registros y el balance -->
+            <button
+                type="button"
+                class="btn btn-warning w-100 mt-3 py-2 fw-semibold"
+                data-bs-toggle="modal"
+                data-bs-target="#modalCerrarCaso">
+                🏁 Cerrar caso
+            </button>
+        <?php endif; ?>
 
         <div class="modal fade" id="modalEditarAvance" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">

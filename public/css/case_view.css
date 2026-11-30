@@ -1561,3 +1561,328 @@
     }
 
 }
+
+
+/* =========================================================
+   IDENTIDAD VISUAL DE LAS SECCIONES
+   Paleta de alto contraste para uso en taller
+   ========================================================= */
+
+/* FICHA DEL VEHÍCULO - AZUL PETRÓLEO */
+.case-vehicle-header {
+    border: 1px solid #9bbbc8;
+    border-left: 7px solid #155e75;
+    background: #f0f8fa;
+}
+
+.case-vehicle-header::before {
+    background: #155e75;
+}
+
+
+/* HISTORIAL DEL VEHÍCULO - AZUL */
+.case-collapsible-history {
+    border: 1px solid #9dbce5;
+    border-left: 6px solid #2563a6;
+}
+
+.case-collapsible-history > summary {
+    background: #eaf3ff;
+}
+
+.case-collapsible-history > summary:hover {
+    background: #dceaff;
+}
+
+
+/* FICHA DEL CASO - ÍNDIGO */
+.case-data-grid {
+    padding: 12px;
+    border-left: 5px solid #4338a8;
+    border-radius: 8px;
+    background: #f1f0ff;
+}
+
+.case-data-item {
+    border-color: #c9c5ed;
+    background: #ffffff;
+}
+
+
+/* PENDIENTES - ÁMBAR */
+.case-pending-panel {
+    border: 1px solid #d9a321;
+    border-left: 7px solid #b77900;
+    background: #fff9e8;
+}
+
+.case-pending-header {
+    border-bottom-color: #e6c46b;
+    background: #ffedb5;
+}
+
+.case-pending-title {
+    color: #754800;
+}
+
+.case-pending-item {
+    border-color: #e6c46b;
+    background: #fffefa;
+}
+
+
+/* SESIÓN DE TRABAJO - VERDE */
+.case-work-panel {
+    border: 1px solid #8bc6a2;
+    border-left: 7px solid #168044;
+    background: #effaf2;
+}
+
+.case-work-header {
+    border-bottom: 2px solid #b5dfc2;
+}
+
+.case-work-title {
+    color: #14532d;
+}
+
+.case-work-actions-title {
+    color: #166534;
+}
+
+.case-work-form-title {
+    color: #166534;
+    border-bottom-color: #b5dfc2;
+}
+
+.case-work-panel .btn-success {
+    background-color: #168044;
+    border-color: #168044;
+}
+
+
+/* HISTORIAL DE AVANCES - VIOLETA */
+.case-collapsible-advances {
+    border: 1px solid #b9a5df;
+    border-left: 6px solid #7040a5;
+}
+
+.case-collapsible-advances > summary {
+    background: #f3edfc;
+}
+
+.case-collapsible-advances > summary:hover {
+    background: #e9ddfa;
+}
+
+.case-collapsible-advances .case-advance-card {
+    border-color: #cbb9e7;
+    background: #fcfaff;
+}
+
+.case-collapsible-advances .case-advance-item::before {
+    background: #7040a5;
+}
+
+
+/* REPUESTOS UTILIZADOS - TURQUESA */
+.case-parts-section {
+    border: 1px solid #83c9c4;
+    border-left: 7px solid #087f78;
+    background: #effaf9;
+}
+
+.case-parts-heading {
+    border-bottom-color: #a8dcd7;
+    background: #d9f2ef;
+}
+
+.case-parts-title {
+    color: #075e59;
+}
+
+.case-parts-count {
+    background: #bce8e3;
+    color: #075e59;
+}
+
+.case-parts-table thead th {
+    background: #e4f6f3;
+    color: #075e59 !important;
+}
+
+
+/* COMPRAS DIRECTAS - NARANJA */
+.case-collapsible-purchases {
+    border: 1px solid #e9b47e;
+    border-left: 6px solid #c46b16;
+}
+
+.case-collapsible-purchases > summary {
+    background: #fff3e6;
+}
+
+.case-collapsible-purchases > summary:hover {
+    background: #ffe7cf;
+}
+
+
+/* RESUMEN DEL SERVICIO - AZUL INTENSO */
+.case-financial-summary {
+    padding: 12px;
+    border-left: 6px solid #1d4ed8;
+    border-radius: 10px;
+    background: #edf4ff;
+}
+
+.case-financial-card {
+    border-color: #b6cbed;
+    background: #ffffff;
+}
+
+.case-financial-total {
+    border: 2px solid #2563eb;
+    background: #dceaff;
+}
+
+.case-financial-total .case-financial-value {
+    color: #1746a2;
+}
+
+
+/* INDICADOR DE SECCIÓN DESPLEGABLE */
+.case-collapsible summary {
+    transition:
+        background-color .15s ease,
+        border-color .15s ease;
+}
+
+.case-collapsible[open] > summary {
+    border-bottom: 2px solid currentColor;
+}
+
+.case-collapsible-title {
+    font-weight: 750;
+}
+
+
+/* MEJOR SEPARACIÓN ENTRE SECCIONES */
+.case-collapsible {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .045);
+}
+
+.case-work-panel,
+.case-pending-panel,
+.case-parts-section {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .07);
+}
+
+
+/* ENFOQUE VISIBLE AL NAVEGAR CON TECLADO */
+.case-collapsible summary:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: -3px;
+}
+
+
+/* =========================================================
+   CUENTA DEL CLIENTE - AZUL FINANCIERO
+   ========================================================= */
+
+.case-view .card.mt-4.border-primary {
+    overflow: hidden;
+    border: 1px solid #7da9dc !important;
+    border-left: 7px solid #174ea6 !important;
+    border-radius: 14px;
+    background: #f1f6ff;
+    box-shadow: 0 4px 14px rgba(23, 78, 166, .09);
+}
+
+.case-view .card.mt-4.border-primary > .card-header {
+    padding: 16px 20px;
+    border-bottom: 2px solid #174ea6;
+    background: #174ea6 !important;
+    color: #ffffff !important;
+}
+
+.case-view .card.mt-4.border-primary > .card-header h5 {
+    font-weight: 750;
+}
+
+.case-view .card.mt-4.border-primary > .card-body {
+    background: #f1f6ff;
+}
+
+
+/* =========================================================
+   OBLIGACIONES - ROJO SUAVE
+   ========================================================= */
+
+.case-collapsible-obligations {
+    border: 1px solid #e5a1a1;
+    border-left: 7px solid #b42332;
+    background: #fff5f5;
+    box-shadow: 0 4px 14px rgba(180, 35, 50, .08);
+}
+
+.case-collapsible-obligations > summary {
+    background: #ffe5e5;
+}
+
+.case-collapsible-obligations > summary:hover {
+    background: #ffd5d5;
+}
+
+.case-collapsible-obligations[open] > summary {
+    border-bottom: 2px solid #b42332;
+}
+
+.case-collapsible-obligations .case-collapsible-title {
+    color: #842029;
+}
+
+.case-collapsible-obligations .case-collapsible-meta {
+    color: #842029;
+}
+
+.case-collapsible-obligations .card-header {
+    background: #b42332 !important;
+    color: #ffffff !important;
+    border-bottom: 0;
+}
+
+.case-collapsible-obligations .card {
+    border-color: #edb8b8;
+}
+
+.case-collapsible-obligations .table thead th {
+    background: #fff0f0;
+    color: #842029;
+}
+
+
+/* =========================================================
+   AJUSTE GENERAL DE LAS SECCIONES
+   ========================================================= */
+
+.case-collapsible {
+    border-radius: 14px;
+}
+
+.case-collapsible > summary {
+    min-height: 68px;
+}
+
+.case-collapsible-title {
+    font-weight: 750;
+}
+
+@media (max-width: 767.98px) {
+    .case-view .card.mt-4.border-primary {
+        border-left-width: 5px !important;
+    }
+
+    .case-collapsible-obligations {
+        border-left-width: 5px;
+    }
+}
