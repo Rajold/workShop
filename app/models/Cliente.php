@@ -119,6 +119,43 @@ class Cliente extends BaseModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+
+    /**
+     * Consulta el historial de reparaciones de todos
+     * los vehículos asociados a un cliente.
+     */
+    public function getRepairHistory(int $clienteId): array
+    {
+        $stmt = $this->db->prepare("
+            SELECT
+                c.id AS caso_id,
+                c.vehiculo_id,
+                c.fecha_ingreso,
+                c.fecha_cierre,
+                c.causa,
+                c.diagnostico,
+                c.estado,
+                c.precio_cobrado,
+                c.descuento,
+                v.placa,
+                v.marca,
+                v.modelo
+            FROM casos c
+            INNER JOIN vehiculos v
+                ON v.id = c.vehiculo_id
+            WHERE v.cliente_id = :cliente_id
+            ORDER BY
+                c.fecha_ingreso DESC,
+                c.id DESC
+        ");
+
+        $stmt->execute([
+            ':cliente_id' => $clienteId
+        ]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
         /**
      * Actualiza los datos personales de un cliente.
      */

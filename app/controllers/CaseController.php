@@ -4,6 +4,7 @@ require_once __DIR__ . '/../models/Avance.php';
 require_once __DIR__ . '/../models/WorkSession.php';
 require_once __DIR__ . '/../models/CasePurchase.php';
 require_once __DIR__ . '/../models/MovimientoFinanciero.php';
+require_once __DIR__ . '/../models/MovimientoCreditoCliente.php';
 
 class CaseController
 {
@@ -12,6 +13,7 @@ class CaseController
     private Avance $avanceModel;
     private CasePurchase $casePurchaseModel;
     private MovimientoFinanciero $movimientoModel;
+    private MovimientoCreditoCliente $creditoClienteModel;
 
     public function __construct(PDO $pdo)
     {
@@ -24,6 +26,7 @@ class CaseController
         $this->avanceModel = new Avance($pdo);
         $this->casePurchaseModel = new CasePurchase($pdo);
         $this->movimientoModel = new MovimientoFinanciero($pdo);
+        $this->creditoClienteModel = new MovimientoCreditoCliente($pdo);
     }
 
     private function ensureLogged(): void
@@ -169,12 +172,18 @@ class CaseController
 
             // 2. Obtener el vehículo y comprobar que el caso siga abierto
             $stmt = $this->pdo->prepare("
-            SELECT vehiculo_id
-            FROM casos
-            WHERE id = :id
-              AND estado = 'abierto'
-            LIMIT 1
-            FOR UPDATE
+           
+SELECT
+    c.vehiculo_id,
+    v.cliente_id
+FROM casos c
+INNER JOIN vehiculos v
+    ON v.id = c.vehiculo_id
+WHERE c.id = :id
+  AND c.estado = 'abierto'
+LIMIT 1
+FOR UPDATE
+
         ");
 
             $stmt->execute([
@@ -197,6 +206,10 @@ class CaseController
             }
 
             $vehiculoId = (int) $resultado['vehiculo_id'];
+
+            $clienteId = !empty($resultado['cliente_id'])
+                ? (int) $resultado['cliente_id']
+                : null;
 
             // 3. Calcular el costo de los repuestos del inventario
             $stmt = $this->pdo->prepare("
@@ -249,11 +262,50 @@ class CaseController
 
             $totalAbonado = (float) $stmt->fetchColumn();
 
-            if ($totalAbonado > $ingresoReal) {
+            // 7. Calcular el excedente de los anticipos
+            $excedente = max(0, round($totalAbonado - $ingresoReal, 2));
+
+            $devolucion = 0.0;
+            $creditoGenerado = 0.0;
+
+            // Los vehículos históricos sin cliente conservan la validación anterior.
+            if ($clienteId === null && $excedente > 0) {
                 throw new RuntimeException(
                     'No se puede cerrar la reparación: los anticipos recibidos '
                         . 'superan el valor neto que se va a cobrar.'
                 );
+            }
+
+            // Para vehículos asociados a clientes, exigir distribución del excedente.
+            if ($clienteId !== null && $excedente > 0) {
+                $devolucion = round(
+                    (float) ($_POST['devolucion_excedente'] ?? 0),
+                    2
+                );
+
+                $creditoGenerado = round(
+                    (float) ($_POST['credito_excedente'] ?? 0),
+                    2
+                );
+
+                if (
+                    $devolucion < 0 ||
+                    $creditoGenerado < 0 ||
+                    !is_finite($devolucion) ||
+                    !is_finite($creditoGenerado)
+                ) {
+                    throw new RuntimeException(
+                        'Los valores de devolución y crédito no son válidos.'
+                    );
+                }
+
+                if (
+                    abs(($devolucion + $creditoGenerado) - $excedente) > 0.01
+                ) {
+                    throw new RuntimeException(
+                        'La devolución y el crédito deben sumar exactamente el excedente de los anticipos.'
+                    );
+                }
             }
 
             $utilidad = $ingresoReal - $costoTotalRepuestos;
@@ -283,6 +335,68 @@ class CaseController
             if ($stmt->rowCount() !== 1) {
                 throw new RuntimeException(
                     'No se pudo cerrar el caso. Verifica si ya fue cerrado.'
+                );
+            }
+
+            // 8. Registrar la devolución del excedente, si corresponde
+            if ($devolucion > 0) {
+                $cuentaDevolucionId = (int) (
+                    $_POST['cuenta_devolucion_id'] ?? 0
+                );
+
+                if ($cuentaDevolucionId <= 0) {
+                    throw new RuntimeException(
+                        'Debes seleccionar una cuenta para registrar la devolución.'
+                    );
+                }
+
+                $this->movimientoModel->registrar(
+                    $cuentaDevolucionId,
+                    'egreso',
+                    'salida',
+                    $devolucion,
+                    'Devolución de excedente del caso #' . $caseId,
+                    $mechanicId,
+                    $caseId,
+                    'Caso #' . $caseId,
+                    null,
+                    'DEVOLUCION-EXCEDENTE-CASO-' . $caseId
+                );
+            }
+
+            // 9. Registrar el crédito generado para el cliente
+            if ($creditoGenerado > 0) {
+                if ($clienteId === null) {
+                    throw new RuntimeException(
+                        'No se puede generar crédito para un vehículo sin cliente asociado.'
+                    );
+                }
+
+                // Bloquear al cliente para sincronizar generación y aplicación de crédito
+                $stmtCliente = $this->pdo->prepare("
+    SELECT id
+    FROM clientes
+    WHERE id = :cliente_id
+    FOR UPDATE
+");
+
+                $stmtCliente->execute([
+                    ':cliente_id' => $clienteId
+                ]);
+
+                if (!$stmtCliente->fetchColumn()) {
+                    throw new RuntimeException(
+                        'No se encontró el cliente asociado al vehículo.'
+                    );
+                }
+
+                $this->creditoClienteModel->registrar(
+                    $clienteId,
+                    $caseId,
+                    'generado',
+                    $creditoGenerado,
+                    $mechanicId,
+                    'Crédito generado por excedente del caso #' . $caseId
                 );
             }
 
@@ -1372,8 +1486,25 @@ class CaseController
                     - (int) $caso['descuento']
                 ) * 100;
 
+                // Consultar el crédito aplicado anteriormente al caso
+                $stmtCredito = $this->pdo->prepare("
+    SELECT COALESCE(SUM(monto), 0)
+    FROM movimientos_credito_clientes
+    WHERE caso_id = :caso_id
+      AND tipo = 'aplicado'
+");
+
+                $stmtCredito->execute([':caso_id' => $caseId]);
+
+                $creditoAplicadoCentavos = (int) round(
+                    (float) $stmtCredito->fetchColumn() * 100
+                );
+
+                // Restar tanto los pagos en efectivo como el crédito aplicado
                 $saldoCentavos =
-                    $valorNetoCentavos - $totalPagadoCentavos;
+                    $valorNetoCentavos
+                    - $totalPagadoCentavos
+                    - $creditoAplicadoCentavos;
 
                 if ($saldoCentavos <= 0) {
                     throw new RuntimeException(
@@ -1451,6 +1582,239 @@ class CaseController
 
             error_log(
                 'Error al registrar pago del caso #'
+                    . $caseId . ': ' . $e->getMessage()
+            );
+
+            $_SESSION['error_message'] = $e->getMessage();
+
+            header(
+                'Location: index.php?controller=mechanic&action=viewCase&case_id='
+                    . $caseId . '&veh_id=' . $vehiculoId
+            );
+            exit;
+        }
+    }
+
+    public function aplicarCredito(): void
+    {
+        $this->ensureLogged();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            echo "Solicitud inválida.";
+            return;
+        }
+
+        $caseId = (int) ($_POST['caso_id'] ?? 0);
+        $usuarioId = (int) ($_SESSION['user_id'] ?? 0);
+        $montoTexto = str_replace(
+            ',',
+            '.',
+            trim($_POST['monto_credito'] ?? '')
+        );
+        $token = trim($_POST['token_credito'] ?? '');
+
+        if ($caseId <= 0 || $usuarioId <= 0) {
+            echo "Los datos de la operación no son válidos.";
+            return;
+        }
+
+        if (!preg_match('/^\d+(?:\.\d{1,2})?$/', $montoTexto)) {
+            echo "El monto del crédito no es válido.";
+            return;
+        }
+
+        $montoCentavos = (int) round((float)$montoTexto * 100);
+
+        if ($montoCentavos <= 0) {
+            echo "El monto debe ser mayor que cero.";
+            return;
+        }
+
+        if (!preg_match('/^[a-f0-9]{32}$/', $token)) {
+            echo "El identificador de la operación no es válido.";
+            return;
+        }
+
+        $vehiculoId = 0;
+
+        try {
+            $this->pdo->beginTransaction();
+
+            // Bloquear el caso y obtener su cliente
+            $stmt = $this->pdo->prepare("
+                SELECT
+                    c.id,
+                    c.vehiculo_id,
+                    c.estado,
+                    c.precio_cobrado,
+                    c.descuento,
+                    v.cliente_id
+                FROM casos c
+                INNER JOIN vehiculos v ON v.id = c.vehiculo_id
+                WHERE c.id = :caso_id
+                FOR UPDATE
+            ");
+
+            $stmt->execute([':caso_id' => $caseId]);
+            $caso = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$caso) {
+                throw new RuntimeException('La reparación no existe.');
+            }
+
+            $vehiculoId = (int)$caso['vehiculo_id'];
+            $clienteId = (int)($caso['cliente_id'] ?? 0);
+
+            if ($caso['estado'] !== 'cerrado') {
+                throw new RuntimeException(
+                    'Solo se puede aplicar crédito a reparaciones cerradas.'
+                );
+            }
+
+            if ($clienteId <= 0) {
+                throw new RuntimeException(
+                    'El vehículo no tiene un cliente asociado.'
+                );
+            }
+
+            // Comprobar si esta operación ya fue procesada
+            $stmt = $this->pdo->prepare("
+                SELECT id
+                FROM movimientos_credito_clientes
+                WHERE token_operacion = :token
+                LIMIT 1
+            ");
+
+            $stmt->execute([':token' => $token]);
+
+            if ($stmt->fetchColumn()) {
+                $this->pdo->commit();
+
+                header(
+                    'Location: index.php?controller=mechanic&action=viewCase&case_id='
+                        . $caseId . '&veh_id=' . $vehiculoId
+                );
+                exit;
+            }
+
+            // Bloquear al cliente para evitar aplicaciones simultáneas
+            $stmt = $this->pdo->prepare("
+                SELECT id
+                FROM clientes
+                WHERE id = :cliente_id
+                FOR UPDATE
+            ");
+
+            $stmt->execute([':cliente_id' => $clienteId]);
+
+            if (!$stmt->fetchColumn()) {
+                throw new RuntimeException('El cliente no existe.');
+            }
+
+            // Consultar saldo disponible del cliente en centavos
+            $stmt = $this->pdo->prepare("
+                SELECT COALESCE(
+                    SUM(
+                        CASE
+                            WHEN tipo = 'generado' THEN monto
+                            WHEN tipo = 'aplicado' THEN -monto
+                            ELSE 0
+                        END
+                    ),
+                    0
+                )
+                FROM movimientos_credito_clientes
+                WHERE cliente_id = :cliente_id
+            ");
+
+            $stmt->execute([':cliente_id' => $clienteId]);
+
+            $creditoDisponibleCentavos = (int)round(
+                (float)$stmt->fetchColumn() * 100
+            );
+
+            // Consultar crédito aplicado anteriormente a este caso
+            $stmt = $this->pdo->prepare("
+                SELECT COALESCE(SUM(monto), 0)
+                FROM movimientos_credito_clientes
+                WHERE caso_id = :caso_id
+                  AND tipo = 'aplicado'
+            ");
+
+            $stmt->execute([':caso_id' => $caseId]);
+
+            $creditoAplicadoCentavos = (int)round(
+                (float)$stmt->fetchColumn() * 100
+            );
+
+            // Consultar abonos reales en efectivo
+            $stmt = $this->pdo->prepare("
+                SELECT COALESCE(SUM(monto), 0)
+                FROM pagos_casos
+                WHERE caso_id = :caso_id
+            ");
+
+            $stmt->execute([':caso_id' => $caseId]);
+
+            $totalPagadoCentavos = (int)round(
+                (float)$stmt->fetchColumn() * 100
+            );
+
+            // Calcular saldo pendiente de la reparación
+            $valorNetoCentavos = (
+                (int)$caso['precio_cobrado']
+                - (int)$caso['descuento']
+            ) * 100;
+
+            $saldoCentavos =
+                $valorNetoCentavos
+                - $totalPagadoCentavos
+                - $creditoAplicadoCentavos;
+
+            if ($saldoCentavos <= 0) {
+                throw new RuntimeException(
+                    'Esta reparación ya está completamente cubierta.'
+                );
+            }
+
+            if ($montoCentavos > $creditoDisponibleCentavos) {
+                throw new RuntimeException(
+                    'El monto supera el crédito disponible del cliente.'
+                );
+            }
+
+            if ($montoCentavos > $saldoCentavos) {
+                throw new RuntimeException(
+                    'El monto supera el saldo pendiente de la reparación.'
+                );
+            }
+
+            // Registrar exclusivamente la aplicación del crédito
+            $this->creditoClienteModel->registrar(
+                $clienteId,
+                $caseId,
+                'aplicado',
+                $montoCentavos / 100,
+                $usuarioId,
+                'Crédito aplicado a la reparación #' . $caseId,
+                $token
+            );
+
+            $this->pdo->commit();
+
+            header(
+                'Location: index.php?controller=mechanic&action=viewCase&case_id='
+                    . $caseId . '&veh_id=' . $vehiculoId
+            );
+            exit;
+        } catch (Throwable $e) {
+
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+
+            error_log(
+                'Error al aplicar crédito al caso #'
                     . $caseId . ': ' . $e->getMessage()
             );
 

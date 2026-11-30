@@ -61,16 +61,16 @@ class RepairCase
     }
 
     public function reabrir(
-    int $casoId,
-    int $mecanicoId,
-    string $motivo,
-    ?string $comentario
-): bool {
-    try {
-        $this->pdo->beginTransaction();
+        int $casoId,
+        int $mecanicoId,
+        string $motivo,
+        ?string $comentario
+    ): bool {
+        try {
+            $this->pdo->beginTransaction();
 
-        // Obtener el caso y bloquearlo durante la operación
-        $stmt = $this->pdo->prepare("
+            // Obtener el caso y bloquearlo durante la operación
+            $stmt = $this->pdo->prepare("
             SELECT
                 id,
                 vehiculo_id,
@@ -84,22 +84,43 @@ class RepairCase
             FOR UPDATE
         ");
 
-        $stmt->execute([
-            ':id' => $casoId
-        ]);
+            $stmt->execute([
+                ':id' => $casoId
+            ]);
 
-        $caso = $stmt->fetch(PDO::FETCH_ASSOC);
+            $caso = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$caso) {
-            throw new RuntimeException('El caso no existe.');
-        }
+            if (!$caso) {
+                throw new RuntimeException('El caso no existe.');
+            }
 
-        if ($caso['estado'] !== 'cerrado') {
-            throw new RuntimeException('El caso no está cerrado.');
-        }
+            if ($caso['estado'] !== 'cerrado') {
+                throw new RuntimeException('El caso no está cerrado.');
+            }
 
-        // Verificar que la moto no tenga otro caso abierto
-        $stmt = $this->pdo->prepare("
+            // No permitir reabrir un caso que ya utilizó crédito del cliente
+            $stmt = $this->pdo->prepare("
+    SELECT COALESCE(SUM(monto), 0)
+    FROM movimientos_credito_clientes
+    WHERE caso_id = :caso_id
+      AND tipo = 'aplicado'
+");
+
+            $stmt->execute([
+                ':caso_id' => $casoId
+            ]);
+
+            $creditoAplicado = (float)$stmt->fetchColumn();
+
+            if ($creditoAplicado > 0) {
+                throw new RuntimeException(
+                    'No se puede reabrir este caso porque ya se aplicó crédito del cliente. '
+                        . 'Primero debe resolverse el movimiento de crédito.'
+                );
+            }
+
+            // Verificar que la moto no tenga otro caso abierto
+            $stmt = $this->pdo->prepare("
             SELECT id
             FROM casos
             WHERE vehiculo_id = :vehiculo_id
@@ -108,19 +129,19 @@ class RepairCase
             LIMIT 1
         ");
 
-        $stmt->execute([
-            ':vehiculo_id' => $caso['vehiculo_id'],
-            ':caso_id' => $casoId
-        ]);
+            $stmt->execute([
+                ':vehiculo_id' => $caso['vehiculo_id'],
+                ':caso_id' => $casoId
+            ]);
 
-        if ($stmt->fetch()) {
-            throw new RuntimeException(
-                'No se puede reabrir este caso porque el vehículo ya tiene otro caso abierto.'
-            );
-        }
+            if ($stmt->fetch()) {
+                throw new RuntimeException(
+                    'No se puede reabrir este caso porque el vehículo ya tiene otro caso abierto.'
+                );
+            }
 
-        // Guardar la información del cierre anterior
-        $stmt = $this->pdo->prepare("
+            // Guardar la información del cierre anterior
+            $stmt = $this->pdo->prepare("
             INSERT INTO reaperturas_caso (
                 caso_id,
                 mecanico_id,
@@ -143,19 +164,19 @@ class RepairCase
             )
         ");
 
-        $stmt->execute([
-            ':caso_id' => $casoId,
-            ':mecanico_id' => $mecanicoId,
-            ':motivo' => $motivo,
-            ':comentario' => $comentario !== '' ? $comentario : null,
-            ':precio_cobrado' => $caso['precio_cobrado'],
-            ':descuento' => $caso['descuento'],
-            ':utilidad' => $caso['utilidad'],
-            ':fecha_cierre' => $caso['fecha_cierre']
-        ]);
+            $stmt->execute([
+                ':caso_id' => $casoId,
+                ':mecanico_id' => $mecanicoId,
+                ':motivo' => $motivo,
+                ':comentario' => $comentario !== '' ? $comentario : null,
+                ':precio_cobrado' => $caso['precio_cobrado'],
+                ':descuento' => $caso['descuento'],
+                ':utilidad' => $caso['utilidad'],
+                ':fecha_cierre' => $caso['fecha_cierre']
+            ]);
 
-        // Reabrir el caso
-        $stmt = $this->pdo->prepare("
+            // Reabrir el caso
+            $stmt = $this->pdo->prepare("
             UPDATE casos
             SET
                 estado = 'abierto',
@@ -166,23 +187,22 @@ class RepairCase
             WHERE id = :id
         ");
 
-        $stmt->execute([
-            ':id' => $casoId
-        ]);
+            $stmt->execute([
+                ':id' => $casoId
+            ]);
 
-        $this->pdo->commit();
+            $this->pdo->commit();
 
-        return true;
+            return true;
+        } catch (Throwable $e) {
 
-    } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
 
-        if ($this->pdo->inTransaction()) {
-            $this->pdo->rollBack();
+            throw $e;
         }
-
-        throw $e;
     }
-}
 
     //pendiente por eliminar
     public function getHistoryByVehicleId(int $vehiculoId): array

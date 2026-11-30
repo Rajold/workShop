@@ -11,6 +11,7 @@ class MechanicController extends BaseController
     protected User $userModel;
     private ModeloMoto $motorcycleModel;
     private Cliente $clienteModel;
+    private MovimientoCreditoCliente $creditoClienteModel;
 
     public function __construct(PDO $pdo)
     {
@@ -26,6 +27,7 @@ class MechanicController extends BaseController
         require_once __DIR__ . '/../models/MovimientoFinanciero.php';
         require_once __DIR__ . '/../models/CasePurchaseObligation.php';
         require_once __DIR__ . '/../models/Cliente.php';
+        require_once __DIR__ . '/../models/MovimientoCreditoCliente.php';
 
         $this->vehicleModel = new Vehicle($pdo);
         $this->caseModel = new RepairCase($pdo);
@@ -33,6 +35,7 @@ class MechanicController extends BaseController
         $this->userModel = new User($pdo);
         $this->motorcycleModel = new ModeloMoto($pdo);
         $this->clienteModel = new Cliente($pdo);
+        $this->creditoClienteModel = new MovimientoCreditoCliente($pdo);
     }
 
     public function dashboard(): void
@@ -76,11 +79,13 @@ class MechanicController extends BaseController
     }
 
 
+
+
+
     public function searchClients(): void
     {
         header('Content-Type: application/json; charset=utf-8');
 
-        // Verificar sesión sin redireccionar a HTML
         if (empty($_SESSION['user_id'])) {
             http_response_code(401);
             echo json_encode([
@@ -104,6 +109,8 @@ class MechanicController extends BaseController
                 JSON_UNESCAPED_UNICODE
             );
         } catch (Throwable $e) {
+            error_log('Error al buscar clientes: ' . $e->getMessage());
+
             http_response_code(500);
 
             echo json_encode([
@@ -111,7 +118,6 @@ class MechanicController extends BaseController
             ]);
         }
     }
-
 
     public function saveVehicle()
     {
@@ -160,6 +166,15 @@ class MechanicController extends BaseController
             try {
                 $this->pdo->beginTransaction();
 
+                // Verificar la placa antes de crear un cliente nuevo
+                $existing = $this->vehicleModel->findByPlate($data['placa']);
+
+                if ($existing) {
+                    throw new RuntimeException(
+                        'La placa ya está registrada. Busca el vehículo existente para continuar.'
+                    );
+                }
+
                 // Resolver el cliente
                 if ($clienteId > 0) {
 
@@ -192,15 +207,8 @@ class MechanicController extends BaseController
                 $data['propietario'] = $cliente['nombre'];
                 $data['telefono'] = $cliente['telefono'] ?? '';
 
-                // Crear o actualizar vehículo
-                $existing = $this->vehicleModel->findByPlate($data['placa']);
-
-                if ($existing) {
-                    $veh_id = (int)$existing['id'];
-                    $this->vehicleModel->update($veh_id, $data);
-                } else {
-                    $veh_id = $this->vehicleModel->create($data);
-                }
+                // Crear el vehículo asociado al cliente
+                $veh_id = $this->vehicleModel->create($data);
 
                 $this->pdo->commit();
             } catch (Throwable $e) {
@@ -210,6 +218,11 @@ class MechanicController extends BaseController
                 }
 
                 error_log('Error al guardar vehículo y cliente: ' . $e->getMessage());
+
+                if ($e instanceof RuntimeException) {
+                    http_response_code(400);
+                    exit(htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
+                }
 
                 http_response_code(500);
                 exit('No fue posible guardar el cliente y el vehículo. Revisa el registro de errores.');
@@ -286,6 +299,10 @@ class MechanicController extends BaseController
         $valorNeto = null;
         $saldoPendiente = null;
         $tokenPago = null;
+
+        $creditoDisponible = 0.0;
+        $creditoAplicado = 0.0;
+        $totalCubierto = 0.0;
 
         if ($veh_id) {
             // 🚗 Obtener datos del vehículo y sus casos
@@ -488,15 +505,46 @@ class MechanicController extends BaseController
                     $totalPagado += (float)$pago['monto'];
                 }
 
+                // Consultar crédito del cliente y crédito aplicado al caso
+                $clienteId = (int)($vehicle['cliente_id'] ?? 0);
+
+                
+
+                if ($clienteId > 0) {
+
+                    // Saldo global disponible del cliente
+                    $creditoDisponible = $this->creditoClienteModel->obtenerSaldo(
+                        $clienteId
+                    );
+
+                    // Crédito aplicado específicamente a este caso
+                    $stmtCredito = $this->pdo->prepare("
+        SELECT COALESCE(SUM(monto), 0)
+        FROM movimientos_credito_clientes
+        WHERE caso_id = :caso_id
+          AND tipo = 'aplicado'
+    ");
+
+                    $stmtCredito->execute([
+                        ':caso_id' => $caseId
+                    ]);
+
+                    $creditoAplicado = (float)$stmtCredito->fetchColumn();
+                }
+
+                // Total cubierto: efectivo más crédito
+                $totalCubierto = $totalPagado + $creditoAplicado;
+
                 $valorNeto = null;
                 $saldoPendiente = null;
 
                 if ($caso['estado'] === 'cerrado') {
+
                     $valorNeto =
                         (float)$caso['precio_cobrado'] -
                         (float)$caso['descuento'];
 
-                    $saldoPendiente = $valorNeto - $totalPagado;
+                    $saldoPendiente = $valorNeto - $totalCubierto;
                 }
 
                 $tokenPago = bin2hex(random_bytes(16));
@@ -571,6 +619,9 @@ class MechanicController extends BaseController
             'valorNeto' => $valorNeto,
             'saldoPendiente' => $saldoPendiente,
             'tokenPago' => $tokenPago,
+            'creditoDisponible' => $creditoDisponible,
+            'creditoAplicado' => $creditoAplicado,
+            'totalCubierto' => $totalCubierto,
 
         ]);
     }

@@ -969,35 +969,66 @@
                 <div class="card-body">
 
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Total abonado:</strong>
+
+                        <div class="col-md-4 mb-3">
+                            <strong>Abonado en efectivo:</strong>
                             <div class="fs-5 text-success">
                                 $<?= number_format((float)$totalPagado, 0, ',', '.') ?>
                             </div>
                         </div>
 
+                        <?php if (!empty($vehicle['cliente_id'])): ?>
+
+                            <div class="col-md-4 mb-3">
+                                <strong>Crédito aplicado:</strong>
+                                <div class="fs-5 text-primary">
+                                    $<?= number_format((float)$creditoAplicado, 0, ',', '.') ?>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <strong>Crédito disponible:</strong>
+                                <div class="fs-5 text-info">
+                                    $<?= number_format((float)$creditoDisponible, 0, ',', '.') ?>
+                                </div>
+                            </div>
+
+                        <?php endif; ?>
+
                         <?php if ($casoCerrado): ?>
-                            <div class="col-md-4">
+
+                            <div class="col-md-4 mb-3">
                                 <strong>Valor neto:</strong>
                                 <div class="fs-5">
                                     $<?= number_format((float)$valorNeto, 0, ',', '.') ?>
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-md-4 mb-3">
+                                <strong>Total cubierto:</strong>
+                                <div class="fs-5 text-success">
+                                    $<?= number_format((float)$totalCubierto, 0, ',', '.') ?>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
                                 <strong>Saldo pendiente:</strong>
                                 <div class="fs-5 <?= $saldoPendiente > 0 ? 'text-danger' : 'text-success' ?>">
                                     $<?= number_format(max(0, (float)$saldoPendiente), 0, ',', '.') ?>
                                 </div>
                             </div>
+
                         <?php else: ?>
-                            <div class="col-md-8">
+
+                            <div class="col-md-8 mb-3">
                                 <strong>Estado de la cuenta:</strong>
                                 <div class="text-muted">
                                     Reparación abierta. El valor definitivo se establecerá al cerrar el caso.
                                 </div>
                             </div>
+
                         <?php endif; ?>
+
                     </div>
 
                     <hr>
@@ -1082,6 +1113,77 @@
                         <div class="alert alert-success">
                             La cuenta está completamente pagada.
                         </div>
+
+                    <?php endif; ?>
+
+                    <?php
+                    $puedeAplicarCredito =
+                        $casoCerrado
+                        && !empty($vehicle['cliente_id'])
+                        && $creditoDisponible > 0
+                        && $saldoPendiente > 0;
+
+                    $tokenCredito = bin2hex(random_bytes(16));
+                    ?>
+
+                    <?php if ($puedeAplicarCredito): ?>
+
+                        <hr>
+
+                        <h6>Aplicar crédito del cliente</h6>
+
+                        <form method="POST"
+                            action="index.php?controller=case&action=aplicarCredito">
+
+                            <input type="hidden"
+                                name="caso_id"
+                                value="<?= (int)$caso['id'] ?>">
+
+                            <input type="hidden"
+                                name="veh_id"
+                                value="<?= (int)$veh_id ?>">
+
+                            <input type="hidden"
+                                name="token_credito"
+                                value="<?= htmlspecialchars($tokenCredito, ENT_QUOTES, 'UTF-8') ?>">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Crédito disponible</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="$<?= number_format((float)$creditoDisponible, 0, ',', '.') ?>"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Saldo pendiente</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="$<?= number_format((float)$saldoPendiente, 0, ',', '.') ?>"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Monto a aplicar</label>
+                                    <input type="number"
+                                        name="monto_credito"
+                                        class="form-control"
+                                        min="0.01"
+                                        max="<?= number_format(min($creditoDisponible, $saldoPendiente), 2, '.', '') ?>"
+                                        step="0.01"
+                                        required>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">
+                                        Aplicar crédito
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
 
                     <?php endif; ?>
 
@@ -1729,6 +1831,7 @@
                             value="0">
                     </div>
 
+
                     <div class="alert alert-success">
 
                         <h5>Resultado</h5>
@@ -1740,7 +1843,96 @@
                             </strong>
                         </p>
 
+                        <p class="mb-0">
+                            Anticipos recibidos:
+                            <strong>
+                                $<?= number_format($totalPagado, 0, ',', '.') ?>
+                            </strong>
+                        </p>
+
                     </div>
+
+                    <?php if (!empty($vehicle['cliente_id'])): ?>
+
+                        <div class="border rounded p-3 mb-3">
+
+                            <h6>Distribución de excedentes</h6>
+
+                            <p class="small text-muted">
+                                Si los anticipos superan el valor neto de la reparación,
+                                distribuye el excedente entre devolución y crédito del cliente.
+                            </p>
+
+                            <div class="alert alert-warning">
+                                Excedente por distribuir:
+                                <strong id="excedenteCalculado">$0</strong>
+                                <div id="estadoDistribucion" class="small mt-1">
+                                    No hay excedente pendiente de distribuir.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Devolución al cliente
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    name="devolucion_excedente"
+                                    id="devolucion_excedente"
+                                    min="0"
+                                    step="1"
+                                    value="0">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Crédito a favor del cliente
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    name="credito_excedente"
+                                    id="credito_excedente"
+                                    min="0"
+                                    step="1"
+                                    value="0">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Cuenta desde la que se hará la devolución
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    name="cuenta_devolucion_id"
+                                    id="cuenta_devolucion_id">
+
+                                    <option value="">
+                                        Selecciona una cuenta
+                                    </option>
+
+                                    <?php foreach ($cuentasPago as $cuenta): ?>
+                                        <option value="<?= (int)$cuenta['id'] ?>">
+                                            <?= htmlspecialchars($cuenta['nombre']) ?>
+                                        </option>
+                                    <?php endforeach; ?>
+
+                                </select>
+                            </div>
+
+                            <div class="alert alert-info mb-0">
+                                <strong>Importante:</strong>
+                                la devolución más el crédito deben coincidir con el excedente.
+                            </div>
+
+                        </div>
+
+                    <?php endif; ?>
+
 
                     <p class="text-danger mb-0">
                         ¿Está seguro de cerrar este caso?
@@ -2614,6 +2806,7 @@
 
 <script>
     const costoRepuestos = <?= (float)$financial['total_repuestos_costo'] ?>;
+    const totalPagado = <?= json_encode((float)$totalPagado) ?>;
 
     const precio = document.getElementById('precio_cobrado');
     const descuento = document.getElementById('descuento');
@@ -2621,24 +2814,131 @@
     const lblTotal = document.getElementById('totalCobrado');
     const lblUtilidad = document.getElementById('utilidad');
 
+    const devolucion = document.getElementById('devolucion_excedente');
+    const credito = document.getElementById('credito_excedente');
+    const cuentaDevolucion = document.getElementById('cuenta_devolucion_id');
+
+    const lblExcedente = document.getElementById('excedenteCalculado');
+    const estadoDistribucion = document.getElementById('estadoDistribucion');
+
+    const formatoMoneda = valor =>
+        '$' + valor.toLocaleString('es-CO');
+
     function actualizarResumen() {
 
-        const p = parseFloat(precio.value) || 0;
-        const d = parseFloat(descuento.value) || 0;
+        const p = Math.max(0, parseFloat(precio.value) || 0);
+        const d = Math.max(0, parseFloat(descuento.value) || 0);
 
         const total = Math.max(0, p - d);
-
         const utilidad = total - costoRepuestos;
 
-        lblTotal.textContent =
-            '$' + total.toLocaleString('es-CO');
+        const excedente = Math.max(0, totalPagado - total);
 
-        lblUtilidad.textContent =
-            '$' + utilidad.toLocaleString('es-CO');
+        lblTotal.textContent = formatoMoneda(total);
+
+        if (lblUtilidad) {
+            lblUtilidad.textContent = formatoMoneda(utilidad);
+        }
+
+        if (lblExcedente && devolucion && credito) {
+
+            lblExcedente.textContent = formatoMoneda(excedente);
+
+            const montoDevolucion = Math.max(
+                0,
+                parseFloat(devolucion.value) || 0
+            );
+
+            const montoCredito = Math.max(
+                0,
+                parseFloat(credito.value) || 0
+            );
+
+            const distribuido = montoDevolucion + montoCredito;
+            const diferencia = Math.round((excedente - distribuido) * 100) / 100;
+
+            if (excedente === 0) {
+
+                estadoDistribucion.textContent =
+                    'No hay excedente pendiente de distribuir.';
+
+                estadoDistribucion.className = 'small mt-1 text-muted';
+
+            } else if (Math.abs(diferencia) < 0.01) {
+
+                estadoDistribucion.textContent =
+                    'Distribución completa.';
+
+                estadoDistribucion.className = 'small mt-1 text-success';
+
+            } else if (diferencia > 0) {
+
+                estadoDistribucion.textContent =
+                    'Faltan por distribuir ' + formatoMoneda(diferencia);
+
+                estadoDistribucion.className = 'small mt-1 text-danger';
+
+            } else {
+
+                estadoDistribucion.textContent =
+                    'Hay un exceso de ' + formatoMoneda(Math.abs(diferencia));
+
+                estadoDistribucion.className = 'small mt-1 text-danger';
+            }
+        }
     }
 
     precio.addEventListener('input', actualizarResumen);
     descuento.addEventListener('input', actualizarResumen);
+
+    if (devolucion) {
+        devolucion.addEventListener('input', actualizarResumen);
+    }
+
+
+    if (credito) {
+        credito.addEventListener('input', actualizarResumen);
+    }
+
+    const formularioCierre = document.querySelector(
+        '#modalCerrarCaso form'
+    );
+
+    if (formularioCierre) {
+        formularioCierre.addEventListener('submit', function(event) {
+
+            const p = Math.max(0, parseFloat(precio.value) || 0);
+            const d = Math.max(0, parseFloat(descuento.value) || 0);
+
+            const excedente = Math.max(0, totalPagado - (p - d));
+
+            const montoDevolucion = devolucion ?
+                Math.max(0, parseFloat(devolucion.value) || 0) :
+                0;
+
+            const montoCredito = credito ?
+                Math.max(0, parseFloat(credito.value) || 0) :
+                0;
+
+            if (excedente > 0) {
+
+                const distribuido = montoDevolucion + montoCredito;
+
+                if (Math.abs(distribuido - excedente) > 0.01) {
+                    event.preventDefault();
+                    alert('La devolución y el crédito deben sumar exactamente el excedente.');
+                    return;
+                }
+
+                if (montoDevolucion > 0 && cuentaDevolucion && !cuentaDevolucion.value) {
+                    event.preventDefault();
+                    alert('Selecciona la cuenta desde la que se hará la devolución.');
+                    cuentaDevolucion.focus();
+                    return;
+                }
+            }
+        });
+    }
 
     actualizarResumen();
 </script>

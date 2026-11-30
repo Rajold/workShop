@@ -3,12 +3,16 @@
 class ClienteController extends BaseController
 {
     private Cliente $clienteModel;
+    private MovimientoCreditoCliente $creditoClienteModel;
 
     public function __construct(PDO $pdo)
     {
         parent::__construct($pdo);
 
         $this->clienteModel = new Cliente($pdo);
+        require_once __DIR__ . '/../models/MovimientoCreditoCliente.php';
+
+        $this->creditoClienteModel = new MovimientoCreditoCliente($pdo);
     }
 
     /**
@@ -58,11 +62,17 @@ class ClienteController extends BaseController
         }
 
         $vehiculos = $this->clienteModel->getVehicles($id);
+        $historial = $this->clienteModel->getRepairHistory($id);
+        $historialCredito = $this->creditoClienteModel->obtenerHistorial($id);
+        $saldoCredito = $this->creditoClienteModel->obtenerSaldo($id);
 
         $this->render('clients/show', [
             'title' => 'Ficha del cliente',
             'cliente' => $cliente,
-            'vehiculos' => $vehiculos
+            'vehiculos' => $vehiculos,
+            'historial' => $historial,
+            'historialCredito' => $historialCredito,
+            'saldoCredito' => $saldoCredito
         ]);
     }
 
@@ -143,5 +153,4 @@ class ClienteController extends BaseController
             'index.php?controller=cliente&action=edit&id=' . $id
         );
     }
-
 }

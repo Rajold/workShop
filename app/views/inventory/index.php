@@ -215,6 +215,7 @@
     <?php if (empty($parts)): ?>
 
         <div class="inventory-empty">
+ Template name
 
             <div class="inventory-empty-icon">
                 <i class="bi bi-search"></i>

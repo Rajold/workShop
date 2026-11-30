@@ -1,121 +1,77 @@
-Una estructura sencilla podría ser:
+CREATE TABLE clientes (
+id INT(11) NOT NULL AUTO_INCREMENT,
+nombre VARCHAR(200) NOT NULL,
+telefono VARCHAR(20) DEFAULT NULL,
+correo VARCHAR(150) DEFAULT NULL,
+observaciones TEXT DEFAULT NULL,
+estado ENUM('activo', 'inactivo') NOT NULL DEFAULT 'activo',
+fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+fecha_actualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+ON UPDATE CURRENT_TIMESTAMP,
 
-CCC-TTT-EEE-MMM
+PRIMARY KEY (id),
+KEY idx_clientes_nombre (nombre),
+KEY idx_clientes_telefono (telefono)
 
-Donde:
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
 
-CCC = Categoría (3 letras)
-TTT = Tipo o función (3 letras)
-EEE = Especificación (2-4 caracteres)
-MMM = Número consecutivo o variante
-Ejemplos de categorías
-Categoría	Código
-Bombillos	BOM
-Guayas	GUA
-Bujías	BUJ
-Relays	REL
-Bobinas	BOB
-Llantas	LLA
-Baterías	BAT
-Tornillos	TOR
-Bandas de freno	BDF
-Pastillas de freno	PDF
-Empaquetaduras	EMP
-Retenedores	RET
-Rodamientos	ROD
-Bombillos
 
-Aquí el segundo bloque identifica el uso.
 
-Artículo	Código
-Bombillo LED	BOM-LED-001
-Bombillo Stop	BOM-STP-001
-Bombillo Direccional	BOM-DIR-001
-Bombillo Faro Principal	BOM-FAR-001
-Bombillo Tablero	BOM-TAB-001
-Bombillo Posición	BOM-POS-001
+ALTER TABLE vehiculos
+ADD COLUMN cliente_id INT(11) DEFAULT NULL AFTER telefono,
+ADD INDEX idx_vehiculos_cliente (cliente_id),
+ADD CONSTRAINT fk_vehiculos_cliente
+FOREIGN KEY (cliente_id)
+REFERENCES clientes(id)
+ON UPDATE CASCADE
+ON DELETE RESTRICT;
 
-Si hay diferentes voltajes:
+CREATE TABLE movimientos_credito_clientes (
+id BIGINT NOT NULL AUTO_INCREMENT,
+cliente_id INT(11) NOT NULL,
+caso_id INT(11) NOT NULL,
+tipo ENUM('generado', 'aplicado') NOT NULL,
+monto DECIMAL(14,2) NOT NULL,
+descripcion VARCHAR(255) DEFAULT NULL,
+registrado_por INT(11) NOT NULL,
+fecha DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-BOM-FAR-12V-001
-BOM-FAR-24V-001
+PRIMARY KEY (id),
 
-O diferentes referencias:
+INDEX idx_credito_cliente (cliente_id),
+INDEX idx_credito_caso (caso_id),
+INDEX idx_credito_usuario (registrado_por),
 
-BOM-FAR-H4-001
-BOM-FAR-H7-001
-Guayas
-Artículo	Código
-Guaya de freno	GUA-FRE-001
-Guaya de embrague	GUA-EMB-001
-Guaya acelerador	GUA-ACE-001
-Guaya velocímetro	GUA-VEL-001
-Guaya choke	GUA-CHO-001
-Bujías
+CONSTRAINT fk_credito_cliente
+FOREIGN KEY (cliente_id)
+REFERENCES clientes(id)
+ON UPDATE CASCADE
+ON DELETE RESTRICT,
 
-Puedes usar la referencia.
+CONSTRAINT fk_credito_caso
+FOREIGN KEY (caso_id)
+REFERENCES casos(id)
+ON UPDATE CASCADE
+ON DELETE RESTRICT,
 
-BUJ-CR7HSA
-BUJ-D8EA
-BUJ-BPR6ES
-Relays
-REL-12V-30A
-REL-12V-40A
-REL-24V-40A
-Bobinas
-BOB-125-001
-BOB-150-001
-BOB-GEN-001
-Rodamientos
+CONSTRAINT fk_credito_usuario
+FOREIGN KEY (registrado_por)
+REFERENCES usuarios(id)
+ON UPDATE CASCADE
+ON DELETE RESTRICT,
 
-Lo mejor es usar directamente el número del fabricante.
+CONSTRAINT chk_credito_monto
+CHECK (monto > 0)
 
-ROD-6201
-ROD-6202
-ROD-6305
-Retenedores
-RET-20X35X7
-RET-25X40X8
-Tornillos
-TOR-M6X20
-TOR-M8X25
-TOR-M10X40
-Llantas
-LLA-90/90-18
-LLA-100/80-17
-LLA-120/70-17
-Baterías
-BAT-YTX7A
-BAT-12N7
-BAT-12V9AH
-Si manejas varias marcas
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
 
-Puedes agregar la marca al final.
 
-Ejemplos:
 
-BOM-FAR-H4-PHI (Philips)
-BOM-FAR-H4-OSR (Osram)
-BAT-YTX7A-MOT (Motobatt)
-ROD-6202-NSK
-ROD-6202-KOY
-Mi recomendación
 
-Evitaría usar códigos totalmente numéricos como 00012458, porque obligan a consultar una lista cada vez.
-
-En un taller de motos funciona muy bien un código del estilo:
-
-Categoría – Función – Medida/Referencia – Marca (opcional)
-
-Por ejemplo:
-
-BOM-FAR-H4
-BOM-DIR-12V
-GUA-FRE-AKT125
-GUA-EMB-CG150
-BAT-YTX7A
-TOR-M8X25
-ROD-6202
-RET-20X35X7
-PDF-PUL180
-BDF-CG125
+ALTER TABLE movimientos_credito_clientes
+ADD COLUMN token_operacion CHAR(32) DEFAULT NULL,
+ADD UNIQUE KEY uq_credito_token (token_operacion);
