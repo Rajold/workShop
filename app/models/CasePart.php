@@ -186,4 +186,52 @@ public function getUtilidadByCase(int $caseId): float
 
     return (float)$stmt->fetchColumn();
 }
+
+    /**
+     * Actualiza cantidad y precio de venta de un repuesto asociado a un caso.
+     */
+    public function updateForCase(
+        int $id,
+        int $caseId,
+        float $cantidad,
+        float $precioUnitario
+    ): bool {
+        $subtotal = round($cantidad * $precioUnitario, 2);
+
+        $stmt = $this->db->prepare("
+            UPDATE caso_repuestos
+            SET
+                cantidad = :cantidad,
+                precio_unitario = :precio_unitario,
+                subtotal = :subtotal
+            WHERE id = :id
+              AND caso_id = :caso_id
+        ");
+
+        return $stmt->execute([
+            ':cantidad' => $cantidad,
+            ':precio_unitario' => $precioUnitario,
+            ':subtotal' => $subtotal,
+            ':id' => $id,
+            ':caso_id' => $caseId
+        ]);
+    }
+
+    /**
+     * Elimina un repuesto únicamente del caso al que pertenece.
+     * La devolución al inventario se realiza desde InventoryService.
+     */
+    public function deleteForCase(int $id, int $caseId): bool
+    {
+        $stmt = $this->db->prepare("
+            DELETE FROM caso_repuestos
+            WHERE id = :id
+              AND caso_id = :caso_id
+        ");
+
+        return $stmt->execute([
+            ':id' => $id,
+            ':caso_id' => $caseId
+        ]);
+    }
 }

@@ -432,6 +432,14 @@ class MechanicController extends BaseController
                 $casePurchases = $casePurchaseModel->findByCase(
                     (int)$caso['id']
                 );
+                // Cargar las fuentes de financiación y los pagos de cada compra.
+                foreach ($casePurchases as &$purchase) {
+                    $purchase['financiaciones'] =
+                        $casePurchaseModel->getFinancingByPurchase(
+                            (int)$purchase['id']
+                        );
+                }
+                unset($purchase);
                 $caseObligations = $obligationModel->findByCase(
                     (int)$caso['id']
                 );
@@ -508,7 +516,7 @@ class MechanicController extends BaseController
                 // Consultar crédito del cliente y crédito aplicado al caso
                 $clienteId = (int)($vehicle['cliente_id'] ?? 0);
 
-                
+
 
                 if ($clienteId > 0) {
 

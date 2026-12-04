@@ -742,6 +742,7 @@
                         </a>
 
                         <button
+                            id="btnGuardarCompra"
                             type="button"
                             class="btn btn-outline-primary"
                             data-bs-toggle="modal"
@@ -979,6 +980,14 @@
 
             <div class="case-collapsible-body">
 
+                <?php
+                $puedeGestionarRepuestos =
+                    ($caso['estado'] ?? '') === 'abierto'
+                    && (
+                        (int)($caso['mecanico_id'] ?? 0) === (int)($_SESSION['user_id'] ?? 0)
+                        || ($_SESSION['user_role'] ?? '') === 'admin'
+                    );
+                ?>
                 <?php if (!empty($caseParts)): ?>
 
                     <section class="case-parts-section mb-4">
@@ -1001,6 +1010,9 @@
                                         <th class="text-center">Cant.</th>
                                         <th class="text-end">Precio unitario</th>
                                         <th class="text-end">Subtotal</th>
+                                        <?php if ($puedeGestionarRepuestos): ?>
+                                            <th class="text-center">Acciones</th>
+                                        <?php endif; ?>
                                     </tr>
                                 </thead>
 
@@ -1054,6 +1066,78 @@
                                                         ) ?>
                                                 </strong>
                                             </td>
+                                            <?php if ($puedeGestionarRepuestos): ?>
+                                                <td class="text-center text-nowrap">
+
+                                                    <form
+                                                        method="POST"
+                                                        action="index.php?controller=inventory&action=updateCasePart"
+                                                        class="d-inline-flex align-items-center gap-1 mb-1">
+                                                        <input
+                                                            type="hidden"
+                                                            name="case_id"
+                                                            value="<?= (int)$caso['id'] ?>">
+
+                                                        <input
+                                                            type="hidden"
+                                                            name="case_part_id"
+                                                            value="<?= (int)$part['id'] ?>">
+
+                                                        <input
+                                                            type="number"
+                                                            name="cantidad"
+                                                            class="form-control form-control-sm"
+                                                            style="width: 75px;"
+                                                            min="0.01"
+                                                            step="0.01"
+                                                            value="<?= htmlspecialchars((string)$part['cantidad'], ENT_QUOTES, 'UTF-8') ?>"
+                                                            title="Cantidad"
+                                                            required>
+
+                                                        <input
+                                                            type="number"
+                                                            name="precio_venta"
+                                                            class="form-control form-control-sm"
+                                                            style="width: 105px;"
+                                                            min="0"
+                                                            step="0.01"
+                                                            value="<?= htmlspecialchars((string)$part['precio_unitario'], ENT_QUOTES, 'UTF-8') ?>"
+                                                            title="Precio unitario"
+                                                            required>
+
+                                                        <button
+                                                            type="submit"
+                                                            class="btn btn-sm btn-outline-primary"
+                                                            title="Guardar cambios">
+                                                            💾
+                                                        </button>
+                                                    </form>
+
+                                                    <form
+                                                        method="POST"
+                                                        action="index.php?controller=inventory&action=deleteCasePart"
+                                                        class="d-inline"
+                                                        onsubmit="return confirm('¿Eliminar este repuesto del caso y devolver la cantidad al inventario?');">
+                                                        <input
+                                                            type="hidden"
+                                                            name="case_id"
+                                                            value="<?= (int)$caso['id'] ?>">
+
+                                                        <input
+                                                            type="hidden"
+                                                            name="case_part_id"
+                                                            value="<?= (int)$part['id'] ?>">
+
+                                                        <button
+                                                            type="submit"
+                                                            class="btn btn-sm btn-outline-danger"
+                                                            title="Eliminar repuesto">
+                                                            🗑
+                                                        </button>
+                                                    </form>
+
+                                                </td>
+                                            <?php endif; ?>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
@@ -1074,94 +1158,234 @@
 
         </details>
 
-<?php if (!empty($casePurchases)): ?>
 
-            <details class="case-collapsible case-collapsible-purchases">
-                <summary>
-                    <span class="case-collapsible-title">
-                        <span class="case-collapsible-icon">🛒</span>
-                        <span>Compras directas</span>
-                    </span>
-                    <span class="case-collapsible-meta">
-                        <?= count($casePurchases) ?> <?= count($casePurchases) === 1 ? 'registro' : 'registros' ?>
-                    </span>
-                </summary>
-                <div class="case-collapsible-body p-0">
-                    <div class="card shadow-sm">
+        <?php
+        $puedeGestionarCompras =
+            ($caso['estado'] ?? '') === 'abierto'
+            && (
+                (int)($caso['mecanico_id'] ?? 0) ===
+                (int)($_SESSION['user_id'] ?? 0)
+                || ($_SESSION['user_role'] ?? '') === 'admin'
+            );
+        ?>
 
-                        <div class="card-header bg-primary text-white">
-                            <strong>🛒 Compras directas</strong>
-                        </div>
+        <details class="case-collapsible case-collapsible-purchases">
+            <summary>
+                <span class="case-collapsible-title">
+                    <span class="case-collapsible-icon">🛒</span>
+                    <span>Compras directas</span>
+                </span>
+                <span class="case-collapsible-meta">
+                    <?= count($casePurchases ?? []) ?>
+                    <?= count($casePurchases ?? []) === 1 ? 'registro' : 'registros' ?>
+                </span>
+            </summary>
 
-                        <div class="card-body p-0">
+            <div class="case-collapsible-body p-0">
+                <div class="card shadow-sm">
 
-                            <div class="table-responsive">
+                    <div class="card-header bg-primary text-white">
+                        <strong>🛒 Compras directas</strong>
+                    </div>
 
-                                <table class="table table-hover table-sm mb-0">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
 
-                                    <thead class="table-light">
+                            <table class="table table-hover table-sm mb-0">
+
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Descripción</th>
+                                        <th>Proveedor</th>
+                                        <th class="text-end">Cantidad</th>
+                                        <th class="text-end">Precio unitario</th>
+                                        <th class="text-end">Subtotal</th>
+
+                                        <?php if ($puedeGestionarCompras): ?>
+                                            <th class="text-center">Acciones</th>
+                                        <?php endif; ?>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <?php if (empty($casePurchases)): ?>
+
                                         <tr>
-                                            <th>Descripción</th>
-                                            <th class="text-end">Cantidad</th>
-                                            <th class="text-end">Precio unitario</th>
-                                            <th class="text-end">Subtotal</th>
+                                            <td
+                                                colspan="<?= $puedeGestionarCompras ? 6 : 5 ?>"
+                                                class="text-center text-muted py-3">
+                                                No hay compras directas registradas
+                                                en este caso.
+                                            </td>
                                         </tr>
-                                    </thead>
 
-                                    <tbody>
+                                    <?php else: ?>
 
                                         <?php foreach ($casePurchases as $purchase): ?>
 
                                             <tr>
 
-                                                <td>
-                                                    <?= htmlspecialchars($purchase['descripcion']) ?>
-                                                </td>
+                                                <?php if ($puedeGestionarCompras): ?>
 
-                                                <td class="text-end">
-                                                    <?= number_format(
-                                                        (float)$purchase['cantidad'],
-                                                        2,
-                                                        ',',
-                                                        '.'
-                                                    ) ?>
-                                                </td>
+                                                    <td colspan="5">
 
-                                                <td class="text-end">
-                                                    $<?= number_format(
-                                                            (float)$purchase['precio_unitario'],
-                                                            0,
-                                                            ',',
-                                                            '.'
-                                                        ) ?>
-                                                </td>
+                                                        <div class="d-flex flex-wrap align-items-center gap-2">
 
-                                                <td class="text-end fw-bold">
-                                                    $<?= number_format(
-                                                            (float)$purchase['subtotal'],
-                                                            0,
-                                                            ',',
-                                                            '.'
-                                                        ) ?>
-                                                </td>
+                                                            <div class="flex-grow-1">
+
+                                                                <strong>
+                                                                    <?= htmlspecialchars(
+                                                                        $purchase['descripcion'] ?? '',
+                                                                        ENT_QUOTES,
+                                                                        'UTF-8'
+                                                                    ) ?>
+                                                                </strong>
+
+                                                                <div class="small text-muted">
+
+                                                                    Proveedor:
+                                                                    <?= htmlspecialchars(
+                                                                        $purchase['proveedor'] ?? 'No especificado',
+                                                                        ENT_QUOTES,
+                                                                        'UTF-8'
+                                                                    ) ?>
+
+                                                                    <span class="mx-2">|</span>
+
+                                                                    Cantidad:
+                                                                    <?= number_format(
+                                                                        (float)$purchase['cantidad'],
+                                                                        2,
+                                                                        ',',
+                                                                        '.'
+                                                                    ) ?>
+
+                                                                    <span class="mx-2">|</span>
+
+                                                                    Precio unitario:
+                                                                    $<?= number_format(
+                                                                            (float)$purchase['precio_unitario'],
+                                                                            0,
+                                                                            ',',
+                                                                            '.'
+                                                                        ) ?>
+
+                                                                    <span class="mx-2">|</span>
+
+                                                                    Subtotal:
+                                                                    <strong>
+                                                                        $<?= number_format(
+                                                                                (float)$purchase['subtotal'],
+                                                                                0,
+                                                                                ',',
+                                                                                '.'
+                                                                            ) ?>
+                                                                    </strong>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-sm btn-outline-primary btn-editar-compra"
+                                                                data-compra-id="<?= (int)$purchase['id'] ?>"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#modalCompraDirecta"
+                                                                title="Editar compra">
+
+                                                                <i class="bi bi-pencil-square"></i>
+                                                                Editar
+
+                                                            </button>
+
+                                                        </div>
+
+                                                    </td>
+
+                                                    <td class="text-center">
+
+                                                        <?php if ((int)($purchase['total_financiaciones'] ?? 0) === 0): ?>
+
+                                                            <form
+                                                                method="POST"
+                                                                action="index.php?controller=case&action=deleteCompraDirecta"
+                                                                onsubmit="return confirm('¿Eliminar esta compra directa? Esta acción no se puede deshacer.');">
+
+                                                                <input
+                                                                    type="hidden"
+                                                                    name="caso_id"
+                                                                    value="<?= (int)$caso['id'] ?>">
+
+                                                                <input
+                                                                    type="hidden"
+                                                                    name="compra_id"
+                                                                    value="<?= (int)$purchase['id'] ?>">
+
+                                                                <button
+                                                                    type="submit"
+                                                                    class="btn btn-sm btn-outline-danger"
+                                                                    title="Eliminar compra">
+                                                                    🗑
+                                                                </button>
+
+                                                            </form>
+
+                                                        <?php else: ?>
+
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-sm btn-outline-secondary"
+                                                                disabled
+                                                                title="No se puede eliminar: tiene financiación registrada">
+                                                                🔒
+                                                            </button>
+
+                                                        <?php endif; ?>
+
+                                                    </td>
+
+                                                <?php else: ?>
+
+                                                    <td>
+                                                        <?= htmlspecialchars($purchase['descripcion'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                                    </td>
+
+                                                    <td>
+                                                        <?= htmlspecialchars($purchase['proveedor'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                                    </td>
+
+                                                    <td class="text-end">
+                                                        <?= number_format((float)$purchase['cantidad'], 2, ',', '.') ?>
+                                                    </td>
+
+                                                    <td class="text-end">
+                                                        $<?= number_format((float)$purchase['precio_unitario'], 0, ',', '.') ?>
+                                                    </td>
+
+                                                    <td class="text-end fw-bold">
+                                                        $<?= number_format((float)$purchase['subtotal'], 0, ',', '.') ?>
+                                                    </td>
+
+                                                <?php endif; ?>
 
                                             </tr>
 
                                         <?php endforeach; ?>
 
-                                    </tbody>
+                                    <?php endif; ?>
 
-                                </table>
+                                </tbody>
 
-                            </div>
+                            </table>
 
                         </div>
-
                     </div>
                 </div>
-            </details>
+            </div>
+        </details>
 
-        <?php endif; ?>
 
         <?php if (!empty($caso['id'])): ?>
 
@@ -1485,7 +1709,7 @@
 
 
 
-        
+
 
 
 
@@ -1784,9 +2008,9 @@
         <?php endif; ?>
 
 
-        
 
-        
+
+
 
 
         <?php if ($caso['estado'] === 'abierto'): ?>
@@ -2331,6 +2555,19 @@
 
 </div>
 
+<script type="application/json" id="datosComprasDirectas">
+    <?=
+    json_encode(
+        $casePurchases,
+        JSON_HEX_TAG |
+            JSON_HEX_APOS |
+            JSON_HEX_QUOT |
+            JSON_HEX_AMP |
+            JSON_UNESCAPED_UNICODE
+    )
+    ?>
+</script>
+
 <!-- Modal registrar compra directa -->
 <div
     class="modal fade"
@@ -2343,19 +2580,11 @@
 
         <div class="modal-content">
 
-            <form
-                method="post"
-                action="index.php?controller=case&action=registrarCompraDirecta">
+            <form method="post" action="index.php?controller=case&action=registrarCompraDirecta">
 
                 <div class="modal-header bg-primary text-white">
 
-                    <h5
-                        class="modal-title"
-                        id="modalCompraDirectaLabel">
-
-                        🛒 Registrar compra directa
-
-                    </h5>
+                    <span id="tituloModalCompra">Registrar compra directa</span>
 
                     <button
                         type="button"
@@ -2371,6 +2600,12 @@
                         type="hidden"
                         name="caso_id"
                         value="<?= $caso['id'] ?>">
+
+                    <input
+                        type="hidden"
+                        name="compra_id"
+                        id="compra_id"
+                        value="">
 
                     <div class="alert alert-info">
 
@@ -2508,225 +2743,264 @@
 
                                         <div class="col-md-5 mb-2">
 
-                                            <label class="form-label">
-                                                Origen del dinero
-                                            </label>
+                                            <div class="col-md-7 mb-2">
 
-                                            <select
-                                                class="form-select origen-financiacion"
-                                                name="financiacion[0][origen]"
-                                                required>
+                                                <label class="form-label">
+                                                    Origen del dinero
+                                                </label>
 
-                                                <option value="caja">Caja del taller</option>
-                                                <option value="banco">Banco</option>
-                                                <option value="personal">Dinero personal</option>
-                                                <option value="credito">Crédito proveedor</option>
+                                                <select
+                                                    class="form-select medio-financiacion"
+                                                    required>
 
-                                            </select>
+                                                    <option value="">Seleccionar origen...</option>
+
+                                                    <option value="personal">Dinero personal</option>
+
+                                                    <option value="credito">Crédito proveedor</option>
+
+                                                    <?php foreach ($cuentasPago as $cuenta): ?>
+
+                                                        <option
+                                                            value="<?= htmlspecialchars($cuenta['tipo'] . '|' . (int)$cuenta['id'], ENT_QUOTES, 'UTF-8') ?>">
+
+                                                            <?= htmlspecialchars(ucfirst($cuenta['tipo']) . ' — ' . $cuenta['nombre'], ENT_QUOTES, 'UTF-8') ?>
+
+                                                        </option>
+
+                                                    <?php endforeach; ?>
+
+                                                </select>
+
+                                                <input
+                                                    type="hidden"
+                                                    class="origen-financiacion"
+                                                    name="financiacion[0][origen]"
+                                                    value="">
+
+                                                <input
+                                                    type="hidden"
+                                                    class="cuenta-financiacion"
+                                                    name="financiacion[0][cuenta_id]"
+                                                    value="">
+
+                                            </div>
+
+                                            <div class="col-md-5 mb-2">
+
+                                                <label class="form-label">
+                                                    Monto financiado
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    class="form-control monto-financiacion"
+                                                    name="financiacion[0][monto]"
+                                                    min="0.01"
+                                                    step="0.01"
+                                                    placeholder="$"
+                                                    required>
+
+                                            </div>
+
+                                            <div class="col-md-3 mb-2">
+
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-outline-danger w-100 eliminar-financiacion"
+                                                    disabled>
+
+                                                    <i class="bi bi-trash"></i>
+
+                                                </button>
+
+                                            </div>
 
                                         </div>
 
-                                        <input
-                                            type="hidden"
-                                            class="cuenta-financiacion"
-                                            name="financiacion[0][cuenta_id]"
-                                            value="">
-
-                                        <div class="col-md-9 mb-2">
-
-                                            <label class="form-label">
-                                                Monto financiado
-                                            </label>
+                                        <div class="mb-1">
 
                                             <input
-                                                type="number"
-                                                class="form-control monto-financiacion"
-                                                name="financiacion[0][monto]"
-                                                min="0.01"
-                                                step="0.01"
-                                                placeholder="$"
-                                                required>
+                                                type="text"
+                                                class="form-control"
+                                                name="financiacion[0][observacion]"
+                                                placeholder="Observación (opcional)">
 
                                         </div>
-
-                                        <div class="col-md-3 mb-2">
-
-                                            <button
-                                                type="button"
-                                                class="btn btn-outline-danger w-100 eliminar-financiacion"
-                                                disabled>
-
-                                                <i class="bi bi-trash"></i>
-
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                    <div class="mb-1">
-
-                                        <input
-                                            type="text"
-                                            class="form-control"
-                                            name="financiacion[0][observacion]"
-                                            placeholder="Observación (opcional)">
 
                                     </div>
 
                                 </div>
 
-                            </div>
+                                <template id="plantillaFinanciacion">
 
-                            <template id="plantillaFinanciacion">
+                                    <div class="fila-financiacion border rounded p-3 mb-3"
+                                        data-index="__INDEX__">
 
-                                <div class="fila-financiacion border rounded p-3 mb-3"
-                                    data-index="__INDEX__">
+                                        <div class="row align-items-end">
 
-                                    <div class="row align-items-end">
+                                            <div class="col-md-7 mb-2">
 
-                                        <div class="col-md-5 mb-2">
+                                                <label class="form-label">
+                                                    Origen del dinero
+                                                </label>
 
-                                            <label class="form-label">
-                                                Origen del dinero
-                                            </label>
+                                                <select
+                                                    class="form-select medio-financiacion"
+                                                    required>
 
-                                            <select
-                                                class="form-select origen-financiacion"
-                                                name="financiacion[__INDEX__][origen]"
-                                                required>
+                                                    <option value="">Seleccionar origen...</option>
 
-                                                <option value="caja">Caja del taller</option>
-                                                <option value="banco">Banco</option>
-                                                <option value="personal">Dinero personal</option>
-                                                <option value="credito">Crédito proveedor</option>
+                                                    <option value="personal">Dinero personal</option>
 
-                                            </select>
+                                                    <option value="credito">Crédito proveedor</option>
+
+                                                    <?php foreach ($cuentasPago as $cuenta): ?>
+
+                                                        <option
+                                                            value="<?= htmlspecialchars($cuenta['tipo'] . '|' . (int)$cuenta['id'], ENT_QUOTES, 'UTF-8') ?>">
+
+                                                            <?= htmlspecialchars(ucfirst($cuenta['tipo']) . ' — ' . $cuenta['nombre'], ENT_QUOTES, 'UTF-8') ?>
+
+                                                        </option>
+
+                                                    <?php endforeach; ?>
+
+                                                </select>
+
+                                                <input
+                                                    type="hidden"
+                                                    class="origen-financiacion"
+                                                    name="financiacion[__INDEX__][origen]"
+                                                    value="">
+
+                                                <input
+                                                    type="hidden"
+                                                    class="cuenta-financiacion"
+                                                    name="financiacion[__INDEX__][cuenta_id]"
+                                                    value="">
+
+                                            </div>
+
+                                            
+
+                                            <div class="col-md-5 mb-2">
+
+                                                <label class="form-label">
+                                                    Monto financiado
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    class="form-control monto-financiacion"
+                                                    name="financiacion[__INDEX__][monto]"
+                                                    min="0.01"
+                                                    step="0.01"
+                                                    placeholder="$"
+                                                    required>
+
+                                            </div>
+
+                                            <div class="col-md-3 mb-2">
+
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-outline-danger w-100 eliminar-financiacion">
+
+                                                    <i class="bi bi-trash"></i>
+
+                                                </button>
+
+                                            </div>
 
                                         </div>
 
-                                        <input
-                                            type="hidden"
-                                            class="cuenta-financiacion"
-                                            name="financiacion[__INDEX__][cuenta_id]"
-                                            value="">
-
-                                        <div class="col-md-9 mb-2">
-
-                                            <label class="form-label">
-                                                Monto financiado
-                                            </label>
+                                        <div class="mb-1">
 
                                             <input
-                                                type="number"
-                                                class="form-control monto-financiacion"
-                                                name="financiacion[__INDEX__][monto]"
-                                                min="0.01"
-                                                step="0.01"
-                                                placeholder="$"
-                                                required>
-
-                                        </div>
-
-                                        <div class="col-md-3 mb-2">
-
-                                            <button
-                                                type="button"
-                                                class="btn btn-outline-danger w-100 eliminar-financiacion">
-
-                                                <i class="bi bi-trash"></i>
-
-                                            </button>
+                                                type="text"
+                                                class="form-control"
+                                                name="financiacion[__INDEX__][observacion]"
+                                                placeholder="Observación (opcional)">
 
                                         </div>
 
                                     </div>
 
-                                    <div class="mb-1">
+                                </template>
 
-                                        <input
-                                            type="text"
-                                            class="form-control"
-                                            name="financiacion[__INDEX__][observacion]"
-                                            placeholder="Observación (opcional)">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-primary btn-sm"
+                                    id="agregarFinanciacion">
 
-                                    </div>
+                                    <i class="bi bi-plus-circle"></i>
+                                    Agregar otro medio de financiación
 
+                                </button>
+
+                                <hr>
+
+                                <div class="d-flex justify-content-between">
+                                    <strong>Total financiado:</strong>
+                                    <strong id="totalFinanciado">$0</strong>
                                 </div>
 
-                            </template>
+                                <div class="d-flex justify-content-between mt-2">
+                                    <strong>Saldo por distribuir:</strong>
+                                    <strong id="saldoFinanciacion">$0</strong>
+                                </div>
 
-                            <button
-                                type="button"
-                                class="btn btn-outline-primary btn-sm"
-                                id="agregarFinanciacion">
+                                <div id="estadoFinanciacion"
+                                    class="alert alert-warning mt-3 mb-0 py-2">
 
-                                <i class="bi bi-plus-circle"></i>
-                                Agregar otro medio de financiación
+                                    Pendiente de completar la financiación.
 
-                            </button>
-
-                            <hr>
-
-                            <div class="d-flex justify-content-between">
-                                <strong>Total financiado:</strong>
-                                <strong id="totalFinanciado">$0</strong>
-                            </div>
-
-                            <div class="d-flex justify-content-between mt-2">
-                                <strong>Saldo por distribuir:</strong>
-                                <strong id="saldoFinanciacion">$0</strong>
-                            </div>
-
-                            <div id="estadoFinanciacion"
-                                class="alert alert-warning mt-3 mb-0 py-2">
-
-                                Pendiente de completar la financiación.
+                                </div>
 
                             </div>
 
                         </div>
+                        <!-- FIN DE FINANCIACIÓN -->
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Observación
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                name="observacion"
+                                rows="3"
+                                placeholder="Información adicional sobre la compra..."></textarea>
+
+                        </div>
 
                     </div>
-                    <!-- FIN DE FINANCIACIÓN -->
 
+                    <div class="modal-footer">
 
-                    <div class="mb-3">
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
 
-                        <label class="form-label">
-                            Observación
-                        </label>
+                            Cancelar
 
-                        <textarea
-                            class="form-control"
-                            name="observacion"
-                            rows="3"
-                            placeholder="Información adicional sobre la compra..."></textarea>
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarCompraModal">
+
+                            🛒 Registrar compra
+
+                        </button>
 
                     </div>
-
-                </div>
-
-                <div class="modal-footer">
-
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-
-                        Cancelar
-
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary">
-
-                        🛒 Registrar compra
-
-                    </button>
-
-                </div>
 
             </form>
 
@@ -3399,46 +3673,51 @@
             return lista.querySelectorAll('.fila-financiacion');
         }
 
+
         function actualizarCuenta(fila) {
 
+            const medio = fila.querySelector('.medio-financiacion');
             const origen = fila.querySelector('.origen-financiacion');
             const cuenta = fila.querySelector('.cuenta-financiacion');
 
-            if (!origen || !cuenta) return;
+            if (!medio || !origen || !cuenta) return;
 
+            const seleccion = medio.value;
+
+            // Limpiar los campos ocultos antes de procesar la selección.
+            origen.value = '';
             cuenta.value = '';
 
-            if (origen.value !== 'caja' && origen.value !== 'banco') {
+            if (!seleccion) {
                 return;
             }
 
-            const tipoBuscado = origen.value;
+            // Dinero personal o crédito proveedor.
+            if (seleccion === 'personal' || seleccion === 'credito') {
 
-            const cuentasDisponibles = Array.from(
-                document.querySelectorAll(
-                    '#modalCompraDirecta .cuenta-financiacion'
-                )
-            );
+                origen.value = seleccion;
 
-            // Buscar las opciones disponibles en la información PHP
-            const opciones = <?= json_encode(
-                                    array_map(function ($cuenta) {
-                                        return [
-                                            'id' => (int)$cuenta['id'],
-                                            'tipo' => $cuenta['tipo']
-                                        ];
-                                    }, $cuentasPago),
-                                    JSON_UNESCAPED_UNICODE
-                                ) ?>;
-
-            const encontrada = opciones.find(function(item) {
-                return item.tipo === tipoBuscado;
-            });
-
-            if (encontrada) {
-                cuenta.value = encontrada.id;
+                return;
             }
+
+            // Cuenta de caja o banco: formato "tipo|id".
+            const partes = seleccion.split('|');
+
+            if (partes.length !== 2) {
+                return;
+            }
+
+            const tipo = partes[0];
+            const cuentaId = partes[1];
+
+            if (tipo !== 'caja' && tipo !== 'banco') {
+                return;
+            }
+
+            origen.value = tipo;
+            cuenta.value = cuentaId;
         }
+
 
         function reindexarFilas() {
 
@@ -3620,18 +3899,20 @@
         botonAgregar.addEventListener('click', agregarFila);
 
         // Eventos de las filas actuales y futuras.
+
         lista.addEventListener('change', function(evento) {
 
             const fila = evento.target.closest('.fila-financiacion');
 
             if (!fila) return;
 
-            if (evento.target.classList.contains('origen-financiacion')) {
+            if (evento.target.classList.contains('medio-financiacion')) {
                 actualizarCuenta(fila);
             }
 
             actualizarEstado();
         });
+
 
         lista.addEventListener('input', function(evento) {
 
@@ -3698,6 +3979,183 @@
         });
 
         actualizarCosto();
+
+    });
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const modal = document.getElementById('modalCompraDirecta');
+        const form = modal.querySelector('form');
+
+        const datosElement = document.getElementById('datosComprasDirectas');
+
+        const datosCompras = JSON.parse(datosElement.textContent);
+
+        const campoCompraId = document.getElementById('compra_id');
+        const titulo = document.getElementById('tituloModalCompra');
+        const botonGuardar = document.getElementById('btnGuardarCompraModal');
+
+        const campoDescripcion = form.querySelector('[name="descripcion"]');
+        const campoProveedor = form.querySelector('[name="proveedor"]');
+        const campoCantidad = form.querySelector('[name="cantidad"]');
+        const campoCosto = form.querySelector('[name="costo_unitario"]');
+        const campoPrecio = form.querySelector('[name="precio_unitario"]');
+        const campoObservacion = form.querySelector('[name="observacion"]');
+
+        const listaFinanciacion = document.getElementById('listaFinanciacion');
+        const plantillaFinanciacion = document.getElementById('plantillaFinanciacion');
+
+        function limpiarFinanciaciones() {
+
+            listaFinanciacion.innerHTML = '';
+
+            const filaInicial = plantillaFinanciacion.innerHTML
+                .replace(/__INDEX__/g, '0');
+
+            listaFinanciacion.insertAdjacentHTML('beforeend', filaInicial);
+        }
+
+        function prepararRegistroNuevo() {
+
+            form.action = 'index.php?controller=case&action=registrarCompraDirecta';
+
+            campoCompraId.value = '';
+
+            titulo.textContent = 'Registrar compra directa';
+
+            botonGuardar.textContent = '🛒 Registrar compra';
+
+            campoDescripcion.value = '';
+            campoProveedor.value = '';
+            campoCantidad.value = '1';
+            campoCosto.value = '';
+            campoPrecio.value = '';
+            campoObservacion.value = '';
+
+            limpiarFinanciaciones();
+        }
+
+        function cargarCompra(compra) {
+
+            form.action = 'index.php?controller=case&action=updateCompraDirecta';
+
+            campoCompraId.value = compra.id;
+
+            titulo.textContent = 'Editar compra directa';
+
+            botonGuardar.textContent = '💾 Guardar cambios';
+
+            campoDescripcion.value = compra.descripcion || '';
+            campoProveedor.value = compra.proveedor || '';
+            campoCantidad.value = compra.cantidad || '1';
+            campoCosto.value = compra.costo_unitario || '0';
+            campoPrecio.value = compra.precio_unitario || '0';
+            campoObservacion.value = compra.observacion || '';
+
+            limpiarFinanciaciones();
+
+            const financiaciones = compra.financiaciones || [];
+
+            financiaciones.forEach(function(financiacion, index) {
+
+                // Crear filas adicionales si la compra tiene varias fuentes.
+                if (index > 0) {
+
+                    const contenido = plantillaFinanciacion.innerHTML
+                        .replace(/__INDEX__/g, index);
+
+                    listaFinanciacion.insertAdjacentHTML('beforeend', contenido);
+                }
+
+                const filas = listaFinanciacion.querySelectorAll(
+                    '.fila-financiacion'
+                );
+
+                const fila = filas[index];
+
+                const medio = fila.querySelector('.medio-financiacion');
+                const origen = fila.querySelector('.origen-financiacion');
+                const cuenta = fila.querySelector('.cuenta-financiacion');
+                const monto = fila.querySelector('.monto-financiacion');
+
+                // Reconstruir la opción del selector visible.
+                if (
+                    financiacion.origen === 'personal' ||
+                    financiacion.origen === 'credito'
+                ) {
+
+                    medio.value = financiacion.origen;
+
+                } else if (
+                    (financiacion.origen === 'caja' ||
+                        financiacion.origen === 'banco') &&
+                    financiacion.cuenta_id
+                ) {
+
+                    medio.value =
+                        financiacion.origen + '|' + financiacion.cuenta_id;
+
+                } else {
+
+                    medio.value = '';
+                }
+
+                // Sincronizar los campos ocultos que recibe el controlador.
+                actualizarCuenta(fila);
+
+                // Restaurar monto.
+                monto.value = financiacion.monto || '';
+
+                // Restaurar observación de esta fuente.
+                const observacion = fila.querySelector(
+                    '[name$="[observacion]"]'
+                );
+
+                if (observacion) {
+                    observacion.value = financiacion.observacion || '';
+                }
+
+                // Actualizar la validación y los totales.
+                medio.dispatchEvent(new Event('change', {
+                    bubbles: true
+                }));
+
+            });
+
+        }
+
+        modal.addEventListener('show.bs.modal', function(evento) {
+
+            const boton = evento.relatedTarget;
+
+            if (!boton) {
+                prepararRegistroNuevo();
+                return;
+            }
+
+            const compraId = boton.dataset.compraId;
+
+            if (!compraId) {
+                prepararRegistroNuevo();
+                return;
+            }
+
+            const compra = datosCompras.find(function(item) {
+                return String(item.id) === String(compraId);
+            });
+
+            if (!compra) {
+                alert('No se encontraron los datos de la compra seleccionada.');
+                prepararRegistroNuevo();
+                return;
+            }
+
+            cargarCompra(compra);
+
+        });
 
     });
 </script>

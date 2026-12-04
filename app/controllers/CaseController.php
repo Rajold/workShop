@@ -1020,6 +1020,872 @@ FOR UPDATE
 
 
     /**
+     * Actualizar una compra directa asociada a un caso.
+     * No modifica cantidad ni costo de adquisición.
+     */
+    public function updateCompraDirecta(): void
+    {
+        $this->ensureLogged();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $_SESSION['error_message'] = 'Solicitud inválida.';
+            header('Location: index.php');
+            exit;
+        }
+
+        $caseId = (int)($_POST['caso_id'] ?? 0);
+        $compraId = (int)($_POST['compra_id'] ?? 0);
+        $usuarioId = (int)($_SESSION['user_id'] ?? 0);
+
+        $descripcion = trim($_POST['descripcion'] ?? '');
+        $proveedor = trim($_POST['proveedor'] ?? '');
+        $observacion = trim($_POST['observacion'] ?? '');
+
+        $cantidadTexto = str_replace(
+            ',',
+            '.',
+            trim($_POST['cantidad'] ?? '')
+        );
+
+        $costoTexto = str_replace(
+            ',',
+            '.',
+            trim($_POST['costo_unitario'] ?? '')
+        );
+
+        $precioTexto = str_replace(
+            ',',
+            '.',
+            trim($_POST['precio_unitario'] ?? '')
+        );
+
+        $vehiculoId = 0;
+
+        try {
+            /*
+         * 1. Validar datos comerciales.
+         */
+            if (
+                $caseId <= 0 ||
+                $compraId <= 0 ||
+                $usuarioId <= 0 ||
+                $descripcion === '' ||
+                mb_strlen($descripcion) > 255 ||
+                mb_strlen($proveedor) > 255 ||
+                mb_strlen($observacion) > 255 ||
+                !preg_match('/^\d+(?:\.\d{1,2})?$/', $cantidadTexto) ||
+                !preg_match('/^\d+(?:\.\d{1,2})?$/', $costoTexto) ||
+                !preg_match('/^\d+(?:\.\d{1,2})?$/', $precioTexto)
+            ) {
+                throw new RuntimeException(
+                    'Verifique los datos de la compra.'
+                );
+            }
+
+            $cantidad = round((float)$cantidadTexto, 2);
+            $costoUnitario = round((float)$costoTexto, 2);
+            $precioUnitario = round((float)$precioTexto, 2);
+
+            if (
+                !is_finite($cantidad) ||
+                !is_finite($costoUnitario) ||
+                !is_finite($precioUnitario) ||
+                $cantidad <= 0 ||
+                $costoUnitario < 0 ||
+                $precioUnitario < 0
+            ) {
+                throw new RuntimeException(
+                    'La cantidad, el costo o el precio no son válidos.'
+                );
+            }
+
+            $costoTotal = round($cantidad * $costoUnitario, 2);
+            $costoCentavos = (int)round($costoTotal * 100);
+
+            /*
+         * 2. Validar nuevas fuentes de financiación.
+         */
+            $financiacion = $_POST['financiacion'] ?? null;
+
+            if (!is_array($financiacion) || empty($financiacion)) {
+                throw new RuntimeException(
+                    'Debe indicar cómo se financiará la compra.'
+                );
+            }
+
+            $fuentes = [];
+            $totalFinanciado = 0;
+
+            foreach ($financiacion as $fila) {
+                if (!is_array($fila)) {
+                    throw new RuntimeException(
+                        'Los datos de financiación no son válidos.'
+                    );
+                }
+
+                $origen = trim($fila['origen'] ?? '');
+
+                $montoTexto = str_replace(
+                    ',',
+                    '.',
+                    trim((string)($fila['monto'] ?? ''))
+                );
+
+                if (
+                    !preg_match(
+                        '/^\d+(?:\.\d{1,2})?$/',
+                        $montoTexto
+                    )
+                ) {
+                    throw new RuntimeException(
+                        'El monto de financiación no tiene un formato válido.'
+                    );
+                }
+
+                $montoCentavos = (int)round(
+                    (float)$montoTexto * 100
+                );
+
+                if ($montoCentavos <= 0) {
+                    throw new RuntimeException(
+                        'Todos los montos deben ser mayores que cero.'
+                    );
+                }
+
+                if (!in_array(
+                    $origen,
+                    ['caja', 'banco', 'personal', 'credito'],
+                    true
+                )) {
+                    throw new RuntimeException(
+                        'La fuente de financiación no es válida.'
+                    );
+                }
+
+                $cuentaId = null;
+
+                if ($origen === 'caja' || $origen === 'banco') {
+                    $cuentaId = (int)($fila['cuenta_id'] ?? 0);
+
+                    if ($cuentaId <= 0) {
+                        throw new RuntimeException(
+                            'Debe seleccionar una cuenta para Caja o Banco.'
+                        );
+                    }
+
+                    $stmtCuenta = $this->pdo->prepare("
+                    SELECT id
+                    FROM cuentas_financieras
+                    WHERE id = :id
+                      AND tipo = :tipo
+                      AND activa = 1
+                ");
+
+                    $stmtCuenta->execute([
+                        ':id' => $cuentaId,
+                        ':tipo' => $origen
+                    ]);
+
+                    if (!$stmtCuenta->fetchColumn()) {
+                        throw new RuntimeException(
+                            'La cuenta seleccionada no corresponde al origen indicado.'
+                        );
+                    }
+                }
+
+                $observacionFinanciacion = trim(
+                    $fila['observacion'] ?? ''
+                );
+
+                if (mb_strlen($observacionFinanciacion) > 255) {
+                    throw new RuntimeException(
+                        'La observación de financiación supera 255 caracteres.'
+                    );
+                }
+
+                $totalFinanciado += $montoCentavos;
+
+                $fuentes[] = [
+                    'origen' => $origen,
+                    'cuenta_id' => $cuentaId,
+                    'monto_centavos' => $montoCentavos,
+                    'observacion' => $observacionFinanciacion
+                ];
+            }
+
+            if ($totalFinanciado !== $costoCentavos) {
+                throw new RuntimeException(
+                    'La financiación debe sumar exactamente el costo de adquisición: $'
+                        . number_format($costoTotal, 2, ',', '.')
+                );
+            }
+
+            /*
+         * 3. Iniciar transacción y bloquear el caso.
+         */
+            $this->pdo->beginTransaction();
+
+            $stmtCaso = $this->pdo->prepare("
+            SELECT id, vehiculo_id, mecanico_id, estado
+            FROM casos
+            WHERE id = :id
+            FOR UPDATE
+        ");
+
+            $stmtCaso->execute([
+                ':id' => $caseId
+            ]);
+
+            $caso = $stmtCaso->fetch(PDO::FETCH_ASSOC);
+
+            if (!$caso) {
+                throw new RuntimeException(
+                    'El caso indicado no existe.'
+                );
+            }
+
+            $vehiculoId = (int)$caso['vehiculo_id'];
+
+            if ($caso['estado'] !== 'abierto') {
+                throw new RuntimeException(
+                    'No se pueden modificar compras de un caso cerrado.'
+                );
+            }
+
+            $esAdmin = ($_SESSION['user_role'] ?? '') === 'admin';
+
+            $esResponsable =
+                (int)$caso['mecanico_id'] === $usuarioId;
+
+            if (!$esAdmin && !$esResponsable) {
+                throw new RuntimeException(
+                    'No tiene permiso para modificar esta compra.'
+                );
+            }
+
+            /*
+         * 4. Bloquear y verificar la compra.
+         */
+            $stmtCompra = $this->pdo->prepare("
+            SELECT id
+            FROM compras_caso
+            WHERE id = :id
+              AND caso_id = :caso_id
+            FOR UPDATE
+        ");
+
+            $stmtCompra->execute([
+                ':id' => $compraId,
+                ':caso_id' => $caseId
+            ]);
+
+            if (!$stmtCompra->fetchColumn()) {
+                throw new RuntimeException(
+                    'La compra no existe o no pertenece a este caso.'
+                );
+            }
+
+            /*
+         * 5. Bloquear financiación existente.
+         */
+            $stmtFinanciacionActual = $this->pdo->prepare("
+            SELECT
+                id,
+                origen,
+                cuenta_id,
+                movimiento_id,
+                monto,
+                observacion
+            FROM financiacion_compras_caso
+            WHERE compra_id = :compra_id
+            ORDER BY id ASC
+            FOR UPDATE
+        ");
+
+            $stmtFinanciacionActual->execute([
+                ':compra_id' => $compraId
+            ]);
+
+            $financiacionesActuales =
+                $stmtFinanciacionActual->fetchAll(PDO::FETCH_ASSOC);
+
+            /*
+         * 6. Bloquear pagos históricos de las obligaciones.
+         */
+            $pagosPorFinanciacion = [];
+
+            if (!empty($financiacionesActuales)) {
+                $idsFinanciacion = array_map(
+                    static fn($f) => (int)$f['id'],
+                    $financiacionesActuales
+                );
+
+                $placeholders = [];
+                $parametros = [];
+
+                foreach ($idsFinanciacion as $i => $id) {
+                    $placeholder = ':fin_' . $i;
+
+                    $placeholders[] = $placeholder;
+                    $parametros[$placeholder] = $id;
+                }
+
+                $sqlPagos = "
+                SELECT
+                    id,
+                    financiacion_id,
+                    monto
+                FROM pagos_obligaciones_compras
+                WHERE financiacion_id IN (
+                    " . implode(',', $placeholders) . "
+                )
+                FOR UPDATE
+            ";
+
+                $stmtPagos = $this->pdo->prepare($sqlPagos);
+                $stmtPagos->execute($parametros);
+
+                $pagos = $stmtPagos->fetchAll(PDO::FETCH_ASSOC);
+
+                foreach ($pagos as $pago) {
+                    $finId = (int)$pago['financiacion_id'];
+
+                    if (!isset($pagosPorFinanciacion[$finId])) {
+                        $pagosPorFinanciacion[$finId] = 0;
+                    }
+
+                    $pagosPorFinanciacion[$finId] +=
+                        (int)round((float)$pago['monto'] * 100);
+                }
+            }
+
+            /*
+         * 7. Comparar financiación anterior y nueva.
+         *
+         * La comparación se realiza por origen, cuenta y monto.
+         * El orden de las filas no afecta el resultado.
+         */
+            $clavesActuales = [];
+            $clavesNuevas = [];
+
+            foreach ($financiacionesActuales as $f) {
+                $clave =
+                    $f['origen'] . '|'
+                    . (int)($f['cuenta_id'] ?? 0) . '|'
+                    . (int)round((float)$f['monto'] * 100);
+
+                $clavesActuales[] = $clave;
+            }
+
+            foreach ($fuentes as $f) {
+                $clave =
+                    $f['origen'] . '|'
+                    . (int)($f['cuenta_id'] ?? 0) . '|'
+                    . $f['monto_centavos'];
+
+                $clavesNuevas[] = $clave;
+            }
+
+            sort($clavesActuales, SORT_STRING);
+            sort($clavesNuevas, SORT_STRING);
+
+            $financiacionCambio =
+                $clavesActuales !== $clavesNuevas;
+
+            /*
+         * 8. Si existen pagos, no permitir cambios
+         * que alteren las obligaciones.
+         */
+            if ($financiacionCambio) {
+                foreach ($financiacionesActuales as $f) {
+                    $finId = (int)$f['id'];
+
+                    $totalPagadoCentavos =
+                        $pagosPorFinanciacion[$finId] ?? 0;
+
+                    if ($totalPagadoCentavos > 0) {
+                        throw new RuntimeException(
+                            'No se puede modificar la financiación porque la obligación #'
+                                . $finId
+                                . ' tiene pagos registrados. '
+                                . 'Los pagos históricos deben conservarse.'
+                        );
+                    }
+                }
+            }
+
+            /*
+         * 9. Actualizar datos comerciales de la compra.
+         */
+            $actualizado = $this->casePurchaseModel->updateCompleteForCase(
+                $compraId,
+                $caseId,
+                [
+                    'descripcion' => $descripcion,
+                    'proveedor' => $proveedor !== ''
+                        ? $proveedor
+                        : null,
+                    'cantidad' => $cantidad,
+                    'costo_unitario' => $costoUnitario,
+                    'precio_unitario' => $precioUnitario,
+                    'observacion' => $observacion !== ''
+                        ? $observacion
+                        : null
+                ]
+            );
+
+            if (!$actualizado) {
+                throw new RuntimeException(
+                    'No fue posible actualizar los datos comerciales de la compra.'
+                );
+            }
+
+            /*
+         * 10. Si la financiación no cambia, conservar
+         * todos sus movimientos y registros.
+         *
+         * Solo se actualizan las observaciones.
+         */
+            if (!$financiacionCambio) {
+                $filasPendientes = [];
+
+                foreach ($financiacionesActuales as $f) {
+                    $clave =
+                        $f['origen'] . '|'
+                        . (int)($f['cuenta_id'] ?? 0) . '|'
+                        . (int)round((float)$f['monto'] * 100);
+
+                    $filasPendientes[$clave][] = $f;
+                }
+
+                foreach ($fuentes as $fuente) {
+                    $clave =
+                        $fuente['origen'] . '|'
+                        . (int)($fuente['cuenta_id'] ?? 0) . '|'
+                        . $fuente['monto_centavos'];
+
+                    if (empty($filasPendientes[$clave])) {
+                        continue;
+                    }
+
+                    $registroActual = array_shift(
+                        $filasPendientes[$clave]
+                    );
+
+                    $stmtObservacion = $this->pdo->prepare("
+                    UPDATE financiacion_compras_caso
+                    SET observacion = :observacion
+                    WHERE id = :id
+                ");
+
+                    $stmtObservacion->execute([
+                        ':observacion' =>
+                        $fuente['observacion'] !== ''
+                            ? $fuente['observacion']
+                            : null,
+                        ':id' => (int)$registroActual['id']
+                    ]);
+                }
+            }
+
+            /*
+         * 11. Si la financiación cambia:
+         *
+         * - Revertir los egresos anteriores.
+         * - Conservar intactos los movimientos históricos.
+         * - Reemplazar los registros de financiación sin pagos.
+         * - Registrar los nuevos egresos.
+         */
+            if ($financiacionCambio) {
+
+                /*
+             * Revertir egresos antiguos de Caja y Banco.
+             */
+                foreach ($financiacionesActuales as $f) {
+                    $origenAnterior = $f['origen'];
+
+                    if (
+                        $origenAnterior !== 'caja' &&
+                        $origenAnterior !== 'banco'
+                    ) {
+                        continue;
+                    }
+
+                    $movimientoAnteriorId =
+                        (int)($f['movimiento_id'] ?? 0);
+
+                    $cuentaAnteriorId =
+                        (int)($f['cuenta_id'] ?? 0);
+
+                    $montoAnteriorCentavos =
+                        (int)round((float)$f['monto'] * 100);
+
+                    if (
+                        $movimientoAnteriorId <= 0 ||
+                        $cuentaAnteriorId <= 0 ||
+                        $montoAnteriorCentavos <= 0
+                    ) {
+                        throw new RuntimeException(
+                            'La financiación anterior tiene datos contables incompletos. '
+                                . 'No es posible efectuar la reversión.'
+                        );
+                    }
+
+                    /*
+                 * Comprobar el movimiento original.
+                 */
+                    $stmtMovimientoAnterior = $this->pdo->prepare("
+                    SELECT
+                        id,
+                        cuenta_id,
+                        tipo,
+                        sentido,
+                        monto
+                    FROM movimientos_financieros
+                    WHERE id = :id
+                    FOR UPDATE
+                ");
+
+                    $stmtMovimientoAnterior->execute([
+                        ':id' => $movimientoAnteriorId
+                    ]);
+
+                    $movimientoAnterior =
+                        $stmtMovimientoAnterior->fetch(PDO::FETCH_ASSOC);
+
+                    if (!$movimientoAnterior) {
+                        throw new RuntimeException(
+                            'No se encontró el movimiento financiero original.'
+                        );
+                    }
+
+                    if (
+                        (int)$movimientoAnterior['cuenta_id']
+                        !== $cuentaAnteriorId ||
+                        $movimientoAnterior['tipo'] !== 'egreso' ||
+                        $movimientoAnterior['sentido'] !== 'salida' ||
+                        (int)round(
+                            (float)$movimientoAnterior['monto'] * 100
+                        ) !== $montoAnteriorCentavos
+                    ) {
+                        throw new RuntimeException(
+                            'El movimiento original no coincide con la financiación registrada. '
+                                . 'Se canceló la actualización por seguridad contable.'
+                        );
+                    }
+
+                    /*
+                 * Reversión contable:
+                 * ajuste + entrada en la cuenta original.
+                 *
+                 * El movimiento histórico no se modifica.
+                 */
+                    $this->movimientoModel->registrar(
+                        $cuentaAnteriorId,
+                        'ajuste',
+                        'entrada',
+                        $montoAnteriorCentavos / 100,
+                        'Reversión de compra directa #' . $compraId
+                            . ' - movimiento original #' . $movimientoAnteriorId,
+                        $usuarioId,
+                        $caseId,
+                        'Caso #' . $caseId,
+                        null,
+                        'REV-COMPRA-' . $compraId
+                            . '-FIN-' . (int)$f['id']
+                            . '-MOV-' . $movimientoAnteriorId
+                    );
+                }
+
+                /*
+             * Eliminar registros de financiación anteriores.
+             *
+             * Solo se llega aquí si ninguna obligación tiene pagos.
+             * Los movimientos financieros históricos permanecen.
+             */
+                $stmtEliminarFinanciacion = $this->pdo->prepare("
+                DELETE FROM financiacion_compras_caso
+                WHERE compra_id = :compra_id
+            ");
+
+                $stmtEliminarFinanciacion->execute([
+                    ':compra_id' => $compraId
+                ]);
+
+                /*
+             * 12. Registrar las nuevas fuentes de financiación.
+             */
+                $stmtInsertFinanciacion = $this->pdo->prepare("
+                INSERT INTO financiacion_compras_caso
+                (
+                    compra_id,
+                    origen,
+                    cuenta_id,
+                    movimiento_id,
+                    monto,
+                    usuario_id,
+                    fecha_registro,
+                    observacion
+                )
+                VALUES
+                (
+                    :compra_id,
+                    :origen,
+                    :cuenta_id,
+                    NULL,
+                    :monto,
+                    :usuario_id,
+                    NOW(),
+                    :observacion
+                )
+            ");
+
+                $stmtActualizarMovimiento = $this->pdo->prepare("
+                UPDATE financiacion_compras_caso
+                SET movimiento_id = :movimiento_id
+                WHERE id = :id
+            ");
+
+                foreach ($fuentes as $indice => $fuente) {
+
+                    /*
+                 * Crear primero el registro de financiación.
+                 */
+                    $stmtInsertFinanciacion->execute([
+                        ':compra_id' => $compraId,
+                        ':origen' => $fuente['origen'],
+                        ':cuenta_id' => $fuente['cuenta_id'],
+                        ':monto' => number_format(
+                            $fuente['monto_centavos'] / 100,
+                            2,
+                            '.',
+                            ''
+                        ),
+                        ':usuario_id' => $usuarioId,
+                        ':observacion' => $fuente['observacion'] !== ''
+                            ? $fuente['observacion']
+                            : null
+                    ]);
+
+                    $nuevaFinanciacionId =
+                        (int)$this->pdo->lastInsertId();
+
+                    /*
+                 * Caja y Banco generan egresos.
+                 */
+                    if (
+                        $fuente['origen'] === 'caja' ||
+                        $fuente['origen'] === 'banco'
+                    ) {
+                        $referenciaNueva =
+                            'COMPRA-CASO-' . $compraId
+                            . '-FIN-' . $nuevaFinanciacionId;
+
+                        $movimientoNuevoId =
+                            $this->movimientoModel->registrar(
+                                $fuente['cuenta_id'],
+                                'egreso',
+                                'salida',
+                                $fuente['monto_centavos'] / 100,
+                                'Compra directa: ' . $descripcion,
+                                $usuarioId,
+                                $caseId,
+                                'Caso #' . $caseId,
+                                null,
+                                $referenciaNueva
+                            );
+
+                        /*
+                     * Vincular el nuevo egreso a la financiación.
+                     */
+                        $stmtActualizarMovimiento->execute([
+                            ':movimiento_id' => $movimientoNuevoId,
+                            ':id' => $nuevaFinanciacionId
+                        ]);
+                    }
+
+                    /*
+                 * Personal y Crédito proveedor:
+                 * no generan egreso al crear la obligación.
+                 * Los pagos futuros se registran mediante
+                 * pagarObligacionCompra().
+                 */
+                }
+            }
+
+            /*
+         * 13. Confirmar transacción.
+         */
+            $this->pdo->commit();
+
+            $_SESSION['success_message'] =
+                'Compra directa y financiación actualizadas correctamente.';
+        } catch (Throwable $e) {
+
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+
+            error_log(
+                'Error actualizando compra directa #' . $compraId
+                    . ': ' . $e->getMessage()
+            );
+
+            $_SESSION['error_message'] = $e->getMessage();
+        }
+
+        /*
+     * 14. Volver al caso.
+     */
+        if ($vehiculoId > 0) {
+            header(
+                'Location: index.php?controller=mechanic&action=viewCase'
+                    . '&veh_id=' . $vehiculoId
+                    . '&case_id=' . $caseId
+            );
+        } else {
+            header('Location: index.php');
+        }
+
+        exit;
+    }
+
+
+    /**
+     * Eliminar una compra directa únicamente si no tiene financiación.
+     */
+    public function deleteCompraDirecta(): void
+    {
+        $this->ensureLogged();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $_SESSION['error_message'] = 'Solicitud inválida.';
+            header('Location: index.php');
+            exit;
+        }
+
+        $caseId = (int)($_POST['caso_id'] ?? 0);
+        $compraId = (int)($_POST['compra_id'] ?? 0);
+
+        $vehiculoId = 0;
+        $mensajeError = 'No fue posible eliminar la compra.';
+
+        try {
+            if ($caseId <= 0 || $compraId <= 0) {
+                throw new RuntimeException('Datos de compra inválidos.');
+            }
+
+            $this->pdo->beginTransaction();
+
+            // Bloquear y verificar el caso.
+            $stmt = $this->pdo->prepare("
+                SELECT id, vehiculo_id, mecanico_id, estado
+                FROM casos
+                WHERE id = :id
+                FOR UPDATE
+            ");
+            $stmt->execute([':id' => $caseId]);
+            $caso = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$caso) {
+                throw new RuntimeException('El caso indicado no existe.');
+            }
+
+            $vehiculoId = (int)$caso['vehiculo_id'];
+
+            if ($caso['estado'] !== 'abierto') {
+                throw new RuntimeException(
+                    'No se pueden eliminar compras de un caso cerrado.'
+                );
+            }
+
+            $esAdmin = ($_SESSION['user_role'] ?? '') === 'admin';
+            $esResponsable =
+                (int)$caso['mecanico_id'] ===
+                (int)($_SESSION['user_id'] ?? 0);
+
+            if (!$esAdmin && !$esResponsable) {
+                throw new RuntimeException(
+                    'No tiene permiso para eliminar esta compra.'
+                );
+            }
+
+            // Bloquear la compra y comprobar que pertenece al caso.
+            $stmt = $this->pdo->prepare("
+                SELECT id
+                FROM compras_caso
+                WHERE id = :id
+                  AND caso_id = :caso_id
+                FOR UPDATE
+            ");
+            $stmt->execute([
+                ':id' => $compraId,
+                ':caso_id' => $caseId
+            ]);
+
+            if (!$stmt->fetchColumn()) {
+                throw new RuntimeException(
+                    'La compra no existe o no pertenece a este caso.'
+                );
+            }
+
+            // Comprobar si tiene fuentes de financiación registradas.
+            $stmt = $this->pdo->prepare("
+                SELECT id
+                FROM financiacion_compras_caso
+                WHERE compra_id = :compra_id
+                FOR UPDATE
+            ");
+            $stmt->execute([':compra_id' => $compraId]);
+
+            if ($stmt->fetchColumn()) {
+                throw new RuntimeException(
+                    'No se puede eliminar esta compra porque tiene financiación registrada. ' .
+                        'Para conservar la trazabilidad contable se requiere una reversión financiera.'
+                );
+            }
+
+            $eliminado = $this->casePurchaseModel->deleteForCase(
+                $compraId,
+                $caseId
+            );
+
+            if (!$eliminado) {
+                throw new RuntimeException(
+                    'No fue posible eliminar la compra.'
+                );
+            }
+
+            $this->pdo->commit();
+
+            $_SESSION['success_message'] =
+                'Compra directa eliminada correctamente.';
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+
+            $_SESSION['error_message'] = $e instanceof RuntimeException
+                ? $e->getMessage()
+                : $mensajeError;
+        }
+
+        if ($vehiculoId > 0) {
+            header(
+                'Location: index.php?controller=mechanic&action=viewCase' .
+                    '&veh_id=' . $vehiculoId .
+                    '&case_id=' . $caseId
+            );
+        } else {
+            header('Location: index.php');
+        }
+
+        exit;
+    }
+
+
+
+    /**
      * Registrar un pago parcial o total de una obligación
      * generada por una compra directa.
      */

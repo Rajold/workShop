@@ -598,7 +598,133 @@ class InventoryController extends BaseController
         );
     }
 
-    private function clearCaseCart(int $caseId): void
+    
+    /**
+     * Edita un repuesto asociado a un caso.
+     */
+    public function updateCasePart(): void
+    {
+        $this->ensureLogged();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->error('Solicitud no válida.');
+            $this->redirect('index.php');
+        }
+
+        $caseId = (int)($_POST['case_id'] ?? 0);
+        $casePartId = (int)($_POST['case_part_id'] ?? 0);
+        $quantity = (float)($_POST['cantidad'] ?? 0);
+        $salePrice = (float)($_POST['precio_venta'] ?? -1);
+        $userId = (int)$_SESSION['user_id'];
+
+        try {
+            // Verificar existencia y permisos sobre el caso.
+            $stmt = $this->pdo->prepare("
+                SELECT id, vehiculo_id, mecanico_id
+                FROM casos
+                WHERE id = ?
+                LIMIT 1
+            ");
+            $stmt->execute([$caseId]);
+            $case = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$case) {
+                throw new Exception('El caso de reparación no existe.');
+            }
+
+            if (
+                (int)$case['mecanico_id'] !== $userId
+                && ($_SESSION['user_role'] ?? '') !== 'admin'
+            ) {
+                throw new Exception(
+                    'No tiene permisos para modificar este caso.'
+                );
+            }
+
+            $this->inventoryService->updateCasePart(
+                $casePartId,
+                $caseId,
+                $quantity,
+                $salePrice,
+                $userId
+            );
+
+            $this->success('Repuesto actualizado correctamente.');
+
+        } catch (Throwable $e) {
+            $this->error($e->getMessage());
+        }
+
+        $vehId = (int)($case['vehiculo_id'] ?? 0);
+
+        $this->redirect(
+            "index.php?controller=mechanic&action=viewCase"
+            . "&veh_id={$vehId}&case_id={$caseId}"
+        );
+    }
+
+    /**
+     * Elimina un repuesto de un caso y devuelve las unidades al inventario.
+     */
+    public function deleteCasePart(): void
+    {
+        $this->ensureLogged();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->error('Solicitud no válida.');
+            $this->redirect('index.php');
+        }
+
+        $caseId = (int)($_POST['case_id'] ?? 0);
+        $casePartId = (int)($_POST['case_part_id'] ?? 0);
+        $userId = (int)$_SESSION['user_id'];
+
+        try {
+            // Verificar existencia y permisos sobre el caso.
+            $stmt = $this->pdo->prepare("
+                SELECT id, vehiculo_id, mecanico_id
+                FROM casos
+                WHERE id = ?
+                LIMIT 1
+            ");
+            $stmt->execute([$caseId]);
+            $case = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$case) {
+                throw new Exception('El caso de reparación no existe.');
+            }
+
+            if (
+                (int)$case['mecanico_id'] !== $userId
+                && ($_SESSION['user_role'] ?? '') !== 'admin'
+            ) {
+                throw new Exception(
+                    'No tiene permisos para modificar este caso.'
+                );
+            }
+
+            $this->inventoryService->deleteCasePart(
+                $casePartId,
+                $caseId,
+                $userId
+            );
+
+            $this->success(
+                'Repuesto eliminado y devuelto al inventario correctamente.'
+            );
+
+        } catch (Throwable $e) {
+            $this->error($e->getMessage());
+        }
+
+        $vehId = (int)($case['vehiculo_id'] ?? 0);
+
+        $this->redirect(
+            "index.php?controller=mechanic&action=viewCase"
+            . "&veh_id={$vehId}&case_id={$caseId}"
+        );
+    }
+private function clearCaseCart(int $caseId): void
     {
         unset($_SESSION['case_cart'][$caseId]);
 
