@@ -2882,7 +2882,7 @@
 
                                             </div>
 
-                                            
+
 
                                             <div class="col-md-5 mb-2">
 
@@ -3365,37 +3365,38 @@
 </script>
 
 <script>
-    const tipo = document.querySelector('select[name="tipo"]');
+    document.addEventListener('DOMContentLoaded', function() {
 
-    const valorContainer = document.getElementById('valorContainer');
+        const tipo = document.querySelector('select[name="tipo"]');
+        const valorContainer = document.getElementById('valorContainer');
+        const valor = document.getElementById('valor');
 
-    const valor = document.getElementById('valor');
+        function actualizarFormulario() {
 
-    function actualizarFormulario() {
+            if (!tipo || !valorContainer || !valor) {
+                return;
+            }
 
-        if (!tipo) return;
+            if (tipo.value === 'Pendiente') {
 
-        if (tipo.value === 'Pendiente') {
+                valorContainer.style.display = 'none';
+                valor.required = false;
+                valor.value = '';
 
-            valorContainer.style.display = 'none';
+            } else {
 
-            valor.required = false;
+                valorContainer.style.display = '';
+                valor.required = true;
 
-            valor.value = '';
-
-        } else {
-
-            valorContainer.style.display = '';
-
-            valor.required = true;
-
+            }
         }
 
-    }
+        if (tipo) {
+            tipo.addEventListener('change', actualizarFormulario);
+            actualizarFormulario();
+        }
 
-    tipo.addEventListener('change', actualizarFormulario);
-
-    actualizarFormulario();
+    });
 </script>
 
 <?php if (
@@ -3625,6 +3626,27 @@
     </div>
 
 <?php endif; ?>
+
+<script>
+    (function() {
+        function ubicarModalNuevoCaso() {
+            const modal = document.getElementById('modalNuevoCaso');
+
+            if (modal && modal.parentElement !== document.body) {
+                document.body.appendChild(modal);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener(
+                'DOMContentLoaded',
+                ubicarModalNuevoCaso
+            );
+        } else {
+            ubicarModalNuevoCaso();
+        }
+    })();
+</script>
 
 
 <script>
