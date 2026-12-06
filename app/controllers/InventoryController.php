@@ -140,6 +140,8 @@ class InventoryController extends BaseController
             $tipo
         );
 
+        $title = 'Inventario';
+
         require __DIR__ . '/../views/layouts/header.php';
         require __DIR__ . '/../views/inventory/index.php';
         require __DIR__ . '/../views/layouts/footer.php';

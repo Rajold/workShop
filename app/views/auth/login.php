@@ -2,6 +2,9 @@
 // app/views/auth/login_view.php
 ?>
 
+<!-- Bootstrap CSS local -->
+<link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+
 <div class="container d-flex justify-content-center align-items-center vh-100">
     <div class="card p-4" style="max-width: 400px; width: 100%; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);">
         <h2 class="text-center mb-4">Login</h2>

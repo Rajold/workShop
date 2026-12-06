@@ -7,6 +7,12 @@
     href="css/case_view.css"
     rel="stylesheet">
 
+<script>
+    document.title = <?= json_encode(
+        strtoupper((string)($vehicle['placa'] ?? 'CASO')) . ' | WorkShop',
+        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+    ) ?>;
+</script>
 
 <div class="container mt-4 case-view">
 

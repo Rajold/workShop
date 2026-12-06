@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2">
-  <title>WorkShop</title>
+  <title><?= htmlspecialchars($title ?? 'WorkShop', ENT_QUOTES, 'UTF-8') ?> | WorkShop</title>
 
   <!-- Bootstrap local -->
   <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">

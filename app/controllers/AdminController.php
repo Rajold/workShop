@@ -44,6 +44,8 @@ public function dashboard()
         $fechaHasta
     );
 
+    $title = 'Admin';
+
     require __DIR__ . '/../views/layouts/header.php';
     require __DIR__ . '/../views/admin/dashboard.php';
     require __DIR__ . '/../views/layouts/footer.php';

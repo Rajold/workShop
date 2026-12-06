@@ -40,7 +40,9 @@ class MechanicController extends BaseController
 
     public function dashboard(): void
     {
-        $this->render('mechanic/dashboard');
+        $this->render('mechanic/dashboard', [
+            'title' => 'Taller'
+        ]);
     }
 
     public function searchVehicle(): void

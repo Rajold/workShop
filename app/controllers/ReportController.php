@@ -22,6 +22,8 @@ class ReportController
     public function form()
     {
         $this->ensureLogged();
+
+        $title = 'Reportes';
         require __DIR__ . '/../views/layouts/header.php';
         require __DIR__ . '/../views/reports/report_form.php';
         require __DIR__ . '/../views/layouts/footer.php';
