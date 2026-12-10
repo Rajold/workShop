@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Nov 15, 2026 at 12:17 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 10, 2026 at 05:56 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -699,7 +699,6 @@ INSERT INTO `avances` (`id`, `caso_id`, `mecanico_id`, `descripcion`, `tipo`, `v
 (575, 166, 3, 'Taller', 'Mano de obra', 50000, '2026-09-29 23:09:54'),
 (576, 167, 3, 'Ajuste de sistema de freno.\r\nAjuste de manzana.\r\nEnderezar posapiés.\r\nEnderezar pedal de freno.', 'Mano de obra', 40000, '2026-09-30 16:31:03'),
 (577, 168, 3, 'Ajuste de válvulas.', 'Mano de obra', 15000, '2026-10-01 00:06:36'),
-(578, 168, 3, 'Limpieza carburador.', 'Mano de obra', 20000, '2026-10-01 00:07:06'),
 (579, 115, 6, 'cambio tren arrastre', 'Mano de obra', 20000, '2026-10-01 00:11:56'),
 (580, 115, 6, '✅ Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-10-01 00:13:57'),
 (581, 169, 6, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-10-01 00:14:35'),
@@ -707,7 +706,6 @@ INSERT INTO `avances` (`id`, `caso_id`, `mecanico_id`, `descripcion`, `tipo`, `v
 (583, 170, 3, 'Cambio de aceite.\r\nTensionar cadena.', 'Mano de obra', 5000, '2026-10-01 21:02:01'),
 (584, 170, 3, '✅ Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-10-01 21:02:13'),
 (585, 161, 3, '✅ Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-10-01 21:29:14'),
-(586, 171, 3, '🆕 Caso creado como continuación del caso anterior #161', 'Mano de obra', 0, '2026-10-01 21:29:35'),
 (587, 173, 3, 'Cargar batería', 'Mano de obra', 7000, '2026-10-01 23:46:02'),
 (588, 173, 3, 'Costos de taller.', 'Mano de obra', 13000, '2026-10-02 16:04:56'),
 (589, 173, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-10-02 16:05:16'),
@@ -815,7 +813,6 @@ INSERT INTO `avances` (`id`, `caso_id`, `mecanico_id`, `descripcion`, `tipo`, `v
 (698, 194, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-10-24 01:01:18'),
 (699, 185, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-10-24 01:03:24'),
 (700, 215, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-10-24 01:26:48'),
-(701, 216, 3, '🆕 Caso creado como continuación del caso anterior #42', 'Mano de obra', 0, '2026-10-24 01:31:21'),
 (702, 218, 6, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-10-26 14:24:11'),
 (703, 218, 6, 'Recortar y ajustar cadena.', 'Mano de obra', 7000, '2026-10-26 14:25:36'),
 (704, 218, 6, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-10-26 14:25:57'),
@@ -887,11 +884,11 @@ INSERT INTO `avances` (`id`, `caso_id`, `mecanico_id`, `descripcion`, `tipo`, `v
 (771, 242, 6, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-10 18:12:11'),
 (772, 243, 6, 'Cambio de aceite.', 'Mano de obra', 5000, '2026-11-10 23:34:33'),
 (773, 243, 6, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-10 23:34:41'),
-(774, 244, 6, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-10 23:35:48');
-INSERT INTO `avances` (`id`, `caso_id`, `mecanico_id`, `descripcion`, `tipo`, `valor`, `fecha`) VALUES
+(774, 244, 6, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-10 23:35:48'),
 (775, 244, 6, 'Cambio fluido de frenos.', 'Mano de obra', 25000, '2026-11-10 23:37:43'),
 (776, 244, 6, 'Ajuste guardabarro delantero/ Ajuste guardaCadena.', 'Mano de obra', 15000, '2026-11-10 23:51:33'),
-(777, 244, 6, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-11 00:00:48'),
+(777, 244, 6, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-11 00:00:48');
+INSERT INTO `avances` (`id`, `caso_id`, `mecanico_id`, `descripcion`, `tipo`, `valor`, `fecha`) VALUES
 (778, 245, 3, 'Cambio de aceite', 'Mano de obra', 5000, '2026-11-11 22:29:27'),
 (779, 245, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-11 22:29:34'),
 (780, 246, 3, 'Cambo aceite', 'Mano de obra', 5000, '2026-11-11 23:27:29'),
@@ -905,7 +902,104 @@ INSERT INTO `avances` (`id`, `caso_id`, `mecanico_id`, `descripcion`, `tipo`, `v
 (788, 248, 3, 'bajar/subir rueda trasera', 'Mano de obra', 10000, '2026-11-14 22:40:17'),
 (789, 248, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-14 23:09:52'),
 (790, 247, 3, 'Servicio taller.', 'Mano de obra', 300000, '2026-11-14 23:16:04'),
-(791, 247, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-14 23:16:20');
+(791, 247, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-14 23:16:20'),
+(792, 246, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-17 15:40:44'),
+(793, 251, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-17 15:42:15'),
+(794, 216, 3, 'Taller.', 'Mano de obra', 400000, '2026-11-17 16:33:15'),
+(795, 252, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-18 16:39:34'),
+(796, 251, 3, 'Mantenimiento de barras.', 'Mano de obra', 50000, '2026-11-19 00:32:08'),
+(797, 251, 3, 'Reparación de tacómetro', 'Mano de obra', 25000, '2026-11-19 00:32:37'),
+(798, 251, 3, 'Cambio de carenado.', 'Mano de obra', 25000, '2026-11-19 00:33:01'),
+(799, 251, 3, 'Cambio de guayas.', 'Mano de obra', 15000, '2026-11-19 00:33:31'),
+(800, 216, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-19 14:10:45'),
+(801, 254, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-19 15:45:04'),
+(802, 256, 3, 'Cambio de batería, Cambio de mando, Mantenimiento.', 'Mano de obra', 60000, '2026-11-20 16:55:55'),
+(803, 251, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-20 16:59:41'),
+(804, 235, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-20 17:02:15'),
+(805, 249, 3, 'Cambio de cunas de dirección y espejos.', 'Mano de obra', 40000, '2026-11-20 21:36:25'),
+(806, 249, 3, 'Cambio instalación de carenado.', 'Mano de obra', 30000, '2026-11-20 21:53:58'),
+(807, 257, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-21 14:42:40'),
+(809, 255, 3, 'Cambio rodamientos.', 'Mano de obra', 20000, '2026-11-21 20:55:52'),
+(810, 255, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-21 20:56:52'),
+(811, 254, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-21 21:01:54'),
+(812, 257, 3, 'Cambio medidor gasolina.', 'Mano de obra', 10000, '2026-11-21 21:03:41'),
+(813, 257, 3, 'Cambio guaya, piñón de velocímetro y escobillas.', 'Mano de obra', 25000, '2026-11-21 21:12:53'),
+(814, 257, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-21 21:13:47'),
+(815, 260, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-22 01:09:26'),
+(816, 260, 3, 'Cambio de guaya de velocímetro.', 'Mano de obra', 10000, '2026-11-22 01:10:08'),
+(817, 260, 3, 'Cambio direccional.', 'Mano de obra', 5000, '2026-11-22 01:13:17'),
+(818, 260, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-22 01:13:25'),
+(819, 168, 3, 'Ajustes de carburador.', 'Mano de obra', 20000, '2026-11-23 00:01:01'),
+(820, 259, 3, 'Ajuste de válvulas y carburador.', 'Mano de obra', 25000, '2026-11-23 15:02:56'),
+(821, 261, 3, 'Diagnóstico y cambio de corona.', 'Mano de obra', 40000, '2026-11-23 16:57:03'),
+(822, 261, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-23 16:58:55'),
+(823, 262, 3, 'Reinstalación de escape.', 'Mano de obra', 10000, '2026-11-23 20:05:13'),
+(824, 263, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-23 23:49:46'),
+(825, 263, 3, 'Cambio guaya velocímetro, 2 direccionales, piñon de velocímetro y rodamientos.', 'Mano de obra', 30000, '2026-11-23 23:51:40'),
+(826, 259, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-23 23:52:34'),
+(827, 262, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-23 23:55:15'),
+(828, 264, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-24 14:57:06'),
+(829, 264, 3, 'Cortar y ahustar cadena.', 'Mano de obra', 6000, '2026-11-24 14:57:54'),
+(830, 264, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-24 15:02:25'),
+(831, 266, 3, 'Ajuste de cunas. tuerca floja', 'Mano de obra', 5000, '2026-11-25 23:55:48'),
+(832, 266, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-25 23:55:56'),
+(833, 256, 3, 'Mantenimiento barras', 'Mano de obra', 60000, '2026-11-26 14:33:05'),
+(834, 267, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-26 14:35:08'),
+(835, 267, 3, 'Cambio eje cank', 'Mano de obra', 40000, '2026-11-26 14:42:19'),
+(836, 267, 3, 'Cambio de pedales y gato', 'Mano de obra', 50000, '2026-11-26 14:42:45'),
+(837, 265, 3, 'Taller', 'Mano de obra', 150000, '2026-11-27 14:03:43'),
+(838, 267, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-28 21:27:53'),
+(840, 180, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-30 15:12:04'),
+(841, 273, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-11-30 15:23:08'),
+(842, 273, 3, 'Taller.', 'Mano de obra', 24000, '2026-11-30 15:26:16'),
+(843, 273, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-30 15:26:57'),
+(844, 253, 3, 'Cambio de amortiguadores.', 'Mano de obra', 20000, '2026-11-30 15:27:58'),
+(845, 168, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-11-30 15:30:10'),
+(846, 269, 3, 'Taller', 'Mano de obra', 40000, '2026-11-30 18:38:26'),
+(847, 274, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-12-01 15:58:45'),
+(848, 270, 3, 'Limpieza y ajuste de carburador.', 'Mano de obra', 60000, '2026-12-01 19:52:50'),
+(849, 270, 3, 'Cambio líquido de frenos.', 'Mano de obra', 20000, '2026-12-01 19:54:04'),
+(850, 270, 3, 'Cambio de switch.', 'Mano de obra', 30000, '2026-12-01 19:54:42'),
+(851, 270, 3, 'Carga de batería, ajustes varios.', 'Mano de obra', 40000, '2026-12-01 19:56:20'),
+(852, 270, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-01 21:42:05'),
+(853, 275, 3, 'Mantenimiento de arranque eléctrico.', 'Mano de obra', 20000, '2026-12-02 17:06:12'),
+(854, 275, 3, 'Mantenimiento tanque y filtro de aire.', 'Mano de obra', 30000, '2026-12-02 17:06:41'),
+(855, 275, 9, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-02 19:04:40'),
+(856, 269, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-03 18:55:47'),
+(857, 271, 3, 'Taller.', 'Mano de obra', 180000, '2026-12-03 22:32:53'),
+(858, 237, 3, 'MAntenimiento de suspensión delantera.', 'Mano de obra', 60000, '2026-12-03 22:52:40'),
+(859, 237, 3, 'Alineación de soporte barras de suspensión (montaje rearmado).', 'Mano de obra', 30000, '2026-12-03 22:53:31'),
+(860, 237, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-03 22:54:06'),
+(861, 276, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-12-03 22:54:20'),
+(862, 277, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-12-05 14:09:40'),
+(863, 277, 3, 'Cambio de tren de arrastre.', 'Mano de obra', 20000, '2026-12-05 14:10:00'),
+(864, 277, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-05 14:10:21'),
+(866, 278, 3, 'Cambio de discos de embrague.', 'Mano de obra', 50000, '2026-12-05 16:25:55'),
+(867, 278, 3, 'Cambio de guaya velocímetro y pastillas.', 'Mano de obra', 20000, '2026-12-05 16:33:59'),
+(868, 278, 3, 'Cambio de guardamanos.', 'Mano de obra', 10000, '2026-12-05 16:35:18'),
+(869, 279, 3, 'Conexionado de Cdi.', 'Mano de obra', 50000, '2026-12-05 16:45:23'),
+(870, 278, 3, 'Cambio de bandas freno trasero, ajuste y lubricación de cadena.', 'Mano de obra', 15000, '2026-12-05 17:19:52'),
+(871, 279, 3, 'Cambio de guaya de embrague.', 'Mano de obra', 6000, '2026-12-05 19:49:40'),
+(872, 278, 3, 'Cambio de espárragos porta plato', 'Mano de obra', 10000, '2026-12-06 00:07:51'),
+(873, 280, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-12-06 00:23:00'),
+(874, 280, 3, 'No hay repuestos en el mercado. Se modificaron bujes instalados para dar ajuste.', 'Mano de obra', 40000, '2026-12-06 00:24:23'),
+(875, 280, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-06 05:59:55'),
+(876, 279, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-06 06:01:45'),
+(877, 268, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-06 06:02:55'),
+(878, 263, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-06 06:03:54'),
+(879, 278, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-07 18:11:22'),
+(880, 274, 3, 'Taller', 'Mano de obra', 150000, '2026-12-09 15:57:08'),
+(881, 274, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-09 15:57:49'),
+(882, 281, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-12-09 18:30:17'),
+(883, 282, 3, 'Ajuste de válvulas.', 'Mano de obra', 30000, '2026-12-10 00:08:46'),
+(884, 282, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-10 00:18:03'),
+(885, 283, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-12-10 02:17:53'),
+(886, 283, 3, 'Ajuste de válvulas.', 'Mano de obra', 0, '2026-12-10 02:18:23'),
+(887, 283, 3, 'Cambio tren de arrastre, ajuste de carburador.', 'Mano de obra', 25000, '2026-12-10 02:19:23'),
+(888, 283, 3, 'Caso cerrado por el mecánico.', 'Mano de obra', 0, '2026-12-10 02:19:32'),
+(889, 284, 3, '🆕 Caso creado por falla o servicio diferente', 'Mano de obra', 0, '2026-12-10 02:33:49'),
+(890, 284, 3, 'Mantenimiento bomba de freno', 'Mano de obra', 15000, '2026-12-10 02:34:17'),
+(891, 284, 3, 'Recarga de batería.', 'Mano de obra', 5000, '2026-12-10 02:35:22');
 
 -- --------------------------------------------------------
 
@@ -1091,7 +1185,7 @@ INSERT INTO `casos` (`id`, `vehiculo_id`, `mecanico_id`, `fecha_ingreso`, `hora_
 (165, 111, 6, '2026-09-28', NULL, 'Cambio de switch', 'Continuación del caso #126', '', 'cerrado', '2026-09-28 17:26:49', 6, 20000, 0, 20000.00),
 (166, 133, 3, '2026-09-29', '17:39:35', 'Falla en la caja de cambios', NULL, NULL, 'cerrado', '2026-10-05 19:23:04', 3, 105000, 0, 77800.00),
 (167, 134, 3, '2026-09-30', '11:28:07', 'Rueda trasera se queda frenada.', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
-(168, 135, 3, '2026-09-30', '19:04:17', 'Dificíl encender en las mañanas.', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
+(168, 135, 3, '2026-09-30', '19:04:17', 'Dificíl encender en las mañanas.', NULL, NULL, 'cerrado', '2026-11-30 10:30:10', 3, 125200, 0, 57960.00),
 (169, 102, 6, '2026-09-30', NULL, 'Nofrena delantero', '', '', 'cerrado', '2026-10-05 21:40:20', 3, 12750, 0, 12750.00),
 (170, 31, 3, '2026-10-01', NULL, 'Cambio de aceite.', '', '', 'cerrado', '2026-10-01 16:02:13', 3, 5000, 0, 5000.00),
 (171, 37, 3, '2026-10-01', NULL, 'Se ahoga, no revoluciona.', 'Continuación del caso #161', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
@@ -1103,7 +1197,7 @@ INSERT INTO `casos` (`id`, `vehiculo_id`, `mecanico_id`, `fecha_ingreso`, `hora_
 (177, 139, 6, '2026-10-05', '14:04:20', 'Consume el aceite y tira humo.', NULL, NULL, 'cerrado', '2026-10-08 16:34:07', 3, 360400, 0, 218228.00),
 (178, 140, 6, '2026-10-05', '15:01:44', 'Falla en el embrague, patina la prensa.', NULL, NULL, 'cerrado', '2026-10-05 19:18:19', 6, 124000, 0, 65000.00),
 (179, 141, 6, '2026-10-05', '18:22:48', 'No frena delantero.', NULL, NULL, 'cerrado', '2026-10-06 18:37:29', 6, 63000, 0, 59700.00),
-(180, 35, 3, '2026-10-05', '19:26:43', 'Escape flojo, suena mal.\r\nAbona:50- 200- 200', 'Nivel de aceite bajo.', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
+(180, 35, 3, '2026-10-05', '19:26:43', 'Escape flojo, suena mal.\r\nAbona:50- 200- 200', 'Nivel de aceite bajo.', '', 'cerrado', '2026-11-30 10:12:04', 3, 494700, 700, 218464.00),
 (181, 16, 6, '2026-10-06', '09:19:51', 'Rueda trasera traquea.', '', '', 'abierto', NULL, 6, NULL, 0, NULL),
 (182, 142, 6, '2026-10-06', '11:51:43', 'No Enciende, estuvo guardada, revisión general y reportar para autorizar servicio.', 'Carburador fue cambiado por otro que no corresponde.', NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
 (183, 88, 6, '2026-10-06', '17:44:35', 'Freno no funciona', 'Eje partido.', '', 'cerrado', '2026-10-06 17:47:19', 6, 25000, 0, 25000.00),
@@ -1139,7 +1233,7 @@ INSERT INTO `casos` (`id`, `vehiculo_id`, `mecanico_id`, `fecha_ingreso`, `hora_
 (213, 165, 6, '2026-10-22', '15:10:33', 'Cambio tren de arrastre.', NULL, NULL, 'cerrado', '2026-10-22 15:39:18', 6, 10000, 0, 10000.00),
 (214, 102, 6, '2026-10-23', '10:48:46', 'Cambio aceite', 'Real', '', 'cerrado', '2026-10-23 10:49:34', 6, 30000, 0, 6000.00),
 (215, 141, 3, '2026-10-23', '20:26:48', 'Cambio tren de arrastre y bujes de tijera.', '', '', 'cerrado', '2026-11-02 09:28:22', 6, 197000, 0, 93000.00),
-(216, 44, 3, '2026-10-23', '20:31:21', 'Refrigerante se baja de nivèl', 'Continuación del caso #42', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
+(216, 44, 3, '2026-10-23', '20:31:21', 'Refrigerante se baja de nivèl', 'Continuación del caso #42', '', 'cerrado', '2026-11-19 09:10:45', 3, 576000, 0, 420000.00),
 (217, 166, 3, '2026-10-23', '20:37:14', 'Se ahoga, tira humo negro.', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
 (218, 100, 6, '2026-10-26', '09:24:11', 'Ajustar cadena', '', '', 'cerrado', '2026-10-26 09:25:57', 6, 7000, 0, 7000.00),
 (219, 167, 6, '2026-10-26', '09:31:11', 'Tren de arrastre y rodamientos en mal estado.', NULL, NULL, 'cerrado', '2026-10-26 09:36:45', 6, 24000, 2000, 16000.00),
@@ -1158,9 +1252,9 @@ INSERT INTO `casos` (`id`, `vehiculo_id`, `mecanico_id`, `fecha_ingreso`, `hora_
 (232, 18, 3, '2026-11-03', '09:50:11', 'Cadena descolgada.', '', '', 'cerrado', '2026-11-03 09:50:54', 3, 10000, 0, 10000.00),
 (233, 175, 3, '2026-11-04', '13:32:59', 'Palanca de cambios se descuelga', '', '', 'cerrado', '2026-11-05 09:12:09', 3, 10000, 0, 6000.00),
 (234, 176, 3, '2026-11-04', '15:57:35', 'Switch dañado por robo', NULL, NULL, 'cerrado', '2026-11-05 09:11:46', 3, 76000, 40000, 31500.00),
-(235, 9, 3, '2026-11-04', '18:53:53', 'No enciende.', 'No es por gasolina.', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
+(235, 9, 3, '2026-11-04', '18:53:53', 'No enciende.', 'No es por gasolina.', '', 'cerrado', '2026-11-20 12:02:15', 3, 487500, 0, 229200.00),
 (236, 177, 3, '2026-11-05', '11:16:07', 'Mucho tiempo guardada', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
-(237, 51, 3, '2026-11-05', '18:13:25', 'Cambio aceite', '', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
+(237, 51, 3, '2026-11-05', '18:13:25', 'Cambio aceite', '', '', 'cerrado', '2026-12-03 17:54:06', 3, 120000, 120000, -24000.00),
 (238, 153, 3, '2026-11-06', '15:08:18', 'Cambio de aceite', '', '', 'cerrado', '2026-11-06 15:08:43', 3, 3000, 0, 3000.00),
 (239, 174, 3, '2026-11-06', '19:28:15', 'Consumo de gasolina', '', '', 'cerrado', '2026-11-10 12:38:37', 6, 75000, 0, 13550.00),
 (240, 178, 6, '2026-11-07', '16:19:50', 'cambio tren arrastre', NULL, NULL, 'cerrado', '2026-11-07 16:21:09', 6, 20000, 0, 20000.00),
@@ -1169,11 +1263,45 @@ INSERT INTO `casos` (`id`, `vehiculo_id`, `mecanico_id`, `fecha_ingreso`, `hora_
 (243, 180, 6, '2026-11-10', '18:34:09', 'Cambio aceite.', NULL, NULL, 'cerrado', '2026-11-10 18:34:41', 6, 5000, 0, 5000.00),
 (244, 106, 6, '2026-11-10', '18:35:48', 'Ajustes', '', '', 'cerrado', '2026-11-10 19:00:48', 6, 45200, 0, 42200.00),
 (245, 181, 3, '2026-11-11', '17:29:05', 'cambio aceite', NULL, NULL, 'cerrado', '2026-11-11 17:29:34', 3, 5000, 0, 5000.00),
-(246, 182, 3, '2026-11-11', '18:24:27', 'Guaya embrague rota', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
+(246, 182, 3, '2026-11-11', '18:24:27', 'Guaya embrague rota', NULL, NULL, 'cerrado', '2026-11-17 10:40:44', 3, 76400, 1400, 10000.00),
 (247, 183, 6, '2026-11-12', '10:40:48', 'Fallan 4Ta', NULL, NULL, 'cerrado', '2026-11-14 18:16:20', 3, 305000, 0, 301000.00),
 (248, 111, 6, '2026-11-13', '10:57:36', 'Dirección golpetea.', '', '', 'cerrado', '2026-11-14 18:09:52', 3, 112000, 0, 78600.00),
 (249, 184, 3, '2026-11-14', '13:20:53', 'Base embrague rota.', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
-(250, 145, 3, '2026-11-14', '17:02:38', 'Cambio aceite.', '', '', 'cerrado', '2026-11-14 17:03:22', 3, 3000, 0, 3000.00);
+(250, 145, 3, '2026-11-14', '17:02:38', 'Cambio aceite.', '', '', 'cerrado', '2026-11-14 17:03:22', 3, 3000, 0, 3000.00),
+(251, 182, 3, '2026-11-17', '10:42:15', 'Mantenimiento General.', '', '', 'cerrado', '2026-11-20 11:59:41', 3, 381000, 0, 153880.00),
+(252, 152, 3, '2025-10-24', '09:01:13', 'Pierde gasolina por mangueras.', NULL, NULL, 'cerrado', '2026-11-18 11:39:34', 3, 10000, 0, 5272.00),
+(253, 185, 3, '2026-11-18', '17:28:31', 'fuga de gsolina-', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
+(254, 174, 3, '2026-11-19', '10:45:04', 'Palanca floja', '', '', 'cerrado', '2026-11-21 16:01:53', 3, 56500, 0, 10000.00),
+(255, 186, 3, '2026-11-20', '11:05:17', 'Llanta se mueve axialmente', NULL, NULL, 'cerrado', '2026-11-21 15:56:52', 3, 44000, 0, 36000.00),
+(256, 33, 3, '2026-11-20', '11:55:49', 'Revisión general', '', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
+(257, 32, 3, '2026-11-21', '09:42:40', 'Arranque eléctrico no funciona', '', '', 'cerrado', '2026-11-21 16:13:47', 3, 40000, 5000, 31400.00),
+(258, 187, 3, '2026-11-21', '11:17:24', 'Llega el motor repartido en dos costales.', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
+(259, 48, 3, '2026-11-21', '14:01:19', 'Se apagó', '', '', 'cerrado', '2026-11-23 18:52:33', 3, 60500, 500, 28908.33),
+(260, 81, 3, '2026-11-21', '20:09:26', 'Ajustes', '', '', 'cerrado', '2026-11-21 20:13:25', 3, 20000, 0, 18000.00),
+(261, 188, 3, '2026-11-23', '10:26:55', 'No enciende', NULL, NULL, 'cerrado', '2026-11-23 11:58:55', 3, 45000, 5000, 37500.00),
+(262, 189, 3, '2026-11-23', '15:02:38', 'Escape partido en dos.', NULL, NULL, 'cerrado', '2026-11-23 18:55:15', 3, 48400, 0, 37200.00),
+(263, 81, 3, '2026-11-23', '18:49:46', 'Cambio de guaya velocímetro', '', '', 'cerrado', '2026-12-06 01:03:54', 3, 42000, 0, 39000.00),
+(264, 18, 3, '2026-11-24', '09:57:06', 'Corte de cadena.', '', '', 'cerrado', '2026-11-24 10:02:25', 3, 10000, 0, 8800.00),
+(265, 190, 3, '2026-11-24', '11:21:22', 'Verificar culata.', NULL, NULL, 'cerrado', '2026-11-28 16:29:41', 3, 190000, 30000, 130560.00),
+(266, 191, 3, '2026-11-24', '11:24:55', 'Cunas  de dirección flojas.', NULL, NULL, 'cerrado', '2026-11-25 18:55:56', 3, 5000, 0, 5000.00),
+(267, 152, 3, '2026-11-26', '09:35:08', 'Mantenimiento', '', '', 'cerrado', '2026-11-28 16:27:53', 3, 318200, 200, 122210.00),
+(268, 192, 3, '2026-11-27', '08:59:14', 'Revisión.', NULL, NULL, 'cerrado', '2026-12-06 01:02:55', 3, 0, 0, 0.00),
+(269, 193, 3, '2026-11-27', '13:57:32', 'Sin frenos.', NULL, NULL, 'cerrado', '2026-12-03 13:55:47', 3, 82000, 2000, 44400.00),
+(270, 194, 3, '2026-11-27', '17:00:44', 'No enciende.', NULL, NULL, 'cerrado', '2026-12-01 16:42:05', 3, 150000, 10000, 140000.00),
+(271, 195, 3, '2026-11-28', '09:29:59', 'No enciende.', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
+(272, 196, 3, '2026-11-28', '16:17:46', 'Mejorarla poco a poco.', NULL, NULL, 'abierto', NULL, NULL, NULL, 0, 0.00),
+(273, 56, 3, '2026-11-30', '10:23:08', 'Acelerador se pega.', '', '', 'cerrado', '2026-11-30 10:26:57', 3, 30000, 0, 26300.00),
+(274, 165, 3, '2026-12-01', '10:58:45', 'Ruidos de motor y prensa deslizándose.', '', '', 'cerrado', '2026-12-09 10:57:49', 3, 409000, 0, 198500.00),
+(275, 197, 3, '2026-12-02', '12:05:13', 'Arranque eléctrico no funciona.', NULL, NULL, 'cerrado', '2026-12-02 14:04:40', 9, 50000, 0, 50000.00),
+(276, 51, 3, '2026-12-03', '17:54:19', 'Motor tira humo.', '', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
+(277, 69, 3, '2026-12-05', '09:09:40', 'Sonidos en la cadena.', '', '', 'cerrado', '2026-12-05 09:10:21', 3, 20000, 0, 20000.00),
+(278, 31, 3, '2026-12-05', '09:25:07', 'Cambio de discos de embrague.', '', '', 'cerrado', '2026-12-07 13:11:22', 3, 182000, 0, 142900.00),
+(279, 198, 3, '2026-12-05', '09:32:22', 'No enciende, sistema eléctrico destruido.', NULL, NULL, 'cerrado', '2026-12-06 01:01:45', 3, 60300, 0, 57200.00),
+(280, 175, 3, '2026-12-05', '19:23:00', 'Ruido en bujes de tijera.', '', '', 'cerrado', '2026-12-06 00:59:55', 3, 40000, 0, 40000.00),
+(281, 188, 3, '2026-12-09', '13:30:17', 'Se apaga durante la marcha.', 'Les quedó mal hecho el trabajo. La moto se me apaga', '', 'abierto', NULL, NULL, NULL, 0, 0.00),
+(282, 199, 3, '2026-12-09', '19:08:26', 'Difícil encender', NULL, NULL, 'cerrado', '2026-12-09 19:18:03', 3, 30000, 0, 30000.00),
+(283, 190, 3, '2026-12-09', '21:17:53', 'Ajuste de válvulas.', '', '', 'cerrado', '2026-12-09 21:19:32', 3, 25000, 0, 25000.00),
+(284, 32, 3, '2026-12-09', '21:33:49', 'Batería descargada.', '', '', 'abierto', NULL, NULL, NULL, 0, 0.00);
 
 -- --------------------------------------------------------
 
@@ -1330,7 +1458,39 @@ INSERT INTO `caso_repuestos` (`id`, `caso_id`, `parte_id`, `usuario_id`, `cantid
 (132, 242, 67, 6, 1.00, 550.00, 5000.00, 5000.00, '2026-11-10 17:42:15'),
 (133, 247, 149, 6, 1.00, 4000.00, 5000.00, 5000.00, '2026-11-12 15:41:52'),
 (134, 248, 113, 6, 1.00, 10400.00, 32000.00, 32000.00, '2026-11-13 15:58:07'),
-(135, 248, 187, 6, 2.00, 3000.00, 5000.00, 10000.00, '2026-11-13 16:40:40');
+(135, 248, 187, 6, 2.00, 3000.00, 5000.00, 10000.00, '2026-11-13 16:40:40'),
+(136, 252, 57, 3, 47.00, 24.00, 100.00, 4700.00, '2026-11-18 16:39:19'),
+(137, 252, 65, 3, 1.00, 3600.00, 5000.00, 5000.00, '2026-11-18 16:39:19'),
+(138, 253, 57, 3, 25.00, 24.00, 100.00, 2500.00, '2026-11-18 22:30:24'),
+(139, 168, 57, 3, 10.00, 24.00, 100.00, 1000.00, '2026-11-20 15:29:58'),
+(141, 249, 178, 3, 1.00, 17000.00, 19000.00, 19000.00, '2026-11-20 21:29:47'),
+(142, 255, 188, 3, 4.00, 2000.00, 6000.00, 24000.00, '2026-11-21 14:34:07'),
+(143, 259, 65, 3, 1.00, 2491.67, 5000.00, 5000.00, '2026-11-21 19:01:54'),
+(144, 259, 57, 3, 25.00, 24.00, 100.00, 2500.00, '2026-11-21 19:01:54'),
+(145, 257, 142, 3, 1.00, 1800.00, 0.00, 0.00, '2026-11-21 21:04:25'),
+(146, 257, 142, 3, 1.00, 1800.00, 5000.00, 5000.00, '2026-11-21 21:10:18'),
+(147, 261, 77, 3, 1.00, 2500.00, 5000.00, 5000.00, '2026-11-23 15:38:33'),
+(148, 262, 79, 3, 1.00, 1200.00, 5000.00, 5000.00, '2026-11-23 20:04:42'),
+(149, 263, 6, 3, 1.00, 3000.00, 12000.00, 12000.00, '2026-11-23 23:50:15'),
+(150, 171, 76, 3, 1.00, 24000.00, 30000.00, 30000.00, '2026-11-25 23:58:24'),
+(151, 267, 191, 3, 1.00, 2500.00, 3500.00, 3500.00, '2026-11-26 15:03:32'),
+(152, 267, 171, 3, 1.00, 1440.00, 5000.00, 5000.00, '2026-11-26 15:05:36'),
+(153, 171, 190, 3, 1.00, 1750.00, 3500.00, 3500.00, '2026-11-26 15:15:13'),
+(154, 171, 72, 3, 1.00, 4200.00, 5000.00, 5000.00, '2026-11-26 15:15:43'),
+(155, 171, 189, 3, 1.00, 18450.00, 23000.00, 23000.00, '2026-11-26 15:16:56'),
+(156, 265, 171, 3, 1.00, 1440.00, 5000.00, 5000.00, '2026-11-27 14:01:51'),
+(157, 272, 189, 3, 1.00, 18450.00, 23000.00, 23000.00, '2026-11-28 21:18:24'),
+(158, 272, 190, 3, 2.00, 1750.00, 3500.00, 7000.00, '2026-11-28 21:19:32'),
+(159, 182, 57, 3, 40.00, 24.00, 150.00, 6000.00, '2026-12-01 21:45:37'),
+(160, 182, 79, 3, 1.00, 1200.00, 5000.00, 5000.00, '2026-12-02 15:17:44'),
+(161, 271, 57, 3, 30.00, 24.00, 150.00, 4500.00, '2026-12-03 19:01:38'),
+(162, 271, 57, 3, 25.00, 24.00, 150.00, 3750.00, '2026-12-03 19:03:27'),
+(163, 271, 71, 3, 1.00, 2450.00, 5000.00, 5000.00, '2026-12-03 20:26:37'),
+(164, 271, 133, 3, 1.00, 400.00, 1000.00, 1000.00, '2026-12-03 20:28:53'),
+(165, 271, 32, 3, 1.00, 9000.00, 10000.00, 10000.00, '2026-12-03 22:32:25'),
+(166, 279, 9, 3, 1.00, 3100.00, 4300.00, 4300.00, '2026-12-05 16:16:27'),
+(167, 272, 72, 3, 1.00, 4200.00, 5000.00, 5000.00, '2026-12-10 00:12:44'),
+(168, 272, 196, 3, 4.00, 800.00, 1200.00, 4800.00, '2026-12-10 00:58:41');
 
 -- --------------------------------------------------------
 
@@ -1378,6 +1538,36 @@ INSERT INTO `categorias_partes` (`id`, `nombre`, `descripcion`, `activo`, `creat
 (24, 'Eléctrico', 'Terminales, cables, sockets, bobinasEtc.', 1, '2026-07-10 09:01:58', '2026-07-22 11:47:41'),
 (25, 'Empaquetaduras', 'Empaques de motor.', 1, '2026-07-10 09:01:58', '2026-07-22 11:47:41'),
 (26, 'Carburador', 'Kits de reparaciòn, vàlvulas, surtidores etc.', 1, '2026-07-10 09:01:58', '2026-07-10 09:01:58');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clientes`
+--
+
+CREATE TABLE `clientes` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(200) NOT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
+  `correo` varchar(150) DEFAULT NULL,
+  `observaciones` text DEFAULT NULL,
+  `estado` enum('activo','inactivo') NOT NULL DEFAULT 'activo',
+  `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp(),
+  `fecha_actualizacion` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `clientes`
+--
+
+INSERT INTO `clientes` (`id`, `nombre`, `telefono`, `correo`, `observaciones`, `estado`, `fecha_creacion`, `fecha_actualizacion`) VALUES
+(1, 'Lina Paola 8a', NULL, NULL, NULL, 'activo', '2026-11-27 08:59:14', '2026-11-27 08:59:14'),
+(2, 'Fernando Motos', '3214621632', NULL, 'Vendedor de motos.', 'activo', '2026-11-27 08:59:14', '2026-11-27 08:59:14'),
+(3, 'Jordan @riggs99', NULL, NULL, NULL, 'activo', '2026-11-27 13:57:32', '2026-11-27 13:57:32'),
+(4, 'Oscar Molano', '3128356195', NULL, NULL, 'activo', '2026-11-28 16:17:46', '2026-11-30 10:41:07'),
+(5, 'Marcos Motos', '3146381494', NULL, NULL, 'activo', '2026-12-02 12:05:12', '2026-12-02 12:05:12'),
+(6, 'Vendo motos', NULL, NULL, NULL, 'activo', '2026-12-05 09:32:22', '2026-12-05 09:32:22'),
+(7, 'Claudia?', NULL, NULL, NULL, 'activo', '2026-12-09 19:08:26', '2026-12-09 19:08:26');
 
 -- --------------------------------------------------------
 
@@ -1517,8 +1707,7 @@ INSERT INTO `compras_caso` (`id`, `caso_id`, `usuario_id`, `descripcion`, `prove
 (115, 239, 6, 'Carburador.', 'Chiquimotos', 1.00, 55000.00, 65000.00, 65000.00, '2026-11-10 09:29:55', ''),
 (116, 244, 6, 'Tornillos Y chapetas.', 'Tornillería SurColombiana', 1.00, 3000.00, 5200.00, 5200.00, '2026-11-10 18:36:39', ''),
 (117, 246, 3, 'Guaya embrague', 'Mundimotos.', 1.00, 9000.00, 10400.00, 10400.00, '2026-11-11 18:25:36', ''),
-(118, 246, 3, 'Aceite Motul 7100m *2 Refrigerante Motul', 'Mundimotos.', 1.00, 30000.00, 35000.00, 35000.00, '2026-11-11 18:26:38', ''),
-(119, 216, 6, 'Gasolina', 'Sideral', 1.00, 20000.00, 20000.00, 20000.00, '2026-11-12 13:35:42', ''),
+(118, 246, 3, 'Aceite Motul 7100 20/50', 'Mundimotos.', 1.00, 56000.00, 56000.00, 56000.00, '2026-11-11 18:26:38', ''),
 (120, 216, 6, 'Gasolina', 'Las Palmas', 1.00, 20000.00, 20000.00, 20000.00, '2026-11-12 13:36:13', ''),
 (121, 72, 6, 'Piñón árbol de levas.', '', 1.00, 8000.00, 8000.00, 8000.00, '2026-11-12 14:21:29', ''),
 (122, 72, 6, 'Kit medio xr/cbf', 'Chiquimotos', 1.00, 8850.00, 8850.00, 8850.00, '2026-11-12 14:22:19', ''),
@@ -1537,7 +1726,129 @@ INSERT INTO `compras_caso` (`id`, `caso_id`, `usuario_id`, `descripcion`, `prove
 (135, 198, 6, 'Guaya acelerador.', 'Chiquimotos', 1.00, 12750.00, 15000.00, 15000.00, '2026-11-12 15:17:49', ''),
 (136, 227, 6, 'Bomba freno delantero', 'Chiquimotos', 1.00, 25000.00, 30000.00, 30000.00, '2026-11-12 16:42:26', ''),
 (137, 248, 3, 'Pastillas osaka', 'Chiquimotos', 1.00, 17000.00, 20000.00, 20000.00, '2026-11-13 17:45:34', ''),
-(138, 249, 3, 'Base y manigueta original', 'Uma Japonesa', 1.00, 31000.00, 42000.00, 42000.00, '2026-11-14 13:21:43', '');
+(138, 249, 3, 'Base y manigueta original', 'Uma Japonesa', 1.00, 31000.00, 42000.00, 42000.00, '2026-11-14 13:21:43', ''),
+(139, 251, 3, 'Tapizado cojín', '', 1.00, 40000.00, 40000.00, 40000.00, '2026-11-18 19:22:34', ''),
+(140, 251, 3, 'Forros Defensa', '', 1.00, 25000.00, 25000.00, 25000.00, '2026-11-18 19:23:02', ''),
+(141, 251, 3, 'Carenado completo.', 'Chiquimotos', 1.00, 97000.00, 119000.00, 119000.00, '2026-11-18 19:26:13', ''),
+(142, 251, 3, 'Retenedores de barra', 'Chiquimotos', 1.00, 19420.00, 23000.00, 23000.00, '2026-11-18 19:27:13', ''),
+(143, 251, 3, 'Base y manigueta original', 'Uma Japonesa', 1.00, 30000.00, 39000.00, 39000.00, '2026-11-18 19:28:20', ''),
+(144, 251, 3, 'Guaya velocímetro.', 'Mundimotos.', 1.00, 9700.00, 11000.00, 11000.00, '2026-11-18 19:29:39', ''),
+(145, 251, 3, 'Guaya Freno', 'Mundimotos.', 1.00, 6000.00, 9000.00, 9000.00, '2026-11-18 19:30:21', ''),
+(146, 254, 3, 'Eje de cambios', 'Chiquimotos', 1.00, 31500.00, 38000.00, 38000.00, '2026-11-19 10:46:31', ''),
+(147, 254, 3, 'Pedal de cambios.', 'Mundimotos.', 1.00, 10800.00, 12500.00, 12500.00, '2026-11-19 10:47:35', ''),
+(148, 253, 3, 'Filtro de aire', 'Chiquimotos', 1.00, 7700.00, 9600.00, 9600.00, '2026-11-19 15:28:51', ''),
+(149, 254, 3, 'Empaque tapa Cluth', 'Chiquimotos', 1.00, 4200.00, 6000.00, 6000.00, '2026-11-19 17:00:14', ''),
+(150, 249, 3, 'Espejos', 'Chiquimotos', 1.00, 11000.00, 15000.00, 15000.00, '2026-11-20 16:35:21', ''),
+(151, 249, 3, 'Carenado completo', 'Chiquimotos', 1.00, 98000.00, 135000.00, 135000.00, '2026-11-20 16:37:37', ''),
+(152, 260, 3, '6301 Gx', 'Chiquimotos.', 1.00, 2000.00, 5000.00, 5000.00, '2026-11-21 20:12:20', ''),
+(153, 168, 3, 'Diafragma carburador', 'Mundimotos', 1.00, 13000.00, 25000.00, 25000.00, '2026-11-22 19:00:35', ''),
+(154, 259, 3, 'Gasolina', 'Sideral', 1.00, 8000.00, 8000.00, 8000.00, '2026-11-23 10:36:31', ''),
+(155, 259, 3, 'Bujía', 'Chiquimotos', 1.00, 10000.00, 10000.00, 10000.00, '2026-11-23 10:37:00', ''),
+(156, 259, 3, 'Empanadas', 'La esquina.', 1.00, 10000.00, 10000.00, 10000.00, '2026-11-23 10:37:34', ''),
+(157, 262, 3, 'Soldadura de escape.', 'HorniEstufas.', 1.00, 5000.00, 25000.00, 25000.00, '2026-11-23 15:03:42', ''),
+(158, 262, 3, 'Tornillos 8*70 + tuerca arandela guasa', 'Tornillería.', 2.00, 2500.00, 4200.00, 8400.00, '2026-11-23 16:17:21', ''),
+(159, 264, 3, 'Tornillo 6*10mm', 'Tornillería surcolombiana', 2.00, 600.00, 2000.00, 4000.00, '2026-11-24 10:02:17', ''),
+(160, 256, 3, 'Mando izquierdo', 'Chiquimotos', 1.00, 20000.00, 25000.00, 25000.00, '2026-11-26 09:29:19', ''),
+(161, 256, 3, 'Retenes de barra', 'Chiquimotos', 2.00, 11050.00, 15500.00, 31000.00, '2026-11-26 09:32:47', ''),
+(162, 267, 3, 'Pedal de freno', 'Mundimotos', 1.00, 15150.00, 19000.00, 19000.00, '2026-11-26 09:36:12', ''),
+(163, 267, 3, 'Eje pasador gato central', 'Mundimotos', 1.00, 8500.00, 10000.00, 10000.00, '2026-11-26 09:37:06', ''),
+(164, 267, 3, 'Eje crank', 'Mundimotos', 1.00, 47000.00, 55000.00, 55000.00, '2026-11-26 09:37:53', ''),
+(165, 267, 3, 'Eje de cambios', 'Mundimotos', 1.00, 21900.00, 27000.00, 27000.00, '2026-11-26 09:38:40', ''),
+(166, 267, 3, 'Pedal de cambios', 'Mundimotos', 1.00, 10000.00, 12000.00, 12000.00, '2026-11-26 09:39:19', ''),
+(167, 267, 3, 'Pata gato lateral', 'Mundimotos', 1.00, 16500.00, 20000.00, 20000.00, '2026-11-26 09:40:14', ''),
+(168, 267, 3, 'Aceite Mobil', 'Chiquimotos', 1.00, 29500.00, 32000.00, 32000.00, '2026-11-26 10:04:25', ''),
+(169, 267, 3, 'Resorte pedal freno', 'Tornillería', 1.00, 2500.00, 3500.00, 3500.00, '2026-11-26 10:06:11', ''),
+(170, 267, 3, 'Pin zegger', 'Tornillería', 1.00, 800.00, 1200.00, 1200.00, '2026-11-26 10:06:39', ''),
+(171, 256, 3, 'Batería YB5LB', 'Chiquimotos', 1.00, 55000.00, 70000.00, 70000.00, '2026-11-26 10:12:38', ''),
+(172, 267, 3, 'Enradiado', 'Externo', 1.00, 30000.00, 30000.00, 30000.00, '2026-11-26 19:36:54', ''),
+(173, 267, 3, 'Montallanta', 'Externo', 1.00, 10000.00, 10000.00, 10000.00, '2026-11-26 19:37:20', ''),
+(174, 265, 3, 'Empaque Tapa Cluth', 'Chiquimotos', 1.00, 3000.00, 5000.00, 5000.00, '2026-11-27 09:02:31', ''),
+(175, 265, 3, 'Arandela acople escape', 'Akt la 4a', 1.00, 25000.00, 30000.00, 30000.00, '2026-11-27 13:36:45', ''),
+(176, 253, 3, 'Medidor de gasolina Original.', 'Japonesa', 1.00, 65000.00, 75000.00, 75000.00, '2026-11-27 13:49:54', ''),
+(177, 253, 3, 'Farola completa Kanuni', 'Mundimotos', 1.00, 32000.00, 40200.00, 40200.00, '2026-11-27 13:52:04', ''),
+(178, 269, 3, 'Bandas Japan', 'Chiquimotos', 2.00, 17800.00, 21000.00, 42000.00, '2026-11-27 14:00:58', ''),
+(179, 253, 3, 'Aceite Mobil', 'Chiquimotos', 1.00, 28000.00, 32000.00, 32000.00, '2026-11-28 12:21:03', ''),
+(180, 271, 3, 'Anillos vitrix 0.75', 'Mundimotos', 1.00, 15000.00, 18000.00, 18000.00, '2026-11-28 16:26:22', ''),
+(181, 253, 3, 'Amortiguadores Kanuni', 'Mundimotos', 1.00, 101745.00, 120000.00, 120000.00, '2026-11-28 16:31:04', ''),
+(182, 273, 3, 'Guaya acelerador', 'Chiquimotos', 1.00, 3700.00, 6000.00, 6000.00, '2026-11-30 10:24:10', ''),
+(183, 168, 3, 'Medidor de gasolina Original.', 'Japonesa', 1.00, 50000.00, 58200.00, 58200.00, '2026-11-30 10:29:27', ''),
+(184, 171, 3, 'Empaque Tapa Cluth', '', 1.00, 3500.00, 6000.00, 6000.00, '2026-11-30 10:38:14', ''),
+(185, 272, 3, 'Posapiés delanteros.', 'Chiquimotos', 1.00, 14900.00, 19000.00, 19000.00, '2026-11-30 10:46:39', ''),
+(186, 253, 3, 'Disco delantero Revo', 'Mundimotos', 1.00, 62000.00, 75200.00, 75200.00, '2026-11-30 10:49:08', ''),
+(187, 253, 3, 'Aceite Transmisión Motul', 'Mundimotos', 1.00, 18000.00, 25000.00, 25000.00, '2026-11-30 10:59:35', ''),
+(188, 182, 3, 'Cilindro.', 'Titomotos', 1.00, 88500.00, 150000.00, 150000.00, '2026-11-30 17:39:24', ''),
+(189, 182, 3, 'Bujía B8HS', 'Chiquimotos', 1.00, 5000.00, 12000.00, 12000.00, '2026-12-02 10:18:52', ''),
+(190, 276, 3, 'Rodamientos de árbol de levas.', 'Chiquimotos', 1.00, 13000.00, 23000.00, 23000.00, '2026-12-03 18:42:58', ''),
+(191, 276, 3, 'Cilindro.', 'Chiquimotos', 1.00, 130600.00, 185000.00, 185000.00, '2026-12-03 18:46:25', ''),
+(192, 276, 3, 'Tensores de cadenilla.', 'Chiquimotos', 1.00, 16000.00, 21700.00, 21700.00, '2026-12-03 18:47:30', ''),
+(193, 276, 3, 'Kit válvulas casarella', 'Chiquimotos', 1.00, 35000.00, 45000.00, 45000.00, '2026-12-03 18:49:12', ''),
+(194, 276, 3, 'Arbol de levas.', 'Chiquimotos', 1.00, 23000.00, 31700.00, 31700.00, '2026-12-03 18:50:40', ''),
+(195, 276, 3, 'Kit empaques Darrow', 'Chiquimotos', 1.00, 23000.00, 29000.00, 29000.00, '2026-12-04 09:04:31', ''),
+(196, 276, 3, 'Guías de válvulas.', 'Chiquimotos', 1.00, 40000.00, 45000.00, 45000.00, '2026-12-04 09:09:37', ''),
+(197, 276, 3, 'Piñón Arbol de levas.', 'Chiquimotos', 1.00, 10000.00, 22000.00, 22000.00, '2026-12-04 09:13:37', ''),
+(198, 274, 3, 'Anillos 0.25', 'Chiquimotos', 1.00, 15200.00, 22000.00, 22000.00, '2026-12-04 09:16:00', ''),
+(199, 274, 3, 'Kit empaques Original Akt', 'Chiquimotos', 1.00, 32000.00, 37000.00, 37000.00, '2026-12-04 09:17:02', ''),
+(200, 274, 3, 'Araña prensa.', 'Chiquimotos', 1.00, 48000.00, 55000.00, 55000.00, '2026-12-04 09:17:59', ''),
+(201, 274, 3, 'Piñón Arbol de levas.', 'Chiquimotos', 1.00, 10000.00, 22000.00, 22000.00, '2026-12-04 09:18:46', ''),
+(202, 274, 3, 'Kit de distribución', 'Akt la 4a', 1.00, 35000.00, 45000.00, 45000.00, '2026-12-04 10:16:39', ''),
+(203, 272, 3, 'Buje porta Sprocket', 'Mundimotos', 1.00, 13000.00, 15000.00, 15000.00, '2026-12-04 14:08:11', ''),
+(204, 276, 3, 'Automático completo.', 'Chiquimotos', 1.00, 110000.00, 135000.00, 135000.00, '2026-12-05 09:43:56', ''),
+(205, 276, 3, 'Cadena de levas.', 'Chiquimotos', 1.00, 30000.00, 35000.00, 35000.00, '2026-12-05 09:44:49', ''),
+(206, 276, 3, 'Biela Casarella', 'Chiquimotos', 1.00, 72000.00, 93000.00, 93000.00, '2026-12-05 09:45:35', ''),
+(207, 276, 3, 'Rodamientos de Cigüeñal Original', 'Chiquimotos', 2.00, 25200.00, 70000.00, 140000.00, '2026-12-05 09:46:36', ''),
+(208, 278, 3, 'Cauchos y remaches prensa.', 'Mundimotos', 1.00, 12000.00, 16000.00, 16000.00, '2026-12-05 11:23:01', ''),
+(209, 278, 3, 'Remachado de prensa.', 'Chiquimotos Rectificadora.', 1.00, 15000.00, 20000.00, 20000.00, '2026-12-05 11:23:49', ''),
+(210, 278, 3, 'Fresado de Prensa.', 'Chiquimotos Rectificadora.', 1.00, 100.00, 25000.00, 25000.00, '2026-12-05 11:25:19', ''),
+(211, 278, 3, 'Espárragos 10-1.25*60', 'Tornillería', 4.00, 3000.00, 4000.00, 16000.00, '2026-12-05 19:06:57', ''),
+(212, 276, 3, 'Farola completa Kanuni', 'Mundimotos', 1.00, 30000.00, 36000.00, 36000.00, '2026-12-05 19:09:18', ''),
+(213, 276, 3, 'Rodamiento 6204 Koyo', 'Mundimotos', 1.00, 6800.00, 8000.00, 8000.00, '2026-12-05 19:10:42', ''),
+(214, 276, 3, 'Rodamiento 6004 Koyo', 'Mundimotos', 1.00, 5100.00, 6000.00, 6000.00, '2026-12-05 19:11:41', ''),
+(215, 276, 3, 'Rodamiento 6002 Koyo', 'Chiquimotos', 1.00, 12000.00, 16000.00, 16000.00, '2026-12-05 19:15:09', ''),
+(216, 276, 3, 'Rodamiento 6002 Koyo', 'Chiquimotos', 1.00, 12500.00, 15100.00, 15100.00, '2026-12-05 19:16:05', ''),
+(217, 276, 3, 'Balancines', 'Titomotos', 1.00, 22800.00, 35900.00, 35900.00, '2026-12-05 19:17:00', ''),
+(218, 274, 3, 'Prensa portadiscos y discos.', 'Titomotos', 1.00, 57800.00, 60000.00, 60000.00, '2026-12-05 19:20:15', ''),
+(219, 274, 3, 'Tapas de Válvula', 'Chiquimotos', 2.00, 4000.00, 6000.00, 12000.00, '2026-12-09 10:56:17', ''),
+(220, 274, 3, 'Orings', 'Cauchos', 3.00, 1500.00, 2000.00, 6000.00, '2026-12-09 10:56:55', ''),
+(221, 272, 3, 'Prensa portadiscos Casarela.', 'Chiquimotos', 1.00, 67100.00, 67100.00, 67100.00, '2026-12-09 19:12:09', '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `compras_inventario`
+--
+
+CREATE TABLE `compras_inventario` (
+  `id` int(11) NOT NULL,
+  `proveedor_id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `fecha_compra` datetime NOT NULL DEFAULT current_timestamp(),
+  `forma_pago` enum('contado','credito','parcial') NOT NULL,
+  `total` decimal(14,2) NOT NULL DEFAULT 0.00,
+  `valor_pagado` decimal(14,2) NOT NULL DEFAULT 0.00,
+  `saldo_pendiente` decimal(14,2) NOT NULL DEFAULT 0.00,
+  `estado` enum('pendiente','parcial','pagada','anulada') NOT NULL DEFAULT 'pendiente',
+  `observaciones` text DEFAULT NULL,
+  `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `compras_inventario`
+--
+
+INSERT INTO `compras_inventario` (`id`, `proveedor_id`, `usuario_id`, `fecha_compra`, `forma_pago`, `total`, `valor_pagado`, `saldo_pendiente`, `estado`, `observaciones`, `fecha_creacion`) VALUES
+(1, 1, 3, '2026-11-20 01:16:56', 'contado', 800.00, 800.00, 0.00, 'pagada', NULL, '2026-11-20 01:16:56'),
+(2, 2, 3, '2026-11-21 09:31:22', 'contado', 10000.00, 10000.00, 0.00, 'pagada', NULL, '2026-11-21 09:31:22'),
+(3, 2, 3, '2026-11-21 09:41:30', 'contado', 11900.00, 11900.00, 0.00, 'pagada', NULL, '2026-11-21 09:41:30'),
+(4, 2, 3, '2026-11-26 08:56:18', 'contado', 36900.00, 36900.00, 0.00, 'pagada', NULL, '2026-11-26 08:56:18'),
+(5, 2, 3, '2026-11-26 09:18:44', 'contado', 8750.00, 8750.00, 0.00, 'pagada', NULL, '2026-11-26 09:18:44'),
+(6, 2, 3, '2026-11-26 10:02:50', 'contado', 2500.00, 2500.00, 0.00, 'pagada', NULL, '2026-11-26 10:02:50'),
+(7, 2, 3, '2026-11-30 10:55:11', 'contado', 10000.00, 10000.00, 0.00, 'pagada', NULL, '2026-11-30 10:55:11'),
+(8, 2, 3, '2026-11-30 11:50:43', 'contado', 18000.00, 18000.00, 0.00, 'pagada', NULL, '2026-11-30 11:50:43'),
+(9, 3, 3, '2026-11-30 11:52:42', 'contado', 9000.00, 9000.00, 0.00, 'pagada', NULL, '2026-11-30 11:52:42'),
+(10, 2, 3, '2026-12-05 11:15:30', 'contado', 14500.00, 14500.00, 0.00, 'pagada', NULL, '2026-12-05 11:15:30'),
+(11, 2, 3, '2026-12-07 15:50:47', 'contado', 36000.00, 36000.00, 0.00, 'pagada', NULL, '2026-12-07 15:50:47'),
+(12, 1, 3, '2026-12-09 19:58:11', 'contado', 8000.00, 8000.00, 0.00, 'pagada', NULL, '2026-12-09 19:58:11'),
+(13, 1, 3, '2026-12-09 19:59:09', 'contado', 6000.00, 6000.00, 0.00, 'pagada', NULL, '2026-12-09 19:59:09');
 
 -- --------------------------------------------------------
 
@@ -1560,6 +1871,40 @@ CREATE TABLE `cuentas_financieras` (
 INSERT INTO `cuentas_financieras` (`id`, `nombre`, `tipo`, `activa`, `fecha_creacion`) VALUES
 (1, 'Caja', 'caja', 1, '2026-10-13 15:32:56'),
 (2, 'Banco', 'banco', 1, '2026-10-13 15:32:56');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `detalle_compra_inventario`
+--
+
+CREATE TABLE `detalle_compra_inventario` (
+  `id` int(11) NOT NULL,
+  `compra_id` int(11) NOT NULL,
+  `parte_id` int(11) NOT NULL,
+  `cantidad` decimal(12,2) NOT NULL,
+  `costo_unitario` decimal(10,2) NOT NULL,
+  `subtotal` decimal(14,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `detalle_compra_inventario`
+--
+
+INSERT INTO `detalle_compra_inventario` (`id`, `compra_id`, `parte_id`, `cantidad`, `costo_unitario`, `subtotal`) VALUES
+(1, 1, 172, 1.00, 800.00, 800.00),
+(2, 2, 188, 5.00, 2000.00, 10000.00),
+(3, 3, 65, 7.00, 1700.00, 11900.00),
+(4, 4, 189, 2.00, 18450.00, 36900.00),
+(5, 5, 190, 5.00, 1750.00, 8750.00),
+(6, 6, 191, 1.00, 2500.00, 2500.00),
+(7, 7, 192, 5.00, 2000.00, 10000.00),
+(8, 8, 193, 1.00, 18000.00, 18000.00),
+(9, 9, 38, 3.00, 3000.00, 9000.00),
+(10, 10, 9, 5.00, 2900.00, 14500.00),
+(11, 11, 194, 12.00, 3000.00, 36000.00),
+(12, 12, 196, 10.00, 800.00, 8000.00),
+(13, 13, 195, 10.00, 600.00, 6000.00);
 
 -- --------------------------------------------------------
 
@@ -1639,6 +1984,63 @@ INSERT INTO `fabricante_repuesto` (`id`, `nombre`, `descripcion`, `activo`, `cre
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `financiacion_compras_caso`
+--
+
+CREATE TABLE `financiacion_compras_caso` (
+  `id` bigint(20) NOT NULL,
+  `compra_id` int(11) NOT NULL,
+  `origen` enum('caja','banco','personal','credito') NOT NULL,
+  `cuenta_id` int(11) DEFAULT NULL,
+  `movimiento_id` bigint(20) DEFAULT NULL,
+  `monto` decimal(14,2) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `fecha_registro` datetime NOT NULL DEFAULT current_timestamp(),
+  `observacion` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `financiacion_compras_caso`
+--
+
+INSERT INTO `financiacion_compras_caso` (`id`, `compra_id`, `origen`, `cuenta_id`, `movimiento_id`, `monto`, `usuario_id`, `fecha_registro`, `observacion`) VALUES
+(40, 189, 'caja', 1, 89, 5000.00, 3, '2026-12-02 10:18:52', NULL),
+(41, 190, 'banco', 2, 92, 13000.00, 3, '2026-12-03 18:42:58', NULL),
+(43, 192, 'banco', 2, 94, 16000.00, 3, '2026-12-03 18:47:30', NULL),
+(44, 193, 'banco', 2, 96, 35000.00, 3, '2026-12-03 18:49:12', NULL),
+(45, 194, 'banco', 2, 97, 23000.00, 3, '2026-12-03 18:50:40', NULL),
+(46, 195, 'banco', 2, 98, 23000.00, 3, '2026-12-04 09:04:31', NULL),
+(47, 191, 'banco', 2, 100, 130600.00, 3, '2026-12-04 09:07:57', NULL),
+(48, 196, 'banco', 2, 101, 40000.00, 3, '2026-12-04 09:09:37', NULL),
+(49, 197, 'banco', 2, 102, 10000.00, 3, '2026-12-04 09:13:37', NULL),
+(50, 198, 'banco', 2, 103, 15200.00, 3, '2026-12-04 09:16:00', NULL),
+(51, 199, 'banco', 2, 104, 32000.00, 3, '2026-12-04 09:17:02', NULL),
+(52, 200, 'banco', 2, 105, 48000.00, 3, '2026-12-04 09:17:59', NULL),
+(53, 201, 'banco', 2, 106, 10000.00, 3, '2026-12-04 09:18:46', NULL),
+(54, 202, 'banco', 2, 107, 35000.00, 3, '2026-12-04 10:16:39', NULL),
+(55, 203, 'caja', 1, 108, 13000.00, 3, '2026-12-04 14:08:11', NULL),
+(56, 204, 'caja', 1, 110, 110000.00, 3, '2026-12-05 09:43:56', NULL),
+(57, 205, 'caja', 1, 111, 30000.00, 3, '2026-12-05 09:44:49', NULL),
+(58, 206, 'caja', 1, 112, 72000.00, 3, '2026-12-05 09:45:35', NULL),
+(59, 207, 'caja', 1, 113, 50400.00, 3, '2026-12-05 09:46:36', NULL),
+(60, 208, 'caja', 1, 115, 12000.00, 3, '2026-12-05 11:23:01', NULL),
+(61, 209, 'caja', 1, 116, 15000.00, 3, '2026-12-05 11:23:49', NULL),
+(62, 210, 'caja', 1, 117, 100.00, 3, '2026-12-05 11:25:19', NULL),
+(63, 211, 'caja', 1, 118, 12000.00, 3, '2026-12-05 19:06:57', NULL),
+(64, 212, 'banco', 2, 119, 30000.00, 3, '2026-12-05 19:09:18', NULL),
+(65, 213, 'banco', 2, 120, 6800.00, 3, '2026-12-05 19:10:42', NULL),
+(66, 214, 'banco', 2, 121, 5100.00, 3, '2026-12-05 19:11:41', NULL),
+(67, 215, 'caja', 1, 122, 12000.00, 3, '2026-12-05 19:15:09', NULL),
+(68, 216, 'banco', 2, 123, 12500.00, 3, '2026-12-05 19:16:05', NULL),
+(69, 217, 'banco', 2, 124, 22800.00, 3, '2026-12-05 19:17:00', NULL),
+(70, 218, 'banco', 2, 125, 57800.00, 3, '2026-12-05 19:20:15', NULL),
+(71, 219, 'caja', 1, 143, 8000.00, 3, '2026-12-09 10:56:17', NULL),
+(72, 220, 'caja', 1, 144, 4500.00, 3, '2026-12-09 10:56:55', NULL),
+(73, 221, 'caja', 1, 147, 67100.00, 3, '2026-12-09 19:12:09', NULL);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `gastos`
 --
 
@@ -1652,7 +2054,7 @@ CREATE TABLE `gastos` (
   `autorizado_por` int(11) DEFAULT NULL,
   `estado` enum('pendiente','aprobado','rechazado') NOT NULL DEFAULT 'pendiente',
   `estado_pago` enum('pendiente','pagado','reembolsado') NOT NULL DEFAULT 'pendiente',
-  `forma_pago` enum('caja','transferencia','dinero_personal','otro') NOT NULL DEFAULT 'caja',
+  `forma_pago` enum('caja','transferencia','dinero_personal') NOT NULL DEFAULT 'caja',
   `proveedor` varchar(255) DEFAULT NULL,
   `observacion` text DEFAULT NULL,
   `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp(),
@@ -1664,7 +2066,25 @@ CREATE TABLE `gastos` (
 --
 
 INSERT INTO `gastos` (`id`, `descripcion`, `categoria`, `valor`, `fecha_gasto`, `registrado_por`, `autorizado_por`, `estado`, `estado_pago`, `forma_pago`, `proveedor`, `observacion`, `fecha_creacion`, `fecha_actualizacion`) VALUES
-(1, 'Compra de agua para el taller.', 'alimentacion', 5000.00, '2026-10-11 21:59:00', 3, 3, 'aprobado', 'reembolsado', 'dinero_personal', 'Imaginario', 'No se observó nada.', '2026-10-11 10:01:07', '2026-10-11 10:08:40');
+(1, 'Compra de agua para el taller.', 'alimentacion', 5000.00, '2026-10-11 21:59:00', 3, 3, 'aprobado', 'reembolsado', 'dinero_personal', 'Imaginario', 'No se observó nada.', '2026-10-11 10:01:07', '2026-10-11 10:08:40'),
+(4, 'Adelanto Oscar Pollo', 'operativo', 50000.00, '2026-11-14 14:56:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-11-16 09:02:09', '2026-11-16 09:02:54'),
+(5, 'Harold Finde', 'operativo', 50000.00, '2026-11-14 13:42:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-11-16 13:42:54', '2026-11-16 13:50:47'),
+(6, 'Roseta plafón bombillo', 'operativo', 2000.00, '2026-11-30 17:54:00', 3, 3, 'aprobado', 'pagado', 'caja', 'Eléctricos el apagón.', 'Para la cámara.', '2026-11-30 11:55:43', '2026-11-30 11:55:59'),
+(7, 'Malla polisombra 5m', 'operativo', 40000.00, '2026-11-30 17:58:00', 3, 3, 'aprobado', 'pagado', 'caja', 'Ferretería,', 'ara la lucha contra la radiación solar.', '2026-11-30 11:59:40', '2026-11-30 11:59:50'),
+(8, 'Tihner.', 'operativo', 12000.00, '2026-11-30 21:26:00', 3, 3, 'aprobado', 'pagado', 'caja', 'Edimer', NULL, '2026-11-30 15:27:02', '2026-11-30 15:27:10'),
+(9, 'Gasolina Oscar.', 'operativo', 20000.00, '2026-12-01 16:15:00', 3, 3, 'aprobado', 'pagado', 'caja', 'Sideral', 'Para la Cbf', '2026-12-01 10:16:17', '2026-12-01 10:23:25'),
+(10, 'Acpm', 'operativo', 10000.00, '2026-12-02 21:25:00', 3, 3, 'aprobado', 'pagado', 'caja', 'Sideral.', 'Para lavar', '2026-12-02 15:25:38', '2026-12-05 23:59:30'),
+(11, 'Pago Noviembre Oscar.', 'operativo', 570000.00, '2026-12-06 05:52:00', 3, 3, 'aprobado', 'pagado', 'transferencia', NULL, '28%', '2026-12-05 23:56:50', '2026-12-05 23:57:11'),
+(12, 'Semana Jc.', 'operativo', 50000.00, '2026-12-06 05:58:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-12-05 23:58:40', '2026-12-05 23:59:13'),
+(13, 'Pago cominión.', 'imprevisto', 100000.00, '2026-12-03 05:59:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, 'Derechos 1a comunión de los niños.', '2026-12-06 00:01:59', '2026-12-06 00:02:21'),
+(14, 'Gasto de casa', 'alimentacion', 70000.00, '2026-12-01 06:02:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-12-06 00:03:28', '2026-12-06 00:03:42'),
+(15, 'Tinto', 'alimentacion', 16000.00, '2026-12-01 06:52:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-12-06 00:52:55', '2026-12-06 00:53:37'),
+(16, 'Tinto', 'alimentacion', 16000.00, '2026-12-06 06:53:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-12-06 00:53:22', '2026-12-06 00:53:33'),
+(17, 'Tinto', 'alimentacion', 18000.00, '2026-12-04 06:53:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-12-06 00:54:27', '2026-12-06 00:54:37'),
+(18, 'electrohuila.', 'imprevisto', 133330.00, '2026-12-01 06:56:00', 3, 3, 'aprobado', 'pagado', 'transferencia', NULL, NULL, '2026-12-06 00:58:03', '2026-12-06 00:58:12'),
+(19, 'Pechuga', 'alimentacion', 23000.00, '2026-12-07 19:12:00', 3, 3, 'aprobado', 'pagado', 'transferencia', 'Sm Gamboa', 'Harold a veces come', '2026-12-07 13:12:52', '2026-12-07 13:13:03'),
+(20, 'Carlos adelanto Semana1', 'operativo', 50000.00, '2026-12-05 18:17:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, NULL, '2026-12-09 21:13:50', '2026-12-09 21:14:11'),
+(21, 'Harld', 'alimentacion', 40000.00, '2026-12-09 19:14:00', 3, 3, 'aprobado', 'pagado', 'caja', NULL, 'Hevos, Chocolate, panchos, salchichas.', '2026-12-09 21:15:56', '2026-12-09 21:16:08');
 
 -- --------------------------------------------------------
 
@@ -1838,7 +2258,26 @@ INSERT INTO `modelos_moto` (`id`, `marca_moto_id`, `tipo_moto_id`, `linea`, `cil
 (117, 11, 5, 'Agility Rs', 125, 1, '2026-10-26 14:51:39', '2026-10-26 14:51:39'),
 (118, 18, 11, 'Super Meteor', 650, 1, '2026-10-27 14:54:54', '2026-10-27 14:54:54'),
 (119, 4, 3, 'Xtz', 125, 1, '2026-10-31 20:37:04', '2026-10-31 20:37:04'),
-(120, 2, 6, 'Viva Fd', 115, 1, '2026-11-06 20:45:36', '2026-11-06 20:45:36');
+(120, 2, 6, 'Viva Fd', 115, 1, '2026-11-06 20:45:36', '2026-11-06 20:45:36'),
+(121, 2, 7, 'Gixxer', 150, 1, '2026-12-02 17:01:37', '2026-12-02 17:01:37');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `movimientos_credito_clientes`
+--
+
+CREATE TABLE `movimientos_credito_clientes` (
+  `id` bigint(20) NOT NULL,
+  `cliente_id` int(11) NOT NULL,
+  `caso_id` int(11) NOT NULL,
+  `tipo` enum('generado','aplicado') NOT NULL,
+  `monto` decimal(14,2) NOT NULL,
+  `descripcion` varchar(255) DEFAULT NULL,
+  `registrado_por` int(11) NOT NULL,
+  `fecha` datetime NOT NULL DEFAULT current_timestamp(),
+  `token_operacion` char(32) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -1866,10 +2305,76 @@ CREATE TABLE `movimientos_financieros` (
 --
 
 INSERT INTO `movimientos_financieros` (`id`, `cuenta_id`, `tipo`, `sentido`, `monto`, `descripcion`, `fecha_movimiento`, `registrado_por`, `caso_id`, `caso_referencia`, `gasto_id`, `referencia`) VALUES
-(1, 2, 'ingreso', 'entrada', 50000.00, 'Abono de reparación #180', '2026-11-14 13:22:47', 3, 180, 'Caso #180', NULL, 'PAGO-a4a173c2332b0bb1416da6f692e60451'),
-(2, 2, 'ingreso', 'entrada', 200000.00, 'Abono de reparación #180', '2026-11-14 13:23:38', 3, 180, 'Caso #180', NULL, 'PAGO-b2a0da9eb9b0625e9519af7ad3309bf8'),
-(3, 1, 'ingreso', 'entrada', 200000.00, 'Abono de reparación #180', '2026-11-14 13:24:05', 3, 180, 'Caso #180', NULL, 'PAGO-19886dc33095b5c27791384d92f998a5'),
-(4, 1, 'ingreso', 'entrada', 305000.00, 'Abono de reparación #247', '2026-11-14 18:16:59', 3, 247, 'Caso #247', NULL, 'PAGO-93646dcbd30087ec455944e8fa959570');
+(85, 1, 'apertura', 'entrada', 500.00, 'Saldo de apertura inicial de Caja', '2026-12-01 10:25:05', 3, NULL, NULL, NULL, 'APERTURA-CAJA-2026'),
+(86, 2, 'apertura', 'entrada', 753000.00, 'Saldo de apertura inicial de Banco', '2026-12-01 10:25:05', 3, NULL, NULL, NULL, 'APERTURA-BANCO-2026'),
+(87, 1, 'ingreso', 'entrada', 200000.00, 'Abono de reparación #274', '2026-12-01 10:59:21', 3, 274, 'Caso #274', NULL, 'PAGO-139613956189bda8d93ec1b86e150a18'),
+(88, 2, 'ingreso', 'entrada', 140000.00, 'Abono de reparación #270', '2026-12-01 16:44:11', 3, 270, 'Caso #270', NULL, 'PAGO-9e1b3ccb54314697ea96fc538181aae5'),
+(89, 1, 'egreso', 'salida', 5000.00, 'Compra directa: Bujía B8HS', '2026-12-02 10:18:52', 3, 182, 'Caso #182', NULL, 'compra_caso:189'),
+(90, 1, 'ingreso', 'entrada', 50000.00, 'Abono de reparación #275', '2026-12-02 14:04:55', 9, 275, 'Caso #275', NULL, 'PAGO-b86a67c4a154f264c2f8738df6930dab'),
+(91, 1, 'ingreso', 'entrada', 80000.00, 'Abono de reparación #269', '2026-12-03 13:55:29', 3, 269, 'Caso #269', NULL, 'PAGO-e3e3d3b0a9cdd144b866b3425ab8315a'),
+(92, 2, 'egreso', 'salida', 13000.00, 'Compra directa: Rodamientos de árbol de levas.', '2026-12-03 18:42:58', 3, 276, 'Caso #276', NULL, 'compra_caso:190'),
+(93, 1, 'egreso', 'salida', 22100.00, 'Compra directa: Cilindro.', '2026-12-03 18:46:25', 3, 276, 'Caso #276', NULL, 'compra_caso:191'),
+(94, 2, 'egreso', 'salida', 16000.00, 'Compra directa: Tensores de cadenilla.', '2026-12-03 18:47:30', 3, 276, 'Caso #276', NULL, 'compra_caso:192'),
+(95, 2, 'ingreso', 'entrada', 340000.00, 'Abono de reparación #276', '2026-12-03 18:47:47', 3, 276, 'Caso #276', NULL, 'PAGO-e88417432925a018d1d842d641bb01ee'),
+(96, 2, 'egreso', 'salida', 35000.00, 'Compra directa: Kit válvulas casarella', '2026-12-03 18:49:12', 3, 276, 'Caso #276', NULL, 'compra_caso:193'),
+(97, 2, 'egreso', 'salida', 23000.00, 'Compra directa: Arbol de levas.', '2026-12-03 18:50:40', 3, 276, 'Caso #276', NULL, 'compra_caso:194'),
+(98, 2, 'egreso', 'salida', 23000.00, 'Compra directa: Kit empaques Darrow', '2026-12-04 09:04:31', 3, 276, 'Caso #276', NULL, 'compra_caso:195'),
+(99, 1, 'ajuste', 'entrada', 22100.00, 'Reversión de compra directa #191 - movimiento original #93', '2026-12-04 09:07:57', 3, 276, 'Caso #276', NULL, 'REV-COMPRA-191-FIN-42-MOV-93'),
+(100, 2, 'egreso', 'salida', 130600.00, 'Compra directa: Cilindro.', '2026-12-04 09:07:57', 3, 276, 'Caso #276', NULL, 'COMPRA-CASO-191-FIN-47'),
+(101, 2, 'egreso', 'salida', 40000.00, 'Compra directa: Guías de válvulas.', '2026-12-04 09:09:37', 3, 276, 'Caso #276', NULL, 'compra_caso:196'),
+(102, 2, 'egreso', 'salida', 10000.00, 'Compra directa: Piñón Arbol de levas.', '2026-12-04 09:13:37', 3, 276, 'Caso #276', NULL, 'compra_caso:197'),
+(103, 2, 'egreso', 'salida', 15200.00, 'Compra directa: Anillos 0.25', '2026-12-04 09:16:00', 3, 274, 'Caso #274', NULL, 'compra_caso:198'),
+(104, 2, 'egreso', 'salida', 32000.00, 'Compra directa: Kit empaques Original Akt', '2026-12-04 09:17:02', 3, 274, 'Caso #274', NULL, 'compra_caso:199'),
+(105, 2, 'egreso', 'salida', 48000.00, 'Compra directa: Araña prensa.', '2026-12-04 09:17:59', 3, 274, 'Caso #274', NULL, 'compra_caso:200'),
+(106, 2, 'egreso', 'salida', 10000.00, 'Compra directa: Piñón Arbol de levas.', '2026-12-04 09:18:46', 3, 274, 'Caso #274', NULL, 'compra_caso:201'),
+(107, 2, 'egreso', 'salida', 35000.00, 'Compra directa: Kit de distribución', '2026-12-04 10:16:39', 3, 274, 'Caso #274', NULL, 'compra_caso:202'),
+(108, 1, 'egreso', 'salida', 13000.00, 'Compra directa: Buje porta Sprocket', '2026-12-04 14:08:11', 3, 272, 'Caso #272', NULL, 'compra_caso:203'),
+(109, 2, 'ingreso', 'entrada', 20000.00, 'Abono de reparación #277', '2026-12-05 09:10:42', 3, 277, 'Caso #277', NULL, 'PAGO-bdfd0a1d4f12d39ec7a2c7be11df1d07'),
+(110, 1, 'egreso', 'salida', 110000.00, 'Compra directa: Automático completo.', '2026-12-05 09:43:56', 3, 276, 'Caso #276', NULL, 'compra_caso:204'),
+(111, 1, 'egreso', 'salida', 30000.00, 'Compra directa: Cadena de levas.', '2026-12-05 09:44:49', 3, 276, 'Caso #276', NULL, 'compra_caso:205'),
+(112, 1, 'egreso', 'salida', 72000.00, 'Compra directa: Biela Casarella', '2026-12-05 09:45:35', 3, 276, 'Caso #276', NULL, 'compra_caso:206'),
+(113, 1, 'egreso', 'salida', 50400.00, 'Compra directa: Rodamientos de Cigüeñal Original', '2026-12-05 09:46:36', 3, 276, 'Caso #276', NULL, 'compra_caso:207'),
+(114, 1, 'egreso', 'salida', 14500.00, 'Pago de compra de inventario #10', '2026-12-05 11:15:30', 3, NULL, NULL, NULL, 'COMPRA-10'),
+(115, 1, 'egreso', 'salida', 12000.00, 'Compra directa: Cauchos y remaches prensa.', '2026-12-05 11:23:01', 3, 278, 'Caso #278', NULL, 'compra_caso:208'),
+(116, 1, 'egreso', 'salida', 15000.00, 'Compra directa: Remachado de prensa.', '2026-12-05 11:23:49', 3, 278, 'Caso #278', NULL, 'compra_caso:209'),
+(117, 1, 'egreso', 'salida', 100.00, 'Compra directa: Fresado de Prensa.', '2026-12-05 11:25:19', 3, 278, 'Caso #278', NULL, 'compra_caso:210'),
+(118, 1, 'egreso', 'salida', 12000.00, 'Compra directa: Espárragos 10-1.25*60', '2026-12-05 19:06:57', 3, 278, 'Caso #278', NULL, 'compra_caso:211'),
+(119, 2, 'egreso', 'salida', 30000.00, 'Compra directa: Farola completa Kanuni', '2026-12-05 19:09:18', 3, 276, 'Caso #276', NULL, 'compra_caso:212'),
+(120, 2, 'egreso', 'salida', 6800.00, 'Compra directa: Rodamiento 6204 Koyo', '2026-12-05 19:10:42', 3, 276, 'Caso #276', NULL, 'compra_caso:213'),
+(121, 2, 'egreso', 'salida', 5100.00, 'Compra directa: Rodamiento 6004 Koyo', '2026-12-05 19:11:41', 3, 276, 'Caso #276', NULL, 'compra_caso:214'),
+(122, 1, 'egreso', 'salida', 12000.00, 'Compra directa: Rodamiento 6002 Koyo', '2026-12-05 19:15:09', 3, 276, 'Caso #276', NULL, 'compra_caso:215'),
+(123, 2, 'egreso', 'salida', 12500.00, 'Compra directa: Rodamiento 6002 Koyo', '2026-12-05 19:16:05', 3, 276, 'Caso #276', NULL, 'compra_caso:216'),
+(124, 2, 'egreso', 'salida', 22800.00, 'Compra directa: Balancines', '2026-12-05 19:17:00', 3, 276, 'Caso #276', NULL, 'compra_caso:217'),
+(125, 2, 'egreso', 'salida', 57800.00, 'Compra directa: Prensa portadiscos y discos.', '2026-12-05 19:20:15', 3, 274, 'Caso #274', NULL, 'compra_caso:218'),
+(126, 2, 'egreso', 'salida', 570000.00, 'Pago de gasto #11: Pago Noviembre Oscar.', '2026-12-05 23:57:11', 3, NULL, NULL, 11, 'GASTO-11'),
+(127, 1, 'egreso', 'salida', 50000.00, 'Pago de gasto #12: Semana Jc.', '2026-12-05 23:59:13', 3, NULL, NULL, 12, 'GASTO-12'),
+(128, 1, 'egreso', 'salida', 10000.00, 'Pago de gasto #10: Acpm', '2026-12-05 23:59:30', 3, NULL, NULL, 10, 'GASTO-10'),
+(129, 1, 'egreso', 'salida', 100000.00, 'Pago de gasto #13: Pago cominión.', '2026-12-06 00:02:21', 3, NULL, NULL, 13, 'GASTO-13'),
+(130, 1, 'egreso', 'salida', 70000.00, 'Pago de gasto #14: Gasto de casa', '2026-12-06 00:03:42', 3, NULL, NULL, 14, 'GASTO-14'),
+(131, 1, 'ingreso', 'entrada', 300000.00, 'Abono de reparación #276', '2026-12-06 00:51:48', 3, 276, 'Caso #276', NULL, 'PAGO-348a395e81bf2de6434f7918110f3615'),
+(132, 1, 'egreso', 'salida', 16000.00, 'Pago de gasto #16: Tinto', '2026-12-06 00:53:33', 3, NULL, NULL, 16, 'GASTO-16'),
+(133, 1, 'egreso', 'salida', 16000.00, 'Pago de gasto #15: Tinto', '2026-12-06 00:53:37', 3, NULL, NULL, 15, 'GASTO-15'),
+(134, 1, 'egreso', 'salida', 18000.00, 'Pago de gasto #17: Tinto', '2026-12-06 00:54:37', 3, NULL, NULL, 17, 'GASTO-17'),
+(135, 2, 'egreso', 'salida', 133330.00, 'Pago de gasto #18: electrohuila.', '2026-12-06 00:58:12', 3, NULL, NULL, 18, 'GASTO-18'),
+(136, 1, 'ingreso', 'entrada', 40000.00, 'Abono de reparación #280', '2026-12-06 01:00:06', 3, 280, 'Caso #280', NULL, 'PAGO-20b5b68e86d1aef89fc8b29e7925e6d4'),
+(137, 1, 'ingreso', 'entrada', 60000.00, 'Abono de reparación #279', '2026-12-06 01:01:25', 3, 279, 'Caso #279', NULL, 'PAGO-bb59e252aa45a13efd1ffd1536f04578'),
+(138, 1, 'ingreso', 'entrada', 300.00, 'Abono de reparación #279', '2026-12-06 01:02:19', 3, 279, 'Caso #279', NULL, 'PAGO-06df07bda0854dd8e6a84fb3f9846434'),
+(139, 1, 'ingreso', 'entrada', 42000.00, 'Abono de reparación #263', '2026-12-06 01:04:13', 3, 263, 'Caso #263', NULL, 'PAGO-ea18b532f72296acde0a9202f11f154a'),
+(140, 2, 'ingreso', 'entrada', 182000.00, 'Abono de reparación #278', '2026-12-07 13:11:34', 3, 278, 'Caso #278', NULL, 'PAGO-cef9b08238fb692fe1ad35592537d6f4'),
+(141, 2, 'egreso', 'salida', 23000.00, 'Pago de gasto #19: Pechuga', '2026-12-07 13:13:03', 3, NULL, NULL, 19, 'GASTO-19'),
+(142, 2, 'egreso', 'salida', 36000.00, 'Pago de compra de inventario #11', '2026-12-07 15:50:47', 3, NULL, NULL, NULL, 'COMPRA-11'),
+(143, 1, 'egreso', 'salida', 8000.00, 'Compra directa: Tapas de Válvula', '2026-12-09 10:56:17', 3, 274, 'Caso #274', NULL, 'compra_caso:219'),
+(144, 1, 'egreso', 'salida', 4500.00, 'Compra directa: Orings', '2026-12-09 10:56:55', 3, 274, 'Caso #274', NULL, 'compra_caso:220'),
+(145, 2, 'ingreso', 'entrada', 60000.00, 'Abono de reparación #274', '2026-12-09 12:01:00', 3, 274, 'Caso #274', NULL, 'PAGO-6998368c72bb352f14b4ce26dab70c37'),
+(146, 1, 'ingreso', 'entrada', 149000.00, 'Abono de reparación #274', '2026-12-09 12:01:16', 3, 274, 'Caso #274', NULL, 'PAGO-96dcdad8dfc451217e4ec1252ae50804'),
+(147, 1, 'egreso', 'salida', 67100.00, 'Compra directa: Prensa portadiscos Casarela.', '2026-12-09 19:12:09', 3, 272, 'Caso #272', NULL, 'compra_caso:221'),
+(148, 1, 'ingreso', 'entrada', 30000.00, 'Abono de reparación #282', '2026-12-09 19:18:17', 3, 282, 'Caso #282', NULL, 'PAGO-e33b0d6dd64c96e347c64691a838fe92'),
+(149, 2, 'egreso', 'salida', 8000.00, 'Pago de compra de inventario #12', '2026-12-09 19:58:11', 3, NULL, NULL, NULL, 'COMPRA-12'),
+(150, 2, 'egreso', 'salida', 6000.00, 'Pago de compra de inventario #13', '2026-12-09 19:59:09', 3, NULL, NULL, NULL, 'COMPRA-13'),
+(151, 1, 'egreso', 'salida', 50000.00, 'Pago de gasto #20: Carlos adelanto Semana1', '2026-12-09 21:14:11', 3, NULL, NULL, 20, 'GASTO-20'),
+(152, 1, 'egreso', 'salida', 40000.00, 'Pago de gasto #21: Harld', '2026-12-09 21:16:08', 3, NULL, NULL, 21, 'GASTO-21'),
+(153, 1, 'ingreso', 'entrada', 160000.00, 'Abono de reparación #265', '2026-12-09 21:17:33', 3, 265, 'Caso #265', NULL, 'PAGO-bf2c6bb684d046b8a9f37ac0f6bff082'),
+(154, 2, 'ingreso', 'entrada', 25000.00, 'Abono de reparación #283', '2026-12-09 21:19:41', 3, 283, 'Caso #283', NULL, 'PAGO-e847a07ec98c65ccbd2a5546df3579c4');
 
 -- --------------------------------------------------------
 
@@ -1880,6 +2385,7 @@ INSERT INTO `movimientos_financieros` (`id`, `cuenta_id`, `tipo`, `sentido`, `mo
 CREATE TABLE `movimientos_inventario` (
   `id` int(11) NOT NULL,
   `parte_id` int(11) NOT NULL,
+  `detalle_compra_id` int(11) DEFAULT NULL,
   `usuario_id` int(11) NOT NULL,
   `caso_id` int(11) DEFAULT NULL,
   `tipo` enum('compra','consumo','ajuste_entrada','ajuste_salida') NOT NULL,
@@ -1895,278 +2401,324 @@ CREATE TABLE `movimientos_inventario` (
 -- Dumping data for table `movimientos_inventario`
 --
 
-INSERT INTO `movimientos_inventario` (`id`, `parte_id`, `usuario_id`, `caso_id`, `tipo`, `motivo`, `cantidad`, `stock_resultante`, `costo_unitario`, `observacion`, `fecha`) VALUES
-(1, 1, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 34000.00, 'Original', '2026-07-13 17:57:25'),
-(2, 1, 3, 87, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 34000.00, 'Aplicado desde WorkShop', '2026-07-13 17:57:41'),
-(3, 2, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 400.00, 'compra', '2026-07-21 23:07:04'),
-(4, 1, 3, NULL, 'compra', 'Compra inicial', 15.00, 15.00, 34000.00, '', '2026-07-21 23:07:25'),
-(5, 4, 3, NULL, 'compra', 'Compra inicial', 20.00, 20.00, 18000.00, '', '2026-07-21 23:29:50'),
-(8, 2, 3, 101, 'consumo', 'Consumo durante reparación', 2.00, 8.00, 400.00, 'Aplicado desde WorkShop', '2026-07-22 00:57:00'),
-(9, 2, 3, 101, 'consumo', 'Consumo durante reparación', 2.00, 6.00, 400.00, 'Aplicado desde WorkShop', '2026-07-22 00:59:38'),
-(10, 5, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 500.00, '', '2026-07-22 11:52:35'),
-(11, 5, 3, 100, 'consumo', 'Consumo durante reparación', 2.00, 8.00, 500.00, 'Aplicado desde WorkShop', '2026-07-22 11:53:46'),
-(12, 6, 3, NULL, 'compra', 'Compra inicial', 4.00, 4.00, 3500.00, '', '2026-07-22 21:57:38'),
-(13, 7, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 3500.00, '', '2026-07-22 21:59:43'),
-(14, 7, 3, 103, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 3500.00, 'Aplicado desde WorkShop', '2026-07-22 22:00:11'),
-(15, 8, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2000.00, '', '2026-07-22 22:03:10'),
-(16, 8, 3, 103, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 2000.00, 'Aplicado desde WorkShop', '2026-07-22 22:03:27'),
-(17, 6, 3, 103, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 3500.00, 'Aplicado desde WorkShop', '2026-07-22 22:07:09'),
-(18, 7, 3, 103, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 3500.00, 'Aplicado desde WorkShop', '2026-07-23 09:48:47'),
-(19, 9, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 3600.00, '', '2026-07-23 11:12:42'),
-(20, 9, 3, 96, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 3600.00, 'Aplicado desde WorkShop', '2026-07-23 11:14:04'),
-(21, 12, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10000.00, '', '2026-07-23 12:02:31'),
-(23, 14, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 28000.00, '', '2026-07-24 10:07:45'),
-(24, 14, 3, 107, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 28000.00, 'Aplicado desde WorkShop', '2026-07-24 10:27:48'),
-(25, 15, 3, NULL, 'compra', 'Compra inicial', 15.00, 15.00, 500.00, '', '2026-08-06 16:06:44'),
-(26, 15, 3, 58, 'consumo', 'Consumo durante reparación', 4.00, 11.00, 500.00, 'Aplicado desde WorkShop', '2026-08-06 16:07:19'),
-(27, 16, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 35000.00, '', '2026-08-06 16:12:34'),
-(28, 16, 3, 58, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 35000.00, 'Aplicado desde WorkShop', '2026-08-06 16:12:54'),
-(29, 17, 3, NULL, 'compra', 'Compra inicial', 100.00, 100.00, 500.00, '', '2026-08-06 16:14:50'),
-(30, 17, 3, 58, 'consumo', 'Consumo durante reparación', 2.00, 98.00, 500.00, 'Aplicado desde WorkShop', '2026-08-06 16:15:18'),
-(31, 18, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 5000.00, '', '2026-08-06 16:18:39'),
-(32, 18, 3, 58, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-06 16:19:04'),
-(33, 19, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-08-07 15:26:29'),
-(34, 19, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 9000.00, 'Aplicado desde WorkShop', '2026-08-07 15:26:50'),
-(35, 20, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 16000.00, '', '2026-08-07 15:29:54'),
-(36, 20, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 16000.00, 'Aplicado desde WorkShop', '2026-08-07 15:30:31'),
-(37, 21, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 65000.00, '', '2026-08-07 15:34:30'),
-(38, 21, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 65000.00, 'Aplicado desde WorkShop', '2026-08-07 15:34:51'),
-(39, 22, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 22300.00, '', '2026-08-07 15:39:21'),
-(40, 22, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 22300.00, 'Aplicado desde WorkShop', '2026-08-07 15:39:37'),
-(41, 23, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 42000.00, '', '2026-08-07 15:52:02'),
-(42, 23, 3, 109, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 42000.00, 'Aplicado desde WorkShop', '2026-08-07 15:52:22'),
-(43, 24, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 10000.00, '', '2026-08-07 15:54:34'),
-(44, 24, 3, 109, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 10000.00, 'Aplicado desde WorkShop', '2026-08-07 15:54:44'),
-(45, 25, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10000.00, '', '2026-08-07 16:04:20'),
-(46, 25, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 10000.00, 'Aplicado desde WorkShop', '2026-08-07 16:04:39'),
-(47, 26, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 4500.00, '', '2026-08-08 09:56:20'),
-(48, 28, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14100.00, '', '2026-08-08 10:09:16'),
-(49, 29, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-08-08 10:12:25'),
-(50, 30, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14000.00, '', '2026-08-08 14:55:37'),
-(51, 28, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 14100.00, 'Aplicado desde WorkShop', '2026-08-08 15:09:45'),
-(52, 26, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 4500.00, 'Aplicado desde WorkShop', '2026-08-08 15:10:45'),
-(53, 27, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5300.00, '', '2026-08-08 15:11:59'),
-(54, 27, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5300.00, 'Aplicado desde WorkShop', '2026-08-08 15:12:39'),
-(55, 30, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 14000.00, 'Aplicado desde WorkShop', '2026-08-08 15:14:19'),
-(56, 31, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-08-10 09:47:24'),
-(57, 32, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 9000.00, '', '2026-08-11 15:57:21'),
-(58, 32, 3, 109, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 9000.00, 'Aplicado desde WorkShop', '2026-08-11 15:59:02'),
-(59, 33, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 16000.00, '', '2026-08-11 16:48:21'),
-(60, 33, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 16000.00, 'Aplicado desde WorkShop', '2026-08-11 16:48:42'),
-(61, 34, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14000.00, '', '2026-08-11 18:11:56'),
-(62, 34, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 14000.00, 'Aplicado desde WorkShop', '2026-08-11 18:12:25'),
-(63, 31, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-12 11:57:26'),
-(64, 35, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 5000.00, '', '2026-08-12 14:32:24'),
-(65, 35, 3, 107, 'consumo', 'Consumo durante reparación', 2.00, 1.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-12 14:32:44'),
-(66, 36, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 24640.00, '', '2026-08-12 15:32:09'),
-(67, 37, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6530.00, '', '2026-08-12 15:36:47'),
-(68, 38, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-08-12 17:04:46'),
-(69, 39, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 13000.00, '', '2026-08-12 20:16:39'),
-(70, 39, 3, 129, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 13000.00, 'Aplicado desde WorkShop', '2026-08-12 20:17:20'),
-(71, 17, 3, 134, 'consumo', 'Consumo durante reparación', 1.00, 97.00, 500.00, 'Aplicado desde WorkShop', '2026-08-18 10:38:21'),
-(72, 17, 3, 134, 'consumo', 'Consumo durante reparación', 1.00, 96.00, 500.00, 'Aplicado desde WorkShop', '2026-08-18 10:39:13'),
-(73, 40, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 22000.00, '', '2026-08-29 18:54:07'),
-(74, 40, 6, 141, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 22000.00, 'Aplicado desde WorkShop', '2026-08-29 18:55:11'),
-(75, 41, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-08-31 17:40:11'),
-(76, 42, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 4100.00, '', '2026-08-31 17:50:09'),
-(77, 41, 6, 142, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-31 17:51:27'),
-(78, 43, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 7500.00, '', '2026-08-31 17:55:32'),
-(79, 43, 6, NULL, 'compra', 'Compra inicial', 1.00, 2.00, 7500.00, '', '2026-08-31 17:56:13'),
-(80, 43, 6, 142, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 7500.00, 'Aplicado desde WorkShop', '2026-08-31 17:56:24'),
-(81, 44, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 32000.00, '', '2026-09-04 14:02:24'),
-(82, 44, 6, 146, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 32000.00, 'Aplicado desde WorkShop', '2026-09-04 14:03:32'),
-(83, 45, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 1000.00, '', '2026-09-04 14:08:48'),
-(84, 45, 6, NULL, 'compra', 'Compra inicial', 3.00, 4.00, 1000.00, '', '2026-09-04 14:09:33'),
-(85, 45, 6, 145, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 1000.00, 'Aplicado desde WorkShop', '2026-09-04 14:09:58'),
-(86, 46, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 60000.00, '', '2026-09-04 15:52:55'),
-(87, 46, 6, 144, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 60000.00, 'Aplicado desde WorkShop', '2026-09-04 15:54:55'),
-(88, 47, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-09-04 16:00:56'),
-(89, 47, 6, 144, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 6000.00, 'Aplicado desde WorkShop', '2026-09-04 16:01:29'),
-(90, 48, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 25000.00, '', '2026-09-04 16:10:42'),
-(91, 48, 6, 145, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 25000.00, 'Aplicado desde WorkShop', '2026-09-04 16:11:35'),
-(92, 49, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 25000.00, '', '2026-09-06 13:32:17'),
-(93, 51, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 22000.00, '', '2026-09-08 14:05:07'),
-(94, 51, 6, 150, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 22000.00, 'Aplicado desde WorkShop', '2026-09-08 14:05:41'),
-(95, 52, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 68000.00, '', '2026-09-10 08:33:25'),
-(96, 52, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 68000.00, 'Aplicado desde WorkShop', '2026-09-10 10:04:04'),
-(97, 53, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 35000.00, '', '2026-09-10 10:16:24'),
-(98, 53, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 35000.00, 'Aplicado desde WorkShop', '2026-09-10 10:16:57'),
-(99, 54, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 20000.00, '', '2026-09-10 10:21:28'),
-(100, 24, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10000.00, '', '2026-09-10 10:34:37'),
-(101, 24, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 10000.00, 'Aplicado desde WorkShop', '2026-09-10 10:34:49'),
-(102, 56, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 15000.00, '', '2026-09-10 10:37:17'),
-(103, 56, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 15000.00, 'Aplicado desde WorkShop', '2026-09-10 10:38:10'),
-(104, 54, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 20000.00, 'Aplicado desde WorkShop', '2026-09-10 10:41:27'),
-(105, 57, 6, NULL, 'compra', 'Compra inicial', 100.00, 100.00, 60.00, '', '2026-09-10 10:48:32'),
-(106, 57, 6, 150, 'consumo', 'Consumo durante reparación', 30.00, 70.00, 60.00, 'Aplicado desde WorkShop', '2026-09-10 10:49:23'),
-(107, 58, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 15000.00, '', '2026-09-10 11:16:56'),
-(108, 58, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 15000.00, 'Aplicado desde WorkShop', '2026-09-10 11:17:23'),
-(109, 59, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 21000.00, '', '2026-09-10 11:22:37'),
-(110, 59, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 21000.00, 'Aplicado desde WorkShop', '2026-09-10 11:25:15'),
-(111, 50, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 15500.00, '', '2026-09-11 18:59:41'),
-(112, 50, 6, 151, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 15500.00, 'Aplicado desde WorkShop', '2026-09-11 19:00:27'),
-(113, 60, 7, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 12000.00, '', '2026-09-12 14:24:01'),
-(114, 60, 7, 153, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 12000.00, 'Aplicado desde WorkShop', '2026-09-12 14:24:35'),
-(115, 61, 3, NULL, 'compra', 'Compra inicial', 250.00, 250.00, 10000.00, '', '2026-09-15 21:07:46'),
-(116, 61, 3, 115, 'consumo', 'Consumo durante reparación', 1.00, 249.00, 10000.00, 'Aplicado desde WorkShop', '2026-09-15 21:09:33'),
-(117, 62, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 50000.00, '', '2026-09-18 13:33:27'),
-(118, 62, 3, 156, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 50000.00, 'Aplicado desde WorkShop', '2026-09-18 13:35:08'),
-(119, 63, 6, NULL, 'compra', 'Compra inicial', 4.00, 4.00, 1000.00, '', '2026-09-22 09:41:54'),
-(120, 63, 6, 158, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 1000.00, 'Aplicado desde WorkShop', '2026-09-22 09:44:34'),
-(121, 2, 6, 158, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 400.00, 'Aplicado desde WorkShop', '2026-09-22 09:46:57'),
-(122, 64, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 1000.00, '', '2026-09-22 09:50:20'),
-(123, 64, 6, 158, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 1000.00, 'Aplicado desde WorkShop', '2026-09-22 09:51:02'),
-(124, 65, 6, NULL, 'compra', 'Compra inicial', 4.00, 4.00, 4000.00, '', '2026-09-24 10:31:51'),
-(125, 65, 6, 163, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 4000.00, 'Aplicado desde WorkShop', '2026-09-24 10:33:57'),
-(126, 57, 3, NULL, 'compra', 'Compra a proveedor', 10.00, 80.00, 24.00, 'Oscar', '2026-09-25 10:00:23'),
-(127, 57, 3, 90, 'consumo', 'Consumo durante reparación', 25.00, 55.00, 24.00, 'Aplicado desde WorkShop', '2026-09-25 10:11:53'),
-(128, 66, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1700.00, '', '2026-09-25 10:43:28'),
-(129, 66, 3, 90, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1700.00, 'Aplicado desde WorkShop', '2026-09-25 10:44:18'),
-(130, 18, 3, NULL, 'compra', 'Compra a proveedor', 10.00, 14.00, 960.00, '', '2026-09-25 15:27:20'),
-(131, 68, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 2000.00, '', '2026-09-25 15:34:24'),
-(132, 69, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 15500.00, '', '2026-09-25 15:45:15'),
-(133, 72, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 4200.00, '', '2026-09-25 16:46:15'),
-(134, 72, 3, 161, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 4200.00, 'Aplicado desde WorkShop', '2026-09-25 16:52:42'),
-(135, 74, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 12560.00, '', '2026-09-25 17:52:12'),
-(136, 73, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10960.00, '', '2026-09-25 17:54:33'),
-(137, 75, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9760.00, '', '2026-09-25 17:54:48'),
-(138, 76, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 24000.00, '', '2026-09-25 18:48:44'),
-(139, 76, 3, 161, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 24000.00, 'Aplicado desde WorkShop', '2026-09-25 18:49:02'),
-(140, 65, 3, 164, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 4000.00, 'Aplicado desde WorkShop', '2026-09-26 13:05:26'),
-(141, 77, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2500.00, '', '2026-09-29 10:59:25'),
-(142, 78, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 1000.00, '', '2026-09-29 11:12:08'),
-(143, 79, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1200.00, '', '2026-09-29 17:44:05'),
-(144, 79, 3, 166, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1200.00, 'Aplicado desde WorkShop', '2026-09-29 17:44:29'),
-(145, 76, 3, 166, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 24000.00, 'Aplicado desde WorkShop', '2026-09-29 17:45:15'),
-(146, 65, 3, 168, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 4000.00, 'Aplicado desde WorkShop', '2026-09-30 19:04:57'),
-(147, 61, 6, 115, 'consumo', 'Consumo durante reparación', 1.00, 248.00, 10000.00, 'Aplicado desde WorkShop', '2026-09-30 19:13:02'),
-(148, 57, 3, 171, 'consumo', 'Consumo durante reparación', 30.00, 520.00, 24.00, 'Aplicado desde WorkShop', '2026-10-01 16:49:45'),
-(149, 65, 3, 173, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 4000.00, 'Aplicado desde WorkShop', '2026-10-01 18:46:29'),
-(150, 57, 3, 173, 'consumo', 'Consumo durante reparación', 20.00, 500.00, 24.00, 'Aplicado desde WorkShop', '2026-10-01 18:46:57'),
-(151, 80, 3, NULL, 'compra', 'Compra inicial', 12.00, 12.00, 500.00, '', '2026-10-02 18:53:49'),
-(152, 81, 3, NULL, 'compra', 'Compra inicial', 12.00, 12.00, 500.00, '', '2026-10-02 18:56:24'),
-(153, 83, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 4000.00, '', '2026-10-03 14:38:56'),
-(154, 85, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-10-03 14:45:20'),
-(155, 84, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-10-03 14:45:39'),
-(156, 83, 3, 174, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 4000.00, 'Aplicado desde WorkShop', '2026-10-03 14:46:44'),
-(157, 84, 3, 174, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-10-03 14:46:44'),
-(158, 85, 3, 174, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-10-03 14:46:44'),
-(159, 86, 6, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1600.00, '', '2026-10-06 18:35:26'),
-(160, 66, 6, 179, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-06 18:35:42'),
-(161, 86, 6, 179, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1600.00, 'Aplicado desde WorkShop', '2026-10-06 18:35:42'),
-(162, 87, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-10-07 09:28:17'),
-(163, 87, 6, 184, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-10-07 09:28:52'),
-(164, 43, 6, 177, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 7500.00, 'Aplicado desde WorkShop', '2026-10-07 11:20:40'),
-(165, 66, 6, 186, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-07 12:16:41'),
-(166, 57, 6, 186, 'consumo', 'Consumo durante reparación', 60.00, 440.00, 24.00, 'Aplicado desde WorkShop', '2026-10-07 15:31:31'),
-(167, 89, 6, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2800.00, '', '2026-10-07 17:28:44'),
-(168, 89, 6, 177, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 2800.00, 'Aplicado desde WorkShop', '2026-10-07 17:29:25'),
-(169, 76, 3, NULL, 'compra', 'Compra inicial', 12.00, 12.00, 24000.00, '', '2026-10-08 09:34:16'),
-(170, 76, 3, 177, 'consumo', 'Consumo durante reparación', 1.00, 11.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-08 09:37:09'),
-(171, 90, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 3400.00, '', '2026-10-08 19:50:11'),
-(172, 90, 3, 188, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 3400.00, 'Aplicado desde WorkShop', '2026-10-08 19:50:25'),
-(173, 76, 3, 188, 'consumo', 'Consumo durante reparación', 1.00, 10.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-08 19:50:46'),
-(174, 69, 6, 191, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 15500.00, 'Aplicado desde WorkShop', '2026-10-09 11:41:29'),
-(175, 91, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 4500.00, '', '2026-10-09 20:10:08'),
-(176, 91, 3, 191, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 4500.00, 'Agregado desde repuestos compatibles', '2026-10-09 20:10:26'),
-(177, 61, 3, 192, 'consumo', 'Consumo durante reparación', 4.00, 244.00, 10000.00, 'Agregado desde repuestos compatibles', '2026-10-10 01:25:00'),
-(178, 61, 3, 192, 'consumo', 'Consumo durante reparación', 1.00, 243.00, 10000.00, 'Agregado desde repuestos compatibles', '2026-10-10 13:07:43'),
-(179, 17, 3, 193, 'consumo', 'Consumo durante reparación', 5.00, 91.00, 500.00, 'Aplicado desde WorkShop', '2026-10-10 19:45:02'),
-(180, 57, 3, 171, 'consumo', 'Consumo durante reparación', 35.00, 405.00, 24.00, 'Aplicado desde WorkShop', '2026-10-11 09:48:45'),
-(181, 83, 3, NULL, 'compra', 'Compra inicial', 5.00, 7.00, 1800.00, 'Jse', '2026-10-11 10:18:09'),
-(182, 92, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 2200.00, '', '2026-10-11 10:21:37'),
-(183, 93, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 2300.00, '', '2026-10-11 10:24:47'),
-(184, 7, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 3500.00, '', '2026-10-11 10:29:31'),
-(185, 94, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 3400.00, '', '2026-10-11 10:30:14'),
-(186, 95, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 5400.00, '', '2026-10-11 10:35:05'),
-(187, 96, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 2000.00, '', '2026-10-11 10:40:46'),
-(188, 97, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 2100.00, '', '2026-10-11 10:43:43'),
-(189, 98, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1700.00, '', '2026-10-11 10:48:29'),
-(190, 99, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 10:58:14'),
-(191, 100, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:00:10'),
-(192, 101, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:23:54'),
-(193, 102, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14800.00, '', '2026-10-11 11:26:03'),
-(194, 103, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 12800.00, '', '2026-10-11 11:28:37'),
-(195, 104, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:30:06'),
-(196, 105, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:31:47'),
-(197, 106, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14900.00, '', '2026-10-11 11:34:12'),
-(198, 2, 3, NULL, 'compra', 'Compra inicial', 10.00, 15.00, 400.00, '', '2026-10-11 12:45:50'),
-(199, 107, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 500.00, '', '2026-10-11 12:49:38'),
-(200, 108, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2600.00, '', '2026-10-11 12:51:59'),
-(201, 109, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2800.00, '', '2026-10-11 12:53:51'),
-(202, 32, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 9000.00, '', '2026-10-11 12:55:37'),
-(203, 110, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 3800.00, '', '2026-10-11 12:57:18'),
-(204, 111, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 15000.00, '', '2026-10-11 13:03:35'),
-(205, 112, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 22000.00, '', '2026-10-11 13:03:55'),
-(206, 14, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10300.00, '', '2026-10-11 13:21:16'),
-(207, 113, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10400.00, '', '2026-10-11 13:21:31'),
-(208, 114, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 13000.00, '', '2026-10-11 13:21:48'),
-(209, 125, 3, NULL, 'compra', 'Compra inicial', 8.00, 9.00, 5000.00, '', '2026-10-11 14:52:33'),
-(210, 61, 3, 192, 'consumo', 'Consumo durante reparación', 1.00, 242.00, 0.00, 'Aplicado desde WorkShop', '2026-10-11 15:06:55'),
-(211, 61, 3, 192, 'consumo', 'Consumo durante reparación', 2.00, 240.00, 1.00, 'Aplicado desde WorkShop', '2026-10-11 15:09:10'),
-(212, 127, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-10-11 17:48:20'),
-(213, 128, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-10-11 17:53:16'),
-(214, 6, 3, 194, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 3500.00, 'Aplicado desde WorkShop', '2026-10-12 13:23:19'),
-(215, 92, 3, 194, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 2200.00, 'Aplicado desde WorkShop', '2026-10-12 13:28:07'),
-(216, 129, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14000.00, '', '2026-10-12 15:26:41'),
-(217, 130, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-10-12 15:31:15'),
-(218, 67, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 550.00, '', '2026-10-12 15:41:39'),
-(219, 134, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-10-12 16:10:34'),
-(220, 135, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 8500.00, '', '2026-10-12 16:13:46'),
-(221, 23, 3, NULL, 'compra', 'Compra a proveedor', 1.00, 1.00, 13000.00, '', '2026-10-12 16:33:53'),
-(222, 71, 3, NULL, 'compra', 'Compra inicial', 5.00, 7.00, 2450.00, '', '2026-10-12 16:55:42'),
-(223, 66, 3, 195, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-13 09:01:37'),
-(224, 171, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1440.00, '', '2026-10-14 11:56:56'),
-(225, 84, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 5000.00, '', '2026-10-14 12:03:33'),
-(226, 109, 3, 197, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 2800.00, 'Aplicado desde WorkShop', '2026-10-14 14:54:12'),
-(227, 57, 3, 198, 'consumo', 'Consumo durante reparación', 90.00, 315.00, 24.00, 'Aplicado desde WorkShop', '2026-10-15 11:28:59'),
-(228, 76, 3, 199, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-15 12:25:27'),
-(229, 93, 3, 202, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 2300.00, 'Aplicado desde WorkShop', '2026-10-16 14:22:30'),
-(230, 173, 3, 202, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 2000.00, 'Aplicado desde WorkShop', '2026-10-16 14:22:30'),
-(231, 76, 3, 202, 'consumo', 'Consumo durante reparación', 1.00, 8.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-16 17:24:54'),
-(232, 174, 6, 185, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 3500.00, 'Aplicado desde WorkShop', '2026-10-17 16:05:20'),
-(233, 76, 6, 208, 'consumo', 'Consumo durante reparación', 1.00, 7.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-20 18:49:48'),
-(234, 66, 6, 208, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-20 18:49:48'),
-(235, 76, 6, 205, 'consumo', 'Consumo durante reparación', 1.00, 6.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-21 09:35:40'),
-(236, 57, 6, 205, 'consumo', 'Consumo durante reparación', 14.00, 301.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 09:53:04'),
-(237, 57, 6, 209, 'consumo', 'Consumo durante reparación', 106.00, 195.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 10:12:18'),
-(238, 57, 6, 204, 'consumo', 'Consumo durante reparación', 90.00, 105.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 10:13:06'),
-(239, 71, 6, 90, 'consumo', 'Consumo durante reparación', 1.00, 6.00, 2450.00, 'Aplicado desde WorkShop', '2026-10-21 13:44:11'),
-(240, 57, 6, 198, 'consumo', 'Consumo durante reparación', 55.00, 50.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 15:54:16'),
-(241, 76, 6, 214, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-23 10:49:18'),
-(242, 6, 6, NULL, 'compra', 'Compra a proveedor', 10.00, 10.00, 3000.00, 'Chiquimotos', '2026-10-26 09:35:01'),
-(243, 6, 6, 219, 'consumo', 'Consumo durante reparación', 2.00, 8.00, 3000.00, 'Aplicado desde WorkShop', '2026-10-26 09:36:15'),
-(244, 172, 6, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 800.00, '', '2026-10-26 09:38:23'),
-(245, 67, 6, 226, 'consumo', 'Consumo durante reparación', 1.00, 15.00, 550.00, 'Aplicado desde WorkShop', '2026-10-29 12:10:16'),
-(246, 65, 3, NULL, 'compra', 'Compra a proveedor', 10000.00, 10000.00, 5000.00, '', '2026-10-30 12:09:57'),
-(247, 65, 3, 229, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 3600.00, 'Aplicado desde WorkShop', '2026-10-30 12:12:40'),
-(248, 57, 3, 228, 'consumo', 'Consumo durante reparación', 15.00, 35.00, 24.00, 'Aplicado desde WorkShop', '2026-10-30 12:31:33'),
-(249, 92, 3, 181, 'consumo', 'Consumo durante reparación', 1.00, 8.00, 2200.00, 'Aplicado desde WorkShop', '2026-10-30 17:55:55'),
-(250, 32, 3, 220, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 9000.00, 'Aplicado desde WorkShop', '2026-10-31 08:07:07'),
-(251, 32, 3, 220, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 9000.00, 'Aplicado desde WorkShop', '2026-10-31 08:11:43'),
-(252, 66, 3, NULL, 'compra', 'Ajuste de inventario', 10.00, 10.00, 1900.00, 'subió 200', '2026-10-31 11:14:22'),
-(253, 133, 3, 220, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 400.00, 'Aplicado desde WorkShop', '2026-11-03 18:30:21'),
-(254, 176, 3, 220, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 17000.00, 'Aplicado desde WorkShop', '2026-11-03 18:32:34'),
-(255, 65, 3, 198, 'consumo', 'Consumo durante reparación', 1.00, 8.00, 3600.00, 'Aplicado desde WorkShop', '2026-11-03 18:44:48'),
-(256, 180, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 1550.00, '', '2026-11-04 11:26:48'),
-(257, 2, 3, 230, 'consumo', 'Consumo durante reparación', 1.00, 14.00, 400.00, 'Aplicado desde WorkShop', '2026-11-04 11:45:17'),
-(258, 71, 3, 230, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 2450.00, 'Aplicado desde WorkShop', '2026-11-04 11:45:56'),
-(259, 101, 3, 230, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 14700.00, 'Aplicado desde WorkShop', '2026-11-04 12:33:41'),
-(260, 166, 3, 233, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 4000.00, 'Aplicado desde WorkShop', '2026-11-04 13:37:03'),
-(261, 57, 3, 236, 'consumo', 'Consumo durante reparación', 12.00, 23.00, 24.00, 'Aplicado desde WorkShop', '2026-11-05 11:19:28'),
-(262, 65, 3, 236, 'consumo', 'Consumo durante reparación', 1.00, 7.00, 3600.00, 'Aplicado desde WorkShop', '2026-11-05 11:19:28'),
-(263, 181, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 45850.00, '', '2026-11-05 12:22:16'),
-(264, 87, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 8950.00, '', '2026-11-05 12:53:33'),
-(265, 183, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 5000.00, '', '2026-11-05 15:56:11'),
-(266, 76, 3, 237, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 24000.00, 'Aplicado desde WorkShop', '2026-11-05 18:13:51'),
-(267, 57, 3, 180, 'consumo', 'Consumo durante reparación', 14.00, 9.00, 24.00, 'Aplicado desde WorkShop', '2026-11-06 11:47:08'),
-(268, 65, 3, 180, 'consumo', 'Consumo durante reparación', 1.00, 6.00, 3600.00, 'Aplicado desde WorkShop', '2026-11-06 11:47:08'),
-(269, 66, 3, 180, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 1900.00, 'Aplicado desde WorkShop', '2026-11-06 12:19:44'),
-(270, 71, 6, 239, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 2450.00, 'Aplicado desde WorkShop', '2026-11-10 09:30:18'),
-(271, 67, 6, 242, 'consumo', 'Consumo durante reparación', 1.00, 14.00, 550.00, 'Aplicado desde WorkShop', '2026-11-10 12:42:15'),
-(272, 149, 6, 247, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 4000.00, 'Aplicado desde WorkShop', '2026-11-12 10:41:52'),
-(273, 113, 6, 248, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 10400.00, 'Aplicado desde WorkShop', '2026-11-13 10:58:07'),
-(274, 187, 6, 248, 'consumo', 'Consumo durante reparación', 2.00, 1.00, 3000.00, 'Aplicado desde WorkShop', '2026-11-13 11:40:40');
+INSERT INTO `movimientos_inventario` (`id`, `parte_id`, `detalle_compra_id`, `usuario_id`, `caso_id`, `tipo`, `motivo`, `cantidad`, `stock_resultante`, `costo_unitario`, `observacion`, `fecha`) VALUES
+(1, 1, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 34000.00, 'Original', '2026-07-13 17:57:25'),
+(2, 1, NULL, 3, 87, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 34000.00, 'Aplicado desde WorkShop', '2026-07-13 17:57:41'),
+(3, 2, NULL, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 400.00, 'compra', '2026-07-21 23:07:04'),
+(4, 1, NULL, 3, NULL, 'compra', 'Compra inicial', 15.00, 15.00, 34000.00, '', '2026-07-21 23:07:25'),
+(5, 4, NULL, 3, NULL, 'compra', 'Compra inicial', 20.00, 20.00, 18000.00, '', '2026-07-21 23:29:50'),
+(8, 2, NULL, 3, 101, 'consumo', 'Consumo durante reparación', 2.00, 8.00, 400.00, 'Aplicado desde WorkShop', '2026-07-22 00:57:00'),
+(9, 2, NULL, 3, 101, 'consumo', 'Consumo durante reparación', 2.00, 6.00, 400.00, 'Aplicado desde WorkShop', '2026-07-22 00:59:38'),
+(10, 5, NULL, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 500.00, '', '2026-07-22 11:52:35'),
+(11, 5, NULL, 3, 100, 'consumo', 'Consumo durante reparación', 2.00, 8.00, 500.00, 'Aplicado desde WorkShop', '2026-07-22 11:53:46'),
+(12, 6, NULL, 3, NULL, 'compra', 'Compra inicial', 4.00, 4.00, 3500.00, '', '2026-07-22 21:57:38'),
+(13, 7, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 3500.00, '', '2026-07-22 21:59:43'),
+(14, 7, NULL, 3, 103, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 3500.00, 'Aplicado desde WorkShop', '2026-07-22 22:00:11'),
+(15, 8, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2000.00, '', '2026-07-22 22:03:10'),
+(16, 8, NULL, 3, 103, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 2000.00, 'Aplicado desde WorkShop', '2026-07-22 22:03:27'),
+(17, 6, NULL, 3, 103, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 3500.00, 'Aplicado desde WorkShop', '2026-07-22 22:07:09'),
+(18, 7, NULL, 3, 103, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 3500.00, 'Aplicado desde WorkShop', '2026-07-23 09:48:47'),
+(19, 9, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 3600.00, '', '2026-07-23 11:12:42'),
+(20, 9, NULL, 3, 96, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 3600.00, 'Aplicado desde WorkShop', '2026-07-23 11:14:04'),
+(21, 12, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10000.00, '', '2026-07-23 12:02:31'),
+(23, 14, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 28000.00, '', '2026-07-24 10:07:45'),
+(24, 14, NULL, 3, 107, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 28000.00, 'Aplicado desde WorkShop', '2026-07-24 10:27:48'),
+(25, 15, NULL, 3, NULL, 'compra', 'Compra inicial', 15.00, 15.00, 500.00, '', '2026-08-06 16:06:44'),
+(26, 15, NULL, 3, 58, 'consumo', 'Consumo durante reparación', 4.00, 11.00, 500.00, 'Aplicado desde WorkShop', '2026-08-06 16:07:19'),
+(27, 16, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 35000.00, '', '2026-08-06 16:12:34'),
+(28, 16, NULL, 3, 58, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 35000.00, 'Aplicado desde WorkShop', '2026-08-06 16:12:54'),
+(29, 17, NULL, 3, NULL, 'compra', 'Compra inicial', 100.00, 100.00, 500.00, '', '2026-08-06 16:14:50'),
+(30, 17, NULL, 3, 58, 'consumo', 'Consumo durante reparación', 2.00, 98.00, 500.00, 'Aplicado desde WorkShop', '2026-08-06 16:15:18'),
+(31, 18, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 5000.00, '', '2026-08-06 16:18:39'),
+(32, 18, NULL, 3, 58, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-06 16:19:04'),
+(33, 19, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-08-07 15:26:29'),
+(34, 19, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 9000.00, 'Aplicado desde WorkShop', '2026-08-07 15:26:50'),
+(35, 20, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 16000.00, '', '2026-08-07 15:29:54'),
+(36, 20, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 16000.00, 'Aplicado desde WorkShop', '2026-08-07 15:30:31'),
+(37, 21, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 65000.00, '', '2026-08-07 15:34:30'),
+(38, 21, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 65000.00, 'Aplicado desde WorkShop', '2026-08-07 15:34:51'),
+(39, 22, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 22300.00, '', '2026-08-07 15:39:21'),
+(40, 22, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 22300.00, 'Aplicado desde WorkShop', '2026-08-07 15:39:37'),
+(41, 23, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 42000.00, '', '2026-08-07 15:52:02'),
+(42, 23, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 42000.00, 'Aplicado desde WorkShop', '2026-08-07 15:52:22'),
+(43, 24, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 10000.00, '', '2026-08-07 15:54:34'),
+(44, 24, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 10000.00, 'Aplicado desde WorkShop', '2026-08-07 15:54:44'),
+(45, 25, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10000.00, '', '2026-08-07 16:04:20'),
+(46, 25, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 10000.00, 'Aplicado desde WorkShop', '2026-08-07 16:04:39'),
+(47, 26, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 4500.00, '', '2026-08-08 09:56:20'),
+(48, 28, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14100.00, '', '2026-08-08 10:09:16'),
+(49, 29, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-08-08 10:12:25'),
+(50, 30, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14000.00, '', '2026-08-08 14:55:37'),
+(51, 28, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 14100.00, 'Aplicado desde WorkShop', '2026-08-08 15:09:45'),
+(52, 26, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 4500.00, 'Aplicado desde WorkShop', '2026-08-08 15:10:45'),
+(53, 27, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5300.00, '', '2026-08-08 15:11:59'),
+(54, 27, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5300.00, 'Aplicado desde WorkShop', '2026-08-08 15:12:39'),
+(55, 30, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 14000.00, 'Aplicado desde WorkShop', '2026-08-08 15:14:19'),
+(56, 31, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-08-10 09:47:24'),
+(57, 32, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 9000.00, '', '2026-08-11 15:57:21'),
+(58, 32, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 9000.00, 'Aplicado desde WorkShop', '2026-08-11 15:59:02'),
+(59, 33, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 16000.00, '', '2026-08-11 16:48:21'),
+(60, 33, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 16000.00, 'Aplicado desde WorkShop', '2026-08-11 16:48:42'),
+(61, 34, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14000.00, '', '2026-08-11 18:11:56'),
+(62, 34, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 14000.00, 'Aplicado desde WorkShop', '2026-08-11 18:12:25'),
+(63, 31, NULL, 3, 109, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-12 11:57:26'),
+(64, 35, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 5000.00, '', '2026-08-12 14:32:24'),
+(65, 35, NULL, 3, 107, 'consumo', 'Consumo durante reparación', 2.00, 1.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-12 14:32:44'),
+(66, 36, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 24640.00, '', '2026-08-12 15:32:09'),
+(67, 37, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6530.00, '', '2026-08-12 15:36:47'),
+(68, 38, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-08-12 17:04:46'),
+(69, 39, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 13000.00, '', '2026-08-12 20:16:39'),
+(70, 39, NULL, 3, 129, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 13000.00, 'Aplicado desde WorkShop', '2026-08-12 20:17:20'),
+(71, 17, NULL, 3, 134, 'consumo', 'Consumo durante reparación', 1.00, 97.00, 500.00, 'Aplicado desde WorkShop', '2026-08-18 10:38:21'),
+(72, 17, NULL, 3, 134, 'consumo', 'Consumo durante reparación', 1.00, 96.00, 500.00, 'Aplicado desde WorkShop', '2026-08-18 10:39:13'),
+(73, 40, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 22000.00, '', '2026-08-29 18:54:07'),
+(74, 40, NULL, 6, 141, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 22000.00, 'Aplicado desde WorkShop', '2026-08-29 18:55:11'),
+(75, 41, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-08-31 17:40:11'),
+(76, 42, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 4100.00, '', '2026-08-31 17:50:09'),
+(77, 41, NULL, 6, 142, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-08-31 17:51:27'),
+(78, 43, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 7500.00, '', '2026-08-31 17:55:32'),
+(79, 43, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 2.00, 7500.00, '', '2026-08-31 17:56:13'),
+(80, 43, NULL, 6, 142, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 7500.00, 'Aplicado desde WorkShop', '2026-08-31 17:56:24'),
+(81, 44, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 32000.00, '', '2026-09-04 14:02:24'),
+(82, 44, NULL, 6, 146, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 32000.00, 'Aplicado desde WorkShop', '2026-09-04 14:03:32'),
+(83, 45, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 1000.00, '', '2026-09-04 14:08:48'),
+(84, 45, NULL, 6, NULL, 'compra', 'Compra inicial', 3.00, 4.00, 1000.00, '', '2026-09-04 14:09:33'),
+(85, 45, NULL, 6, 145, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 1000.00, 'Aplicado desde WorkShop', '2026-09-04 14:09:58'),
+(86, 46, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 60000.00, '', '2026-09-04 15:52:55'),
+(87, 46, NULL, 6, 144, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 60000.00, 'Aplicado desde WorkShop', '2026-09-04 15:54:55'),
+(88, 47, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-09-04 16:00:56'),
+(89, 47, NULL, 6, 144, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 6000.00, 'Aplicado desde WorkShop', '2026-09-04 16:01:29'),
+(90, 48, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 25000.00, '', '2026-09-04 16:10:42'),
+(91, 48, NULL, 6, 145, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 25000.00, 'Aplicado desde WorkShop', '2026-09-04 16:11:35'),
+(92, 49, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 25000.00, '', '2026-09-06 13:32:17'),
+(93, 51, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 22000.00, '', '2026-09-08 14:05:07'),
+(94, 51, NULL, 6, 150, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 22000.00, 'Aplicado desde WorkShop', '2026-09-08 14:05:41'),
+(95, 52, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 68000.00, '', '2026-09-10 08:33:25'),
+(96, 52, NULL, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 68000.00, 'Aplicado desde WorkShop', '2026-09-10 10:04:04'),
+(97, 53, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 35000.00, '', '2026-09-10 10:16:24'),
+(98, 53, NULL, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 35000.00, 'Aplicado desde WorkShop', '2026-09-10 10:16:57'),
+(99, 54, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 20000.00, '', '2026-09-10 10:21:28'),
+(100, 24, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10000.00, '', '2026-09-10 10:34:37'),
+(101, 24, NULL, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 10000.00, 'Aplicado desde WorkShop', '2026-09-10 10:34:49'),
+(102, 56, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 15000.00, '', '2026-09-10 10:37:17'),
+(103, 56, NULL, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 15000.00, 'Aplicado desde WorkShop', '2026-09-10 10:38:10'),
+(104, 54, NULL, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 20000.00, 'Aplicado desde WorkShop', '2026-09-10 10:41:27'),
+(105, 57, NULL, 6, NULL, 'compra', 'Compra inicial', 100.00, 100.00, 60.00, '', '2026-09-10 10:48:32'),
+(106, 57, NULL, 6, 150, 'consumo', 'Consumo durante reparación', 30.00, 70.00, 60.00, 'Aplicado desde WorkShop', '2026-09-10 10:49:23'),
+(107, 58, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 15000.00, '', '2026-09-10 11:16:56'),
+(108, 58, NULL, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 15000.00, 'Aplicado desde WorkShop', '2026-09-10 11:17:23'),
+(109, 59, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 21000.00, '', '2026-09-10 11:22:37'),
+(110, 59, NULL, 6, 148, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 21000.00, 'Aplicado desde WorkShop', '2026-09-10 11:25:15'),
+(111, 50, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 15500.00, '', '2026-09-11 18:59:41'),
+(112, 50, NULL, 6, 151, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 15500.00, 'Aplicado desde WorkShop', '2026-09-11 19:00:27'),
+(113, 60, NULL, 7, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 12000.00, '', '2026-09-12 14:24:01'),
+(114, 60, NULL, 7, 153, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 12000.00, 'Aplicado desde WorkShop', '2026-09-12 14:24:35'),
+(115, 61, NULL, 3, NULL, 'compra', 'Compra inicial', 250.00, 250.00, 10000.00, '', '2026-09-15 21:07:46'),
+(116, 61, NULL, 3, 115, 'consumo', 'Consumo durante reparación', 1.00, 249.00, 10000.00, 'Aplicado desde WorkShop', '2026-09-15 21:09:33'),
+(117, 62, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 50000.00, '', '2026-09-18 13:33:27'),
+(118, 62, NULL, 3, 156, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 50000.00, 'Aplicado desde WorkShop', '2026-09-18 13:35:08'),
+(119, 63, NULL, 6, NULL, 'compra', 'Compra inicial', 4.00, 4.00, 1000.00, '', '2026-09-22 09:41:54'),
+(120, 63, NULL, 6, 158, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 1000.00, 'Aplicado desde WorkShop', '2026-09-22 09:44:34'),
+(121, 2, NULL, 6, 158, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 400.00, 'Aplicado desde WorkShop', '2026-09-22 09:46:57'),
+(122, 64, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 1000.00, '', '2026-09-22 09:50:20'),
+(123, 64, NULL, 6, 158, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 1000.00, 'Aplicado desde WorkShop', '2026-09-22 09:51:02'),
+(124, 65, NULL, 6, NULL, 'compra', 'Compra inicial', 4.00, 4.00, 4000.00, '', '2026-09-24 10:31:51'),
+(125, 65, NULL, 6, 163, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 4000.00, 'Aplicado desde WorkShop', '2026-09-24 10:33:57'),
+(126, 57, NULL, 3, NULL, 'compra', 'Compra a proveedor', 10.00, 80.00, 24.00, 'Oscar', '2026-09-25 10:00:23'),
+(127, 57, NULL, 3, 90, 'consumo', 'Consumo durante reparación', 25.00, 55.00, 24.00, 'Aplicado desde WorkShop', '2026-09-25 10:11:53'),
+(128, 66, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1700.00, '', '2026-09-25 10:43:28'),
+(129, 66, NULL, 3, 90, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1700.00, 'Aplicado desde WorkShop', '2026-09-25 10:44:18'),
+(130, 18, NULL, 3, NULL, 'compra', 'Compra a proveedor', 10.00, 14.00, 960.00, '', '2026-09-25 15:27:20'),
+(131, 68, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 2000.00, '', '2026-09-25 15:34:24'),
+(132, 69, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 15500.00, '', '2026-09-25 15:45:15'),
+(133, 72, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 4200.00, '', '2026-09-25 16:46:15'),
+(134, 72, NULL, 3, 161, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 4200.00, 'Aplicado desde WorkShop', '2026-09-25 16:52:42'),
+(135, 74, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 12560.00, '', '2026-09-25 17:52:12'),
+(136, 73, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10960.00, '', '2026-09-25 17:54:33'),
+(137, 75, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9760.00, '', '2026-09-25 17:54:48'),
+(138, 76, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 24000.00, '', '2026-09-25 18:48:44'),
+(139, 76, NULL, 3, 161, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 24000.00, 'Aplicado desde WorkShop', '2026-09-25 18:49:02'),
+(140, 65, NULL, 3, 164, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 4000.00, 'Aplicado desde WorkShop', '2026-09-26 13:05:26'),
+(141, 77, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2500.00, '', '2026-09-29 10:59:25'),
+(142, 78, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 1000.00, '', '2026-09-29 11:12:08'),
+(143, 79, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1200.00, '', '2026-09-29 17:44:05'),
+(144, 79, NULL, 3, 166, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1200.00, 'Aplicado desde WorkShop', '2026-09-29 17:44:29'),
+(145, 76, NULL, 3, 166, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 24000.00, 'Aplicado desde WorkShop', '2026-09-29 17:45:15'),
+(146, 65, NULL, 3, 168, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 4000.00, 'Aplicado desde WorkShop', '2026-09-30 19:04:57'),
+(147, 61, NULL, 6, 115, 'consumo', 'Consumo durante reparación', 1.00, 248.00, 10000.00, 'Aplicado desde WorkShop', '2026-09-30 19:13:02'),
+(148, 57, NULL, 3, 171, 'consumo', 'Consumo durante reparación', 30.00, 520.00, 24.00, 'Aplicado desde WorkShop', '2026-10-01 16:49:45'),
+(149, 65, NULL, 3, 173, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 4000.00, 'Aplicado desde WorkShop', '2026-10-01 18:46:29'),
+(150, 57, NULL, 3, 173, 'consumo', 'Consumo durante reparación', 20.00, 500.00, 24.00, 'Aplicado desde WorkShop', '2026-10-01 18:46:57'),
+(151, 80, NULL, 3, NULL, 'compra', 'Compra inicial', 12.00, 12.00, 500.00, '', '2026-10-02 18:53:49'),
+(152, 81, NULL, 3, NULL, 'compra', 'Compra inicial', 12.00, 12.00, 500.00, '', '2026-10-02 18:56:24'),
+(153, 83, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 4000.00, '', '2026-10-03 14:38:56'),
+(154, 85, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-10-03 14:45:20'),
+(155, 84, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-10-03 14:45:39'),
+(156, 83, NULL, 3, 174, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 4000.00, 'Aplicado desde WorkShop', '2026-10-03 14:46:44'),
+(157, 84, NULL, 3, 174, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-10-03 14:46:44'),
+(158, 85, NULL, 3, 174, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-10-03 14:46:44'),
+(159, 86, NULL, 6, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1600.00, '', '2026-10-06 18:35:26'),
+(160, 66, NULL, 6, 179, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-06 18:35:42'),
+(161, 86, NULL, 6, 179, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1600.00, 'Aplicado desde WorkShop', '2026-10-06 18:35:42'),
+(162, 87, NULL, 6, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 5000.00, '', '2026-10-07 09:28:17'),
+(163, 87, NULL, 6, 184, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 5000.00, 'Aplicado desde WorkShop', '2026-10-07 09:28:52'),
+(164, 43, NULL, 6, 177, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 7500.00, 'Aplicado desde WorkShop', '2026-10-07 11:20:40'),
+(165, 66, NULL, 6, 186, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-07 12:16:41'),
+(166, 57, NULL, 6, 186, 'consumo', 'Consumo durante reparación', 60.00, 440.00, 24.00, 'Aplicado desde WorkShop', '2026-10-07 15:31:31'),
+(167, 89, NULL, 6, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2800.00, '', '2026-10-07 17:28:44'),
+(168, 89, NULL, 6, 177, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 2800.00, 'Aplicado desde WorkShop', '2026-10-07 17:29:25'),
+(169, 76, NULL, 3, NULL, 'compra', 'Compra inicial', 12.00, 12.00, 24000.00, '', '2026-10-08 09:34:16'),
+(170, 76, NULL, 3, 177, 'consumo', 'Consumo durante reparación', 1.00, 11.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-08 09:37:09'),
+(171, 90, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 3400.00, '', '2026-10-08 19:50:11'),
+(172, 90, NULL, 3, 188, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 3400.00, 'Aplicado desde WorkShop', '2026-10-08 19:50:25'),
+(173, 76, NULL, 3, 188, 'consumo', 'Consumo durante reparación', 1.00, 10.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-08 19:50:46'),
+(174, 69, NULL, 6, 191, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 15500.00, 'Aplicado desde WorkShop', '2026-10-09 11:41:29'),
+(175, 91, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 4500.00, '', '2026-10-09 20:10:08'),
+(176, 91, NULL, 3, 191, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 4500.00, 'Agregado desde repuestos compatibles', '2026-10-09 20:10:26'),
+(177, 61, NULL, 3, 192, 'consumo', 'Consumo durante reparación', 4.00, 244.00, 10000.00, 'Agregado desde repuestos compatibles', '2026-10-10 01:25:00'),
+(178, 61, NULL, 3, 192, 'consumo', 'Consumo durante reparación', 1.00, 243.00, 10000.00, 'Agregado desde repuestos compatibles', '2026-10-10 13:07:43'),
+(179, 17, NULL, 3, 193, 'consumo', 'Consumo durante reparación', 5.00, 91.00, 500.00, 'Aplicado desde WorkShop', '2026-10-10 19:45:02'),
+(180, 57, NULL, 3, 171, 'consumo', 'Consumo durante reparación', 35.00, 405.00, 24.00, 'Aplicado desde WorkShop', '2026-10-11 09:48:45'),
+(181, 83, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 7.00, 1800.00, 'Jse', '2026-10-11 10:18:09'),
+(182, 92, NULL, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 2200.00, '', '2026-10-11 10:21:37'),
+(183, 93, NULL, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 2300.00, '', '2026-10-11 10:24:47'),
+(184, 7, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 3500.00, '', '2026-10-11 10:29:31'),
+(185, 94, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 3400.00, '', '2026-10-11 10:30:14'),
+(186, 95, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 5400.00, '', '2026-10-11 10:35:05'),
+(187, 96, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 2000.00, '', '2026-10-11 10:40:46'),
+(188, 97, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 2100.00, '', '2026-10-11 10:43:43'),
+(189, 98, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1700.00, '', '2026-10-11 10:48:29'),
+(190, 99, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 10:58:14'),
+(191, 100, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:00:10'),
+(192, 101, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:23:54'),
+(193, 102, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14800.00, '', '2026-10-11 11:26:03'),
+(194, 103, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 12800.00, '', '2026-10-11 11:28:37'),
+(195, 104, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:30:06'),
+(196, 105, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14700.00, '', '2026-10-11 11:31:47'),
+(197, 106, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 14900.00, '', '2026-10-11 11:34:12'),
+(198, 2, NULL, 3, NULL, 'compra', 'Compra inicial', 10.00, 15.00, 400.00, '', '2026-10-11 12:45:50'),
+(199, 107, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 500.00, '', '2026-10-11 12:49:38'),
+(200, 108, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2600.00, '', '2026-10-11 12:51:59'),
+(201, 109, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 2800.00, '', '2026-10-11 12:53:51'),
+(202, 32, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 9000.00, '', '2026-10-11 12:55:37'),
+(203, 110, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 3800.00, '', '2026-10-11 12:57:18'),
+(204, 111, NULL, 3, NULL, 'compra', 'Compra inicial', 3.00, 3.00, 15000.00, '', '2026-10-11 13:03:35'),
+(205, 112, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 22000.00, '', '2026-10-11 13:03:55'),
+(206, 14, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10300.00, '', '2026-10-11 13:21:16'),
+(207, 113, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 10400.00, '', '2026-10-11 13:21:31'),
+(208, 114, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 13000.00, '', '2026-10-11 13:21:48'),
+(209, 125, NULL, 3, NULL, 'compra', 'Compra inicial', 8.00, 9.00, 5000.00, '', '2026-10-11 14:52:33'),
+(210, 61, NULL, 3, 192, 'consumo', 'Consumo durante reparación', 1.00, 242.00, 0.00, 'Aplicado desde WorkShop', '2026-10-11 15:06:55'),
+(211, 61, NULL, 3, 192, 'consumo', 'Consumo durante reparación', 2.00, 240.00, 1.00, 'Aplicado desde WorkShop', '2026-10-11 15:09:10'),
+(212, 127, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-10-11 17:48:20'),
+(213, 128, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-10-11 17:53:16'),
+(214, 6, NULL, 3, 194, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 3500.00, 'Aplicado desde WorkShop', '2026-10-12 13:23:19'),
+(215, 92, NULL, 3, 194, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 2200.00, 'Aplicado desde WorkShop', '2026-10-12 13:28:07'),
+(216, 129, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 14000.00, '', '2026-10-12 15:26:41'),
+(217, 130, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 6000.00, '', '2026-10-12 15:31:15'),
+(218, 67, NULL, 3, NULL, 'compra', 'Compra inicial', 10.00, 10.00, 550.00, '', '2026-10-12 15:41:39'),
+(219, 134, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 9000.00, '', '2026-10-12 16:10:34'),
+(220, 135, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 8500.00, '', '2026-10-12 16:13:46'),
+(221, 23, NULL, 3, NULL, 'compra', 'Compra a proveedor', 1.00, 1.00, 13000.00, '', '2026-10-12 16:33:53'),
+(222, 71, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 7.00, 2450.00, '', '2026-10-12 16:55:42'),
+(223, 66, NULL, 3, 195, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-13 09:01:37'),
+(224, 171, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 1440.00, '', '2026-10-14 11:56:56'),
+(225, 84, NULL, 3, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 5000.00, '', '2026-10-14 12:03:33'),
+(226, 109, NULL, 3, 197, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 2800.00, 'Aplicado desde WorkShop', '2026-10-14 14:54:12'),
+(227, 57, NULL, 3, 198, 'consumo', 'Consumo durante reparación', 90.00, 315.00, 24.00, 'Aplicado desde WorkShop', '2026-10-15 11:28:59'),
+(228, 76, NULL, 3, 199, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-15 12:25:27'),
+(229, 93, NULL, 3, 202, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 2300.00, 'Aplicado desde WorkShop', '2026-10-16 14:22:30'),
+(230, 173, NULL, 3, 202, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 2000.00, 'Aplicado desde WorkShop', '2026-10-16 14:22:30'),
+(231, 76, NULL, 3, 202, 'consumo', 'Consumo durante reparación', 1.00, 8.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-16 17:24:54'),
+(232, 174, NULL, 6, 185, 'consumo', 'Consumo durante reparación', 2.00, 0.00, 3500.00, 'Aplicado desde WorkShop', '2026-10-17 16:05:20'),
+(233, 76, NULL, 6, 208, 'consumo', 'Consumo durante reparación', 1.00, 7.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-20 18:49:48'),
+(234, 66, NULL, 6, 208, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 1700.00, 'Aplicado desde WorkShop', '2026-10-20 18:49:48'),
+(235, 76, NULL, 6, 205, 'consumo', 'Consumo durante reparación', 1.00, 6.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-21 09:35:40'),
+(236, 57, NULL, 6, 205, 'consumo', 'Consumo durante reparación', 14.00, 301.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 09:53:04'),
+(237, 57, NULL, 6, 209, 'consumo', 'Consumo durante reparación', 106.00, 195.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 10:12:18'),
+(238, 57, NULL, 6, 204, 'consumo', 'Consumo durante reparación', 90.00, 105.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 10:13:06'),
+(239, 71, NULL, 6, 90, 'consumo', 'Consumo durante reparación', 1.00, 6.00, 2450.00, 'Aplicado desde WorkShop', '2026-10-21 13:44:11'),
+(240, 57, NULL, 6, 198, 'consumo', 'Consumo durante reparación', 55.00, 50.00, 24.00, 'Aplicado desde WorkShop', '2026-10-21 15:54:16'),
+(241, 76, NULL, 6, 214, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 24000.00, 'Aplicado desde WorkShop', '2026-10-23 10:49:18'),
+(242, 6, NULL, 6, NULL, 'compra', 'Compra a proveedor', 10.00, 10.00, 3000.00, 'Chiquimotos', '2026-10-26 09:35:01'),
+(243, 6, NULL, 6, 219, 'consumo', 'Consumo durante reparación', 2.00, 8.00, 3000.00, 'Aplicado desde WorkShop', '2026-10-26 09:36:15'),
+(244, 172, NULL, 6, NULL, 'compra', 'Compra inicial', 5.00, 5.00, 800.00, '', '2026-10-26 09:38:23'),
+(245, 67, NULL, 6, 226, 'consumo', 'Consumo durante reparación', 1.00, 15.00, 550.00, 'Aplicado desde WorkShop', '2026-10-29 12:10:16'),
+(246, 65, NULL, 3, NULL, 'compra', 'Compra a proveedor', 10000.00, 10000.00, 5000.00, '', '2026-10-30 12:09:57'),
+(247, 65, NULL, 3, 229, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 3600.00, 'Aplicado desde WorkShop', '2026-10-30 12:12:40'),
+(248, 57, NULL, 3, 228, 'consumo', 'Consumo durante reparación', 15.00, 35.00, 24.00, 'Aplicado desde WorkShop', '2026-10-30 12:31:33'),
+(249, 92, NULL, 3, 181, 'consumo', 'Consumo durante reparación', 1.00, 8.00, 2200.00, 'Aplicado desde WorkShop', '2026-10-30 17:55:55'),
+(250, 32, NULL, 3, 220, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 9000.00, 'Aplicado desde WorkShop', '2026-10-31 08:07:07'),
+(251, 32, NULL, 3, 220, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 9000.00, 'Aplicado desde WorkShop', '2026-10-31 08:11:43'),
+(252, 66, NULL, 3, NULL, 'compra', 'Ajuste de inventario', 10.00, 10.00, 1900.00, 'subió 200', '2026-10-31 11:14:22'),
+(253, 133, NULL, 3, 220, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 400.00, 'Aplicado desde WorkShop', '2026-11-03 18:30:21'),
+(254, 176, NULL, 3, 220, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 17000.00, 'Aplicado desde WorkShop', '2026-11-03 18:32:34'),
+(255, 65, NULL, 3, 198, 'consumo', 'Consumo durante reparación', 1.00, 8.00, 3600.00, 'Aplicado desde WorkShop', '2026-11-03 18:44:48'),
+(256, 180, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 1550.00, '', '2026-11-04 11:26:48'),
+(257, 2, NULL, 3, 230, 'consumo', 'Consumo durante reparación', 1.00, 14.00, 400.00, 'Aplicado desde WorkShop', '2026-11-04 11:45:17'),
+(258, 71, NULL, 3, 230, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 2450.00, 'Aplicado desde WorkShop', '2026-11-04 11:45:56'),
+(259, 101, NULL, 3, 230, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 14700.00, 'Aplicado desde WorkShop', '2026-11-04 12:33:41'),
+(260, 166, NULL, 3, 233, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 4000.00, 'Aplicado desde WorkShop', '2026-11-04 13:37:03'),
+(261, 57, NULL, 3, 236, 'consumo', 'Consumo durante reparación', 12.00, 23.00, 24.00, 'Aplicado desde WorkShop', '2026-11-05 11:19:28'),
+(262, 65, NULL, 3, 236, 'consumo', 'Consumo durante reparación', 1.00, 7.00, 3600.00, 'Aplicado desde WorkShop', '2026-11-05 11:19:28'),
+(263, 181, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 45850.00, '', '2026-11-05 12:22:16'),
+(264, 87, NULL, 3, NULL, 'compra', 'Compra inicial', 1.00, 1.00, 8950.00, '', '2026-11-05 12:53:33'),
+(265, 183, NULL, 3, NULL, 'compra', 'Compra inicial', 2.00, 2.00, 5000.00, '', '2026-11-05 15:56:11'),
+(266, 76, NULL, 3, 237, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 24000.00, 'Aplicado desde WorkShop', '2026-11-05 18:13:51'),
+(267, 57, NULL, 3, 180, 'consumo', 'Consumo durante reparación', 14.00, 9.00, 24.00, 'Aplicado desde WorkShop', '2026-11-06 11:47:08'),
+(268, 65, NULL, 3, 180, 'consumo', 'Consumo durante reparación', 1.00, 6.00, 3600.00, 'Aplicado desde WorkShop', '2026-11-06 11:47:08'),
+(269, 66, NULL, 3, 180, 'consumo', 'Consumo durante reparación', 1.00, 9.00, 1900.00, 'Aplicado desde WorkShop', '2026-11-06 12:19:44'),
+(270, 71, NULL, 6, 239, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 2450.00, 'Aplicado desde WorkShop', '2026-11-10 09:30:18'),
+(271, 67, NULL, 6, 242, 'consumo', 'Consumo durante reparación', 1.00, 14.00, 550.00, 'Aplicado desde WorkShop', '2026-11-10 12:42:15'),
+(272, 149, NULL, 6, 247, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 4000.00, 'Aplicado desde WorkShop', '2026-11-12 10:41:52'),
+(273, 113, NULL, 6, 248, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 10400.00, 'Aplicado desde WorkShop', '2026-11-13 10:58:07'),
+(274, 187, NULL, 6, 248, 'consumo', 'Consumo durante reparación', 2.00, 1.00, 3000.00, 'Aplicado desde WorkShop', '2026-11-13 11:40:40'),
+(275, 57, NULL, 3, 252, 'consumo', 'Consumo durante reparación', 47.00, 303.00, 24.00, 'Aplicado desde WorkShop', '2026-11-18 11:39:19'),
+(276, 65, NULL, 3, 252, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 3600.00, 'Aplicado desde WorkShop', '2026-11-18 11:39:19'),
+(277, 57, NULL, 3, 253, 'consumo', 'Consumo durante reparación', 25.00, 278.00, 24.00, 'Aplicado desde WorkShop', '2026-11-18 17:30:24'),
+(278, 172, 1, 3, NULL, 'compra', 'Compra de inventario', 1.00, 6.00, 800.00, 'Compra #1', '2026-11-20 01:16:56'),
+(279, 57, NULL, 3, 168, 'consumo', 'Consumo durante reparación', 10.00, 268.00, 24.00, 'Aplicado desde WorkShop', '2026-11-20 10:29:58'),
+(280, 6, NULL, 3, 255, 'consumo', 'Consumo durante reparación', 2.00, 6.00, 3000.00, 'Aplicado desde WorkShop', '2026-11-20 11:06:08'),
+(281, 178, NULL, 3, 249, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 17000.00, 'Aplicado desde WorkShop', '2026-11-20 16:29:47'),
+(282, 188, 2, 3, NULL, 'compra', 'Compra de inventario', 5.00, 5.00, 2000.00, 'Compra #2', '2026-11-21 09:31:22'),
+(283, 188, NULL, 3, 255, 'consumo', 'Consumo durante reparación', 4.00, 1.00, 2000.00, 'Aplicado desde WorkShop', '2026-11-21 09:34:07'),
+(284, 65, 3, 3, NULL, 'compra', 'Compra de inventario', 7.00, 12.00, 1700.00, 'Compra #3', '2026-11-21 09:41:31'),
+(285, 65, NULL, 3, 259, 'consumo', 'Consumo durante reparación', 1.00, 11.00, 2491.67, 'Aplicado desde WorkShop', '2026-11-21 14:01:54'),
+(286, 57, NULL, 3, 259, 'consumo', 'Consumo durante reparación', 25.00, 243.00, 24.00, 'Aplicado desde WorkShop', '2026-11-21 14:01:54'),
+(287, 142, NULL, 3, 257, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 1800.00, 'Aplicado desde WorkShop', '2026-11-21 16:04:25'),
+(288, 142, NULL, 3, 257, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 1800.00, 'Aplicado desde WorkShop', '2026-11-21 16:10:18'),
+(289, 77, NULL, 3, 261, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 2500.00, 'Aplicado desde WorkShop', '2026-11-23 10:38:33'),
+(290, 79, NULL, 3, 262, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 1200.00, 'Aplicado desde WorkShop', '2026-11-23 15:04:42'),
+(291, 6, NULL, 3, 263, 'consumo', 'Consumo durante reparación', 1.00, 5.00, 3000.00, 'Aplicado desde WorkShop', '2026-11-23 18:50:15'),
+(292, 76, NULL, 3, 171, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 24000.00, 'Aplicado desde WorkShop', '2026-11-25 18:58:24'),
+(293, 189, 4, 3, NULL, 'compra', 'Compra de inventario', 2.00, 2.00, 18450.00, 'Compra #4', '2026-11-26 08:56:18'),
+(294, 190, 5, 3, NULL, 'compra', 'Compra de inventario', 5.00, 5.00, 1750.00, 'Compra #5', '2026-11-26 09:18:44'),
+(295, 191, 6, 3, NULL, 'compra', 'Compra de inventario', 1.00, 1.00, 2500.00, 'Compra #6', '2026-11-26 10:02:50'),
+(296, 191, NULL, 3, 267, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 2500.00, 'Aplicado desde WorkShop', '2026-11-26 10:03:32'),
+(297, 171, NULL, 3, 267, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1440.00, 'Aplicado desde WorkShop', '2026-11-26 10:05:36'),
+(298, 190, NULL, 3, 171, 'consumo', 'Consumo durante reparación', 1.00, 4.00, 1750.00, 'Aplicado desde WorkShop', '2026-11-26 10:15:13'),
+(299, 72, NULL, 3, 171, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 4200.00, 'Aplicado desde WorkShop', '2026-11-26 10:15:43'),
+(300, 189, NULL, 3, 171, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 18450.00, 'Aplicado desde WorkShop', '2026-11-26 10:16:56'),
+(301, 171, NULL, 3, 265, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 1440.00, 'Aplicado desde WorkShop', '2026-11-27 09:01:51'),
+(302, 189, NULL, 3, 272, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 18450.00, 'Aplicado desde WorkShop', '2026-11-28 16:18:24'),
+(303, 190, NULL, 3, 272, 'consumo', 'Consumo durante reparación', 2.00, 2.00, 1750.00, 'Aplicado desde WorkShop', '2026-11-28 16:19:32'),
+(304, 192, 7, 3, NULL, 'compra', 'Compra de inventario', 5.00, 5.00, 2000.00, 'Compra #7', '2026-11-30 10:55:11'),
+(305, 193, 8, 3, NULL, 'compra', 'Compra de inventario', 1.00, 1.00, 18000.00, 'Compra #8', '2026-11-30 11:50:43'),
+(306, 38, 9, 3, NULL, 'compra', 'Compra de inventario', 3.00, 4.00, 3000.00, 'Compra #9', '2026-11-30 11:52:42'),
+(307, 57, NULL, 3, 182, 'consumo', 'Consumo durante reparación', 40.00, 203.00, 24.00, 'Aplicado desde WorkShop', '2026-12-01 16:45:37'),
+(308, 79, NULL, 3, 182, 'consumo', 'Consumo durante reparación', 1.00, 2.00, 1200.00, 'Aplicado desde WorkShop', '2026-12-02 10:17:44'),
+(309, 57, NULL, 3, 271, 'consumo', 'Consumo durante reparación', 30.00, 173.00, 24.00, 'Aplicado desde WorkShop', '2026-12-03 14:01:38'),
+(310, 57, NULL, 3, 271, 'consumo', 'Consumo durante reparación', 25.00, 148.00, 24.00, 'Aplicado desde WorkShop', '2026-12-03 14:03:27'),
+(311, 71, NULL, 3, 271, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 2450.00, 'Aplicado desde WorkShop', '2026-12-03 15:26:37'),
+(312, 133, NULL, 3, 271, 'consumo', 'Consumo durante reparación', 1.00, 1.00, 400.00, 'Aplicado desde WorkShop', '2026-12-03 15:28:53'),
+(313, 32, NULL, 3, 271, 'consumo', 'Consumo durante reparación', 1.00, 3.00, 9000.00, 'Aplicado desde WorkShop', '2026-12-03 17:32:25'),
+(314, 9, 10, 3, NULL, 'compra', 'Compra de inventario', 5.00, 7.00, 2900.00, 'Compra #10', '2026-12-05 11:15:30'),
+(315, 9, NULL, 3, 279, 'consumo', 'Consumo durante reparación', 1.00, 6.00, 3100.00, 'Aplicado desde WorkShop', '2026-12-05 11:16:27'),
+(316, 194, 11, 3, NULL, 'compra', 'Compra de inventario', 12.00, 12.00, 3000.00, 'Compra #11', '2026-12-07 15:50:47'),
+(317, 72, NULL, 3, 272, 'consumo', 'Consumo durante reparación', 1.00, 0.00, 4200.00, 'Aplicado desde WorkShop', '2026-12-09 19:12:44'),
+(318, 196, 12, 3, NULL, 'compra', 'Compra de inventario', 10.00, 10.00, 800.00, 'Compra #12', '2026-12-09 19:58:11'),
+(319, 196, NULL, 3, 272, 'consumo', 'Consumo durante reparación', 4.00, 6.00, 800.00, 'Aplicado desde WorkShop', '2026-12-09 19:58:40'),
+(320, 195, 13, 3, NULL, 'compra', 'Compra de inventario', 10.00, 10.00, 600.00, 'Compra #13', '2026-12-09 19:59:09');
 
 -- --------------------------------------------------------
 
@@ -2191,10 +2743,67 @@ CREATE TABLE `pagos_casos` (
 --
 
 INSERT INTO `pagos_casos` (`id`, `caso_id`, `caso_referencia`, `monto`, `cuenta_id`, `fecha_pago`, `registrado_por`, `movimiento_id`, `observacion`) VALUES
-(1, 180, 'Caso #180', 50000.00, 2, '2026-11-14 13:22:47', 3, 1, 'Nequi'),
-(2, 180, 'Caso #180', 200000.00, 2, '2026-11-14 13:23:38', 3, 2, 'Nequi'),
-(3, 180, 'Caso #180', 200000.00, 1, '2026-11-14 13:24:05', 3, 3, 'Efectivo'),
-(4, 247, 'Caso #247', 305000.00, 1, '2026-11-14 18:16:59', 3, 4, NULL);
+(31, 274, 'Caso #274', 200000.00, 1, '2026-12-01 10:59:21', 3, 87, NULL),
+(32, 270, 'Caso #270', 140000.00, 2, '2026-12-01 16:44:11', 3, 88, 'Fredy eEsneider Navarrete -rodriguez'),
+(33, 275, 'Caso #275', 50000.00, 1, '2026-12-02 14:04:55', 9, 90, NULL),
+(34, 269, 'Caso #269', 80000.00, 1, '2026-12-03 13:55:29', 3, 91, NULL),
+(35, 276, 'Caso #276', 340000.00, 2, '2026-12-03 18:47:47', 3, 95, NULL),
+(36, 277, 'Caso #277', 20000.00, 2, '2026-12-05 09:10:42', 3, 109, NULL),
+(37, 276, 'Caso #276', 300000.00, 1, '2026-12-06 00:51:48', 3, 131, NULL),
+(38, 280, 'Caso #280', 40000.00, 1, '2026-12-06 01:00:06', 3, 136, NULL),
+(39, 279, 'Caso #279', 60000.00, 1, '2026-12-06 01:01:25', 3, 137, NULL),
+(40, 279, 'Caso #279', 300.00, 1, '2026-12-06 01:02:19', 3, 138, NULL),
+(41, 263, 'Caso #263', 42000.00, 1, '2026-12-06 01:04:13', 3, 139, NULL),
+(42, 278, 'Caso #278', 182000.00, 2, '2026-12-07 13:11:34', 3, 140, NULL),
+(43, 274, 'Caso #274', 60000.00, 2, '2026-12-09 12:01:00', 3, 145, NULL),
+(44, 274, 'Caso #274', 149000.00, 1, '2026-12-09 12:01:16', 3, 146, NULL),
+(45, 282, 'Caso #282', 30000.00, 1, '2026-12-09 19:18:17', 3, 148, NULL),
+(46, 265, 'Caso #265', 160000.00, 1, '2026-12-09 21:17:33', 3, 153, NULL),
+(47, 283, 'Caso #283', 25000.00, 2, '2026-12-09 21:19:41', 3, 154, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pagos_compra_inventario`
+--
+
+CREATE TABLE `pagos_compra_inventario` (
+  `id` int(11) NOT NULL,
+  `compra_id` int(11) NOT NULL,
+  `cuenta_id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `movimiento_financiero_id` bigint(20) NOT NULL,
+  `monto` decimal(14,2) NOT NULL,
+  `fecha_pago` datetime NOT NULL DEFAULT current_timestamp(),
+  `observacion` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `pagos_compra_inventario`
+--
+
+INSERT INTO `pagos_compra_inventario` (`id`, `compra_id`, `cuenta_id`, `usuario_id`, `movimiento_financiero_id`, `monto`, `fecha_pago`, `observacion`) VALUES
+(10, 10, 1, 3, 114, 14500.00, '2026-12-05 11:15:30', 'Pago inicial de compra'),
+(11, 11, 2, 3, 142, 36000.00, '2026-12-07 15:50:47', 'Pago inicial de compra'),
+(12, 12, 2, 3, 149, 8000.00, '2026-12-09 19:58:11', 'Pago inicial de compra'),
+(13, 13, 2, 3, 150, 6000.00, '2026-12-09 19:59:09', 'Pago inicial de compra');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pagos_obligaciones_compras`
+--
+
+CREATE TABLE `pagos_obligaciones_compras` (
+  `id` bigint(20) NOT NULL,
+  `financiacion_id` bigint(20) NOT NULL,
+  `cuenta_id` int(11) NOT NULL,
+  `movimiento_id` bigint(20) NOT NULL,
+  `monto` decimal(14,2) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `fecha_pago` datetime NOT NULL DEFAULT current_timestamp(),
+  `observacion` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -2235,10 +2844,10 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (2, 'BombDir001', 11, 'repuesto', 'Bombillo direccional redondo pata cruzada', NULL, NULL, 'hjkl8', 3, 'Unidad', 14.00, 0.00, 10.00, 400.00, 1000.00, '', 'hjkñ', NULL, 1, '2026-07-20 13:34:53', '2026-11-04 11:45:17'),
 (4, 'CunDir002', 16, 'repuesto', 'Cunas de dirección Duna GS-GN-EVO-NE-TS125', 'Duna', 40, 'GS-GN-EVO-NE-TS125', 3, 'Unidad', 1.00, 0.00, 1.00, 15300.00, 27000.00, 'Vitrina', 'N/A', NULL, 1, '2026-07-21 23:28:25', '2026-10-11 13:11:26'),
 (5, 'TermPlanoHemb', 24, 'insumo', 'Terminales planos hembra', 'Sin marca', 3, '6777y', 3, 'Unidad', 8.00, 0.00, 20.00, 500.00, 700.00, 'NA', '22201GF6000LS', NULL, 1, '2026-07-22 11:52:21', '2026-07-22 11:53:46'),
-(6, 'RodBol6301Koy', 16, 'repuesto', 'Rodamiento 6301', 'Koyo', 5, 'jkjk', 3, 'Unidad', 8.00, 0.00, 1.00, 3000.00, 12000.00, 'Vitrina', '56789', NULL, 1, '2026-07-22 21:56:41', '2026-10-26 09:36:15'),
+(6, 'RodBol6301Koy', 16, 'repuesto', 'Rodamiento 6301', 'Koyo', 5, 'jkjk', 3, 'Unidad', 5.00, 0.00, 1.00, 3000.00, 12000.00, 'Vitrina', '56789', NULL, 1, '2026-07-22 21:56:41', '2026-11-23 18:50:15'),
 (7, 'RodBol6004Pfi', 16, 'repuesto', 'Rodamiento 6004 Pf', 'Pfi', 4, '34t', 3, 'Unidad', 0.00, 0.00, 20.00, 3500.00, 0.00, 'Vitrina', '56890okhggfw45sy', NULL, 1, '2026-07-22 21:59:25', '2026-10-11 10:32:16'),
 (8, 'TornPbandas15mm', 19, 'repuesto', 'Tornillo Porta bandas 15mm', 'Sin marca', 3, 'N/A', 3, 'Unidad', 1.00, 0.00, 10.00, 2000.00, 5000.00, 'Gabeta', 'N/A', NULL, 1, '2026-07-22 22:02:44', '2026-07-22 22:03:27'),
-(9, 'EmpTapVol001', 25, 'repuesto', 'Empaque tapa volante', 'Akt', 6, '', 3, 'Unidad', 2.00, 0.00, 5.00, 3600.00, 4300.00, '', '7701023536394', NULL, 1, '2026-07-23 11:12:24', '2026-07-23 11:14:04'),
+(9, 'EmpTapVol 05x087', 25, 'repuesto', 'Empaque tapa volante', 'Akt', 6, '05x087', 3, 'Unidad', 6.00, 0.00, 5.00, 3100.00, 4300.00, '', '7701023536394', NULL, 1, '2026-07-23 11:12:24', '2026-12-05 11:16:27'),
 (12, 'CunDir003', 16, 'repuesto', 'Cunas de dirección YO-0002-BXR-PLSR', 'Revo', 43, 'YO-0002-BXR-PLSR', 3, 'Unidad', 1.00, 0.00, 1.00, 15300.00, 42000.00, 'Vitrina', 'NA', NULL, 1, '2026-07-23 11:21:40', '2026-10-11 13:15:16'),
 (14, 'CunDir004', 16, 'repuesto', 'Cunas de dirección RNV-DT-LIB-FZ16-RX', 'Rinova', 7, 'RNV-DT-LIB-FZ16-RX', 3, 'Unidad', 1.00, 0.00, 1.00, 10300.00, 25000.00, 'Vitrina', '', NULL, 1, '2026-07-24 10:06:45', '2026-10-11 13:21:16'),
 (15, 'BombPlan', 11, 'repuesto', 'Bombillo tablero.', 'Sin marca', 3, 'NA', 3, 'Unidad', 11.00, 0.00, 10.00, 500.00, 1000.00, 'Vitrina', 'NA', NULL, 1, '2026-08-06 16:06:30', '2026-08-06 16:07:19'),
@@ -2254,17 +2863,17 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (25, 'DiscPinArbolLev001', 4, 'repuesto', 'Disco Piñón árbol Levas.', 'Bajaj', 14, 'JE511237', 3, 'Unidad', 0.00, 0.00, 1.00, 10000.00, 20000.00, 'Vitrina', 'NA', NULL, 1, '2026-08-07 16:04:04', '2026-08-07 16:04:39'),
 (26, 'EmpTapVol002', 25, 'repuesto', 'Empaque tapa volante 05X126', 'Darrow', 16, '05X126', 3, 'Unidad', 0.00, 0.00, 1.00, 4500.00, 6000.00, 'Vitrina', '7-707008-726477', NULL, 1, '2026-08-08 09:56:04', '2026-08-08 15:10:45'),
 (27, 'EmpTapCluth001', 25, 'repuesto', 'Empaque tapa cluth', 'Darrow', 16, '01P161', 3, 'Unidad', 0.00, 0.00, 1.00, 5300.00, 6800.00, 'Vitrina', '707008-726484', NULL, 1, '2026-08-08 10:05:12', '2026-08-08 15:12:39'),
-(28, 'RodBol001', 16, 'repuesto', '6002', 'Nachi', 17, '6002ZZEC3', 3, 'Unidad', 0.00, 0.00, 1.00, 14100.00, 16500.00, 'Vitrina', 'NA', NULL, 1, '2026-08-08 10:09:03', '2026-08-08 15:09:45'),
-(29, 'RodBol002', 16, 'repuesto', '6003-3005-503', 'Koyo', 5, '6003-3005-503', 3, 'Unidad', 1.00, 0.00, 1.00, 9000.00, 0.00, 'Vitrina', '4549250141409', NULL, 1, '2026-08-08 10:11:50', '2026-08-08 14:56:58'),
-(30, 'RodBol003', 16, 'repuesto', '6003-ZZC3', 'Koyo', 5, '6003-ZZC3', 3, 'Unidad', 0.00, 0.00, 1.00, 14000.00, 18000.00, 'Vitrina', '983966', NULL, 1, '2026-08-08 14:55:28', '2026-08-08 15:14:19'),
+(28, 'RodBol001', 16, 'repuesto', '6002', 'Nachi', 17, '6002ZZEC3', 3, 'Unidad', 0.00, 0.00, 1.00, 14100.00, 16500.00, 'Vitrina', 'NA', 'uploads/parts/e58474c0b749677877a427cfff23ea8b.jpg', 1, '2026-08-08 10:09:03', '2026-11-18 13:53:57'),
+(29, 'RodBol002', 16, 'repuesto', '6003-3005-503', 'Koyo', 5, '6003-3005-503', 3, 'Unidad', 1.00, 0.00, 1.00, 9000.00, 12000.00, 'Vitrina', '4549250141409', 'uploads/parts/cc42d49250790d442cabf3789e052c8c.jpg', 1, '2026-08-08 10:11:50', '2026-11-18 13:55:25'),
+(30, 'RodBol003', 16, 'repuesto', '6003-ZZC3', 'Koyo', 5, '6003-ZZC3', 3, 'Unidad', 0.00, 0.00, 1.00, 14000.00, 18000.00, 'Vitrina', '983966', 'uploads/parts/e149cea3fa42cca2802118448e7a11d1.jpg', 1, '2026-08-08 14:55:28', '2026-11-18 13:55:52'),
 (31, 'FiltAceit', 3, 'repuesto', 'Filtro aceite', 'Hibari', 18, 'DD-1211-81', 3, 'Unidad', 0.00, 0.00, 10.00, 5000.00, 6500.00, 'Vitrina', '7-450076-124705', NULL, 1, '2026-08-10 09:47:04', '2026-08-12 11:57:26'),
-(32, 'Buj001', 24, 'repuesto', 'Bujía CR7HSA', 'Ngk', 19, 'CR7HSA', 3, 'Unidad', 4.00, 0.00, 5.00, 9000.00, 10000.00, 'Vitrina', '7-897707-508778', NULL, 1, '2026-08-11 15:55:55', '2026-10-31 08:13:33'),
+(32, 'Buj001', 24, 'repuesto', 'Bujía CR7HSA', 'Ngk', 19, 'CR7HSA', 3, 'Unidad', 3.00, 0.00, 5.00, 9000.00, 10000.00, 'Vitrina', '7-897707-508778', NULL, 1, '2026-08-11 15:55:55', '2026-12-03 17:32:25'),
 (33, 'EmpCtin001', 25, 'repuesto', 'Empaque culatín', 'Bajaj', 14, 'JE511022', 3, 'Unidad', 0.00, 0.00, 2.00, 16000.00, 18300.00, 'Vitrina', 'NA', NULL, 1, '2026-08-11 16:47:36', '2026-08-11 16:48:42'),
 (34, 'ManigEmb001', 6, 'repuesto', 'Manigueta embrague', 'Bajaj', 14, 'JG161008', 3, 'Unidad', 0.00, 0.00, 2.00, 14000.00, 16200.00, 'Vitrina', 'NA', NULL, 1, '2026-08-11 18:11:21', '2026-08-11 18:12:25'),
 (35, 'RetBarr001', 25, 'repuesto', 'Retenedor de barra 31*43*11', 'Bajaj', 14, 'DJ181087', 3, 'Unidad', 1.00, 0.00, 4.00, 5000.00, 12000.00, 'Vitrina', 'NA', NULL, 1, '2026-08-12 14:30:19', '2026-08-12 14:32:44'),
 (36, 'Cutt001', 22, 'herramienta', 'Bisturí', 'Stanley', 20, '10-175', 3, 'Unidad', 1.00, 0.00, 1.00, 24640.00, 24640.00, 'Tablero', '76174-10175-1', NULL, 1, '2026-08-12 15:31:52', '2026-08-12 15:32:08'),
 (37, 'HojaRep001', 22, 'insumo', 'Hoja cuchilla repuesto', 'Forte', 21, '4159', 3, 'Unidad', 1.00, 0.00, 1.00, 6530.00, 6530.00, 'Tablero', '7-707052-617653', NULL, 1, '2026-08-12 15:36:27', '2026-08-12 15:36:47'),
-(38, 'CintaAis', 24, 'insumo', 'Cinta aislante', 'Accel', 22, '99323', 3, 'Unidad', 1.00, 0.00, 1.00, 9000.00, 9000.00, 'Tablero', '7-707564-892418', NULL, 1, '2026-08-12 17:04:26', '2026-08-12 17:04:46'),
+(38, 'CintaAis', 24, 'insumo', 'Cinta aislante', 'Accel', 22, '99323', 3, 'Unidad', 4.00, 0.00, 1.00, 4500.00, 9000.00, 'Tablero', '7-707564-892418', NULL, 1, '2026-08-12 17:04:26', '2026-11-30 11:52:42'),
 (39, 'Direccional001', 11, 'repuesto', 'Direccionales', 'Gx', 23, '827197', 3, 'Unidad', 0.00, 0.00, 2.00, 13000.00, 16000.00, 'Estante', 'NA', NULL, 1, '2026-08-12 20:16:16', '2026-08-12 20:17:20'),
 (40, 'Reg001', 24, 'repuesto', 'Regulador de carga', 'Industrias Leo', 24, 'xxxxxxx', 6, 'Unidad', 0.00, 0.00, 1.00, 22000.00, 32000.00, 'Vitrina', 'NA', NULL, 1, '2026-08-29 18:53:22', '2026-08-29 18:55:11'),
 (41, 'Filt001', 3, 'repuesto', 'Filtro de Aire', 'Gaviria', 25, '563A', 6, 'Unidad', 0.00, 0.00, 1.00, 5000.00, 12000.00, 'Vitrina', '0052792', NULL, 1, '2026-08-31 17:39:49', '2026-08-31 17:51:27'),
@@ -2277,13 +2886,13 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (48, 'TensCadlla001', 4, 'repuesto', 'Tensor Cadenilla Gn', 'Vitrix', 28, 'VS10116', 6, 'Unidad', 0.00, 0.00, 1.00, 25000.00, 30000.00, 'Vitrina', '9 903907 006421', NULL, 1, '2026-09-04 16:10:04', '2026-09-04 16:11:35'),
 (49, 'PiedEsmer#60', 20, 'insumo', 'Piedra Esmeril#60', 'UyusTools', 29, 'PDE1660U', 3, 'Unidad', 1.00, 0.00, 1.00, 25000.00, 25000.00, 'Banco', '6 931598 2670 46', NULL, 1, '2026-09-06 13:32:01', '2026-09-06 13:32:17'),
 (50, 'Bendix001', 4, 'repuesto', 'Bendix uniWay', 'Inoki', 30, 'NA', 6, 'Unidad', 0.00, 0.00, 1.00, 15500.00, 25000.00, 'Vitrina', '14A021K', NULL, 1, '2026-09-08 08:21:05', '2026-09-11 19:00:27'),
-(51, 'Anill001', 4, 'repuesto', 'Anillos ', 'Tkrj', 15, '4C6-E1603-20 0.50', 6, 'Unidad', 0.00, 0.00, 1.00, 22000.00, 24800.00, '', 'RY0652X', NULL, 1, '2026-09-08 14:04:20', '2026-09-08 14:05:41'),
+(51, 'Anill001', 4, 'repuesto', 'Anillos ', 'Tkrj', 15, '4C6-E1603-20 0.50', 6, 'Unidad', 0.00, 0.00, 1.00, 22000.00, 24800.00, '', 'RY0652X', 'uploads/parts/80e12e90aef683de40716ce52ee55587.jpg', 1, '2026-09-08 14:04:20', '2026-11-18 17:54:11'),
 (52, 'Piston003', 4, 'repuesto', 'Kit pistón.', 'Dma', 31, '182 0.50', 6, 'Unidad', 0.00, 0.00, 1.00, 68000.00, 74000.00, 'Vitrina', '808150003', NULL, 1, '2026-09-10 08:27:42', '2026-09-10 10:04:04'),
 (53, 'Valvulas001', 4, 'repuesto', 'Kitt válvulas', 'Bajaj', 14, '36DS1002', 6, 'Unidad', 0.00, 0.00, 1.00, 35000.00, 36400.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 10:15:44', '2026-09-10 10:16:57'),
 (54, 'CadRep002', 4, 'repuesto', 'Cadena de repartición', 'Bajaj', 14, 'JE511230', 6, 'Unidad', 0.00, 0.00, 0.00, 20000.00, 22500.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 10:21:02', '2026-09-10 10:41:27'),
 (55, 'SellValv002', 4, 'repuesto', 'Sellos de válvulas.', 'Bajaj', 14, '39201719', 6, 'Unidad', 0.00, 0.00, 1.00, 9000.00, 9100.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 10:31:50', '2026-09-10 10:31:50'),
 (56, 'GuiaCadRep002', 4, 'repuesto', 'GuíasCadena Repartición', 'Bajaj', 14, '36DS1004', 6, 'Unidad', 0.00, 0.00, 1.00, 15000.00, 15800.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 10:36:46', '2026-09-10 10:38:10'),
-(57, 'Manguera001', 20, 'repuesto', 'Manguera Gasolina', 'Sin marca', 3, 'NA', 6, 'Unidad', 9.00, 0.00, 10.00, 24.00, 100.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 10:48:03', '2026-11-06 11:47:08'),
+(57, 'Manguera001', 20, 'repuesto', 'Manguera Gasolina', 'Sin marca', 3, 'NA', 6, 'Unidad', 148.00, 0.00, 10.00, 24.00, 150.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 10:48:03', '2026-12-03 14:03:27'),
 (58, 'EmpCul002', 25, 'repuesto', 'Empaque Culata.', 'Bajaj', 14, 'DH101680', 6, 'Unidad', 0.00, 0.00, 1.00, 15000.00, 15300.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 11:16:13', '2026-09-10 11:17:23'),
 (59, 'GuiaValv002', 4, 'repuesto', 'Guías de válvulas.', 'Guivaim', 32, 'G-0301-SA1', 6, 'Unidad', 0.00, 0.00, 1.00, 21000.00, 45000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-10 11:21:48', '2026-09-10 11:25:15'),
 (60, 'PastFren001', 7, 'repuesto', 'Pastillas de freno BAN2553', 'Evol', 26, 'BAN2553', 7, 'Unidad', 0.00, 0.00, 1.00, 12000.00, 0.00, 'Vitrina', 'NA', NULL, 1, '2026-09-12 14:18:56', '2026-10-09 11:45:42'),
@@ -2291,26 +2900,26 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (62, 'FoltTanq001', 14, 'repuesto', 'Flotador Tanque Gasolina', 'Yamaha', 9, '5D9-H5752-01', 3, 'Unidad', 0.00, 0.00, 1.00, 50000.00, 58200.00, 'Vitrina', '038447', NULL, 1, '2026-09-18 13:32:39', '2026-09-18 13:35:08'),
 (63, 'Oring002', 25, 'repuesto', 'O-Ring Tapa Válvulas Bws125', 'Sin marca', 3, 'NA', 6, 'Unidad', 2.00, 0.00, 1.00, 1000.00, 2000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-22 09:41:23', '2026-09-22 09:44:34'),
 (64, 'Oring003', 25, 'repuesto', 'O-Ring Tapa árbol levas Bws125', 'Sin marca', 3, 'NA', 6, 'Unidad', 0.00, 0.00, 1.00, 1000.00, 2000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-22 09:49:56', '2026-09-22 09:51:02'),
-(65, 'Filt003', 3, 'repuesto', 'Filtro para gasolina. Cobre.', 'Sin marca', 3, 'NA', 6, 'Unidad', 6.00, 0.00, 1.00, 3600.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-24 10:31:22', '2026-11-06 11:47:08'),
+(65, 'Filt003', 3, 'repuesto', 'Filtro para gasolina. Cobre.', 'Sin marca', 3, 'NA', 6, 'Unidad', 11.00, 0.00, 1.00, 2491.67, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-24 10:31:22', '2026-11-21 14:01:54'),
 (66, 'cap001', 24, 'repuesto', 'Capuchón bujía.', 'Gx', 23, '822310', 3, 'Unidad', 9.00, 0.00, 2.00, 1900.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-25 10:36:49', '2026-11-06 12:19:44'),
 (67, 'BombStop001', 11, 'repuesto', 'Bombillo Stop', 'Evol', 26, 'BOM2579', 3, 'Unidad', 14.00, 0.00, 2.00, 550.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-25 15:30:19', '2026-11-10 12:42:15'),
 (68, 'FiltAceit002', 3, 'repuesto', 'Filtro aceite 2510', 'Evol', 26, 'FIL2510', 3, 'Unidad', 5.00, 0.00, 2.00, 2000.00, 8000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-25 15:33:28', '2026-09-25 15:34:24'),
 (69, 'BombFren001', 7, 'repuesto', 'Bomba Freno MX-Parts', 'MX-Parts', 33, 'NA', 3, 'Unidad', 1.00, 0.00, 1.00, 15500.00, 30000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-25 15:43:04', '2026-10-09 11:41:29'),
 (70, 'BombFren002', 7, 'repuesto', 'Bomba Freno Yamatech', 'Yamatech', 34, 'NA', 3, 'Unidad', 0.00, 0.00, 1.00, 15500.00, 30000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-25 15:47:33', '2026-09-25 15:47:33'),
-(71, 'Flash001', 24, 'repuesto', 'Flasher Direccional', 'Evol', 26, 'NA', 3, 'Unidad', 4.00, 0.00, 2.00, 2450.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-25 15:51:54', '2026-11-10 09:30:18'),
-(72, 'EmpCluth002', 25, 'repuesto', 'Empaque tapa cluth Invicta', 'Darrow', 16, '01P151', 3, 'Unidad', 2.00, 0.00, 1.00, 4200.00, 5000.00, 'Vitrina', '7 707008 728754', NULL, 1, '2026-09-25 16:45:50', '2026-09-25 16:52:42'),
+(71, 'Flash001', 24, 'repuesto', 'Flasher Direccional', 'Evol', 26, 'NA', 3, 'Unidad', 3.00, 0.00, 2.00, 2450.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-25 15:51:54', '2026-12-03 15:26:37'),
+(72, 'EmpCluth002', 25, 'repuesto', 'Empaque tapa cluth Invicta', 'Darrow', 16, '01P151', 3, 'Unidad', 0.00, 0.00, 1.00, 4200.00, 5000.00, 'Vitrina', '7 707008 728754', NULL, 1, '2026-09-25 16:45:50', '2026-12-09 19:12:44'),
 (73, 'EmpKitMedio002', 25, 'repuesto', 'Kit medio 21L46SE', 'Darrow', 16, '21L46SE', 3, 'Unidad', 1.00, 0.00, 1.00, 10960.00, 12500.00, 'Vitrina', '7 707008 720246', NULL, 1, '2026-09-25 17:13:54', '2026-09-25 17:54:33'),
 (74, 'EmpKitMedio003', 25, 'repuesto', 'Kit medio 17L10SE', 'Darrow', 16, '17L10SE', 3, 'Unidad', 1.00, 0.00, 1.00, 12560.00, 10000.00, 'Vitrina', '7 707008 727665', NULL, 1, '2026-09-25 17:17:56', '2026-09-25 17:52:12'),
 (75, 'EmpKitMedio004', 25, 'repuesto', 'Kit medio 22L37SE', 'Darrow', 16, '22L37SE', 3, 'Unidad', 1.00, 0.00, 1.00, 9760.00, 12200.00, 'Vitrina', '7 707008 728525', NULL, 1, '2026-09-25 17:43:21', '2026-09-25 17:54:48'),
-(76, 'Aceite', 2, 'repuesto', 'Aceite Grizzly', 'Reencafé', 35, '4T20W50', 3, 'Unidad', 4.00, 0.00, 1.00, 24000.00, 30000.00, 'Vitrina', '', NULL, 1, '2026-09-25 18:47:39', '2026-11-05 18:13:51'),
-(77, 'EmpTapVol003', 25, 'repuesto', 'Empaque Volante 05X060', 'Darrow', 16, '05X060', 3, 'Unidad', 2.00, 0.00, 1.00, 2500.00, 3300.00, 'Vitrina', '7 707008 706974', NULL, 1, '2026-09-29 10:56:10', '2026-09-29 10:59:25'),
+(76, 'Aceite', 2, 'repuesto', 'Aceite Grizzly', 'Reencafé', 35, '4T20W50', 3, 'Unidad', 3.00, 0.00, 1.00, 24000.00, 30000.00, 'Vitrina', '', 'uploads/parts/76cc8c27293374f971f07397d1bd0c31.jpg', 1, '2026-09-25 18:47:39', '2026-11-25 18:58:24'),
+(77, 'EmpTapVol003', 25, 'repuesto', 'Empaque Volante 05X060', 'Darrow', 16, '05X060', 3, 'Unidad', 1.00, 0.00, 1.00, 2500.00, 5000.00, 'Vitrina', '7 707008 706974', NULL, 1, '2026-09-29 10:56:10', '2026-11-23 10:38:33'),
 (78, 'Oring004', 25, 'repuesto', 'Oring 120', 'Sin marca', 3, 'NA', 3, 'Unidad', 3.00, 0.00, 1.00, 1000.00, 2000.00, 'Vitrina', 'NA', NULL, 1, '2026-09-29 11:11:06', '2026-09-29 11:12:08'),
-(79, 'AnilloEsc001', 25, 'repuesto', 'Anillo Escape 04Q154M', 'Darrow', 16, '04Q154M', 3, 'Unidad', 4.00, 0.00, 1.00, 1200.00, 5000.00, 'Vitrina', '7 707008 705656', NULL, 1, '2026-09-29 17:42:21', '2026-09-29 17:44:29'),
+(79, 'AnilloEsc001', 25, 'repuesto', 'Anillo Escape 04Q154M', 'Darrow', 16, '04Q154M', 3, 'Unidad', 2.00, 0.00, 1.00, 1200.00, 5000.00, 'Vitrina', '7 707008 705656', 'uploads/parts/053bfb4d748bfb4d9273f1ba4ef17890.jpg', 1, '2026-09-29 17:42:21', '2026-12-02 10:17:44'),
 (80, 'TornGol#6', 19, 'repuesto', 'Tornillo Goloso #6', 'Sin marca', 3, 'NA', 3, 'Unidad', 12.00, 0.00, 10.00, 500.00, 0.00, 'Tornillera', 'NA', NULL, 1, '2026-10-02 18:53:30', '2026-10-02 18:56:10'),
 (81, 'ChapGol#6', 19, 'repuesto', 'Chapeta Goloso #6', 'Sin marca', 3, 'NA', 3, 'Unidad', 12.00, 0.00, 10.00, 500.00, 800.00, 'Tornillera', 'NA', NULL, 1, '2026-10-02 18:55:45', '2026-10-02 18:56:24'),
 (83, 'RodBol6202', 16, 'repuesto', 'Rodamiento Bolas 6202-Rs', 'Evol', 26, '6202-Rs', 3, 'Unidad', 7.00, 0.00, 1.00, 1800.00, 8000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-03 14:37:31', '2026-10-11 10:18:09'),
-(84, 'RodBol-6204-2Rs', 16, 'repuesto', '6204-2Rs', 'Koyo', 5, '6204-2Rs', 3, 'Unidad', 5.00, 0.00, 1.00, 5000.00, 10000.00, 'Vitrina', '4 549250 006203', NULL, 1, '2026-10-03 14:43:17', '2026-10-14 12:03:33'),
-(85, 'RodBol-6302-2Rs', 16, 'repuesto', '6302-2Rs', 'Koyo', 5, '6302-2Rs', 3, 'Unidad', 0.00, 0.00, 1.00, 5000.00, 10000.00, 'Vitrina', '4 549250 006203', NULL, 1, '2026-10-03 14:44:54', '2026-10-03 14:46:44'),
+(84, 'RodBol-6204-2Rs', 16, 'repuesto', '6204-2Rs', 'Koyo', 5, '6204-2Rs', 3, 'Unidad', 5.00, 0.00, 1.00, 5000.00, 10000.00, 'Vitrina', '4 549250 006203', 'uploads/parts/c34afd5039168b514bbd8f99126f13eb.jpg', 1, '2026-10-03 14:43:17', '2026-11-18 13:56:38'),
+(85, 'RodBol-6302-2Rs', 16, 'repuesto', '6302-2Rs', 'Koyo', 5, '6302-2Rs', 3, 'Unidad', 0.00, 0.00, 1.00, 5000.00, 10000.00, 'Vitrina', '4 549250 006203', 'uploads/parts/2eaabfac691b2c59971641e5db49baf9.jpg', 1, '2026-10-03 14:44:54', '2026-11-18 13:57:27'),
 (86, 'PeraFrenTras001', 24, 'repuesto', 'Pera Freno Trasero socket', 'Sin marca', 3, 'NA', 6, 'Unidad', 4.00, 0.00, 2.00, 1600.00, 8000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-06 18:33:42', '2026-10-06 18:35:42'),
 (87, 'Pito001', 24, 'repuesto', 'Pito 12v PTR184', 'North Panthr', 36, 'PTR184', 6, 'Unidad', 1.00, 0.00, 1.00, 8950.00, 10000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-07 09:27:18', '2026-11-05 12:53:33'),
 (89, 'EmpTapVol004', 25, 'repuesto', 'Empaque tapa volante 05X136 ', 'Darrow', 16, '05X136', 6, 'Unidad', 1.00, 0.00, 1.00, 2800.00, 4200.00, 'Vitrina', '7 707008 727962', NULL, 1, '2026-10-07 17:28:11', '2026-10-07 17:29:25'),
@@ -2319,9 +2928,9 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (92, 'RodBol6203', 16, 'repuesto', 'Rodamiento Bolas 6203-Rs', 'Evol', 26, '6203-Rs', 3, 'Unidad', 8.00, 0.00, 2.00, 2200.00, 5000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:20:56', '2026-10-30 17:55:55'),
 (93, 'RodBol6301Evl', 16, 'repuesto', 'Rodamiento de bolas 6301Evl', 'Evol', 26, '6301Evl', 3, 'Unidad', 9.00, 0.00, 2.00, 2300.00, 5600.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:24:17', '2026-10-16 14:22:30'),
 (94, 'RodBol6004Rnv', 16, 'repuesto', 'Rodamiento de bolas 6004Rnv', 'Rinova', 7, '6004Rnv', 3, 'Unidad', 5.00, 0.00, 2.00, 3400.00, 6500.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:28:48', '2026-10-11 10:30:14'),
-(95, 'RodBolRnv-6204-2Rs	', 16, 'repuesto', '6204-2Rs-Rnv', 'Rinova', 7, '6204-2Rs-Rnv', 3, 'Unidad', 2.00, 0.00, 1.00, 5400.00, 11000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:34:35', '2026-10-11 10:35:05'),
+(95, 'RodBolRnv-6204-2Rs	', 16, 'repuesto', '6204-2Rs-Rnv', 'Rinova', 7, '6204-2Rs-Rnv', 3, 'Unidad', 2.00, 0.00, 1.00, 5400.00, 11000.00, 'Vitrina', 'N/A', 'uploads/parts/73aeb9cad190e445efd59fcc71da5a8d.jpg', 1, '2026-10-11 10:34:35', '2026-11-18 13:58:54'),
 (96, 'RodBol-6201-Ymt', 16, 'repuesto', 'Rodamiento Bolas 6201-Ymt', 'Yamatech', 34, '6201-Ymt', 3, 'Unidad', 5.00, 0.00, 2.00, 2000.00, 6000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:40:02', '2026-10-11 10:40:46'),
-(97, 'RodBol-6302-2Rs	 ', 16, 'repuesto', '6302-2Rs', 'Yamatech', 34, '6302-2Rs', 3, 'Unidad', 3.00, 0.00, 2.00, 2100.00, 5000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:43:09', '2026-10-11 10:43:43'),
+(97, 'RodBol-6302-2Rs	 ', 16, 'repuesto', '6302-2Rs', 'Yamatech', 34, '6302-2Rs', 3, 'Unidad', 3.00, 0.00, 2.00, 2100.00, 5000.00, 'Vitrina', 'N/A', 'uploads/parts/5ce5d1f069d3437cc7ae9e3c1e3bfabe.png', 1, '2026-10-11 10:43:09', '2026-11-18 14:00:49'),
 (98, 'RodBol-6200', 16, 'repuesto', 'Rodamiento de bolas 6200', 'Geomotos', 38, '6200', 3, 'Unidad', 5.00, 0.00, 2.00, 1700.00, 5000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:47:21', '2026-10-11 10:48:29'),
 (99, 'BANDA OSK MFG 011', 7, 'repuesto', 'Bandas Osaka MFG 011', 'Osaka', 39, 'MFG 011', 3, 'Unidad', 2.00, 0.00, 1.00, 14700.00, 18000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:57:48', '2026-10-11 10:58:14'),
 (100, 'BANDA OSK MFG 031 ', 7, 'repuesto', 'Bandas Osaka MFG 031 ', 'Osaka', 39, 'MFG 031', 3, 'Unidad', 2.00, 0.00, 2.00, 14700.00, 18000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:59:34', '2026-10-11 11:00:10'),
@@ -2357,7 +2966,7 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (130, 'StopLed001', 11, 'repuesto', 'Stop direccionales Led Universal', 'Sin marca', 3, 'NA', 3, 'Unidad', 1.00, 0.00, 1.00, 6000.00, 19000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-12 15:30:48', '2026-10-12 15:31:15'),
 (131, 'Cdi001', 24, 'repuesto', 'Cdi Neoxact01', 'Neoxact', 46, 'Az3188', 3, 'Unidad', 0.00, 0.00, 1.00, 13000.00, 0.00, 'Vitrina', 'AZ3188 09/25', NULL, 1, '2026-10-12 15:38:45', '2026-10-12 16:23:34'),
 (132, 'BombFaro002', 11, 'repuesto', 'Bombillo delantero B35.', 'Rinova', 7, 'P15D-25-1', 3, 'Unidad', 3.00, 0.00, 2.00, 960.00, 2500.00, 'Vitrina', '', NULL, 1, '2026-08-06 16:17:38', '2026-10-12 15:49:42'),
-(133, 'BombDir002', 11, 'repuesto', 'Bombillo direccional T20', NULL, NULL, 'hjkl8', 3, 'Unidad', 2.00, 0.00, 10.00, 400.00, 1000.00, '', 'hjkñ', NULL, 1, '2026-07-20 13:34:53', '2026-11-03 18:30:21'),
+(133, 'BombDir002', 11, 'repuesto', 'Bombillo direccional T20', NULL, NULL, 'hjkl8', 3, 'Unidad', 1.00, 0.00, 10.00, 400.00, 1000.00, '', 'hjkñ', NULL, 1, '2026-07-20 13:34:53', '2026-12-03 15:28:53'),
 (134, 'FiltAceit003', 3, 'repuesto', 'Filtro aceite', 'Bajaj', 14, 'JG571014', 3, 'Unidad', 1.00, 0.00, 10.00, 9000.00, 14000.00, 'Vitrina', '', NULL, 1, '2026-08-10 09:47:04', '2026-10-12 16:10:33'),
 (135, 'Relay001', 24, 'repuesto', 'Relay universal', 'Evol', 26, 'REL2501', 3, 'Unidad', 2.00, 0.00, 1.00, 8500.00, 10300.00, 'Vitrina', '', NULL, 1, '2026-10-12 16:13:20', '2026-10-12 16:13:46'),
 (136, 'ManigFren001', 7, 'repuesto', 'Manigueta Freno01', 'SupreParts', 47, 'BB9680', 3, 'Unidad', 0.00, 0.00, 1.00, 5000.00, 7200.00, 'Vitrina', '', NULL, 1, '2026-10-12 16:17:41', '2026-10-12 16:17:41'),
@@ -2366,7 +2975,7 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (139, 'SellValv004', 25, 'repuesto', 'Sellos de válvula', 'Akt', 6, 'TTRNER3125CR4RP', 3, 'Unidad', 3.00, 0.00, 1.00, 6000.00, 8500.00, 'Vitrina', '7 705946 175425', NULL, 1, '2026-10-12 16:39:33', '2026-10-12 16:59:09'),
 (140, 'Escob001', 24, 'repuesto', 'Escobillas de arranque Dicv Bxr Plat Pul', 'Varroc', 50, 'STMS-DVSR-EE29', 3, 'Unidad', 2.00, 0.00, 1.00, 9200.00, 0.00, 'Vitrina', 'K353127300', NULL, 1, '2026-10-12 17:01:10', '2026-11-06 15:39:59'),
 (141, 'Escob002', 24, 'repuesto', 'Escobillas de arranque Biz Bross', 'S&K', 52, '', 3, 'Unidad', 1.00, 0.00, 1.00, 9200.00, 0.00, 'Vitrina', '', NULL, 1, '2026-10-12 17:01:10', '2026-11-06 15:38:53'),
-(142, 'Escob003', 24, 'repuesto', 'Escobillas de arranque Crypton Bws', 'Tanaka', 51, '', 3, 'Unidad', 1.00, 0.00, 1.00, 1800.00, 0.00, 'Vitrina', '', NULL, 1, '2026-10-12 17:01:10', '2026-11-06 15:38:07'),
+(142, 'Escob003', 24, 'repuesto', 'Escobillas de arranque Crypton Bws', 'Tanaka', 51, '', 3, 'Unidad', 0.00, 0.00, 1.00, 1800.00, 5000.00, 'Vitrina', '', NULL, 1, '2026-10-12 17:01:10', '2026-11-21 16:10:18'),
 (143, 'RetAceit001', 25, 'repuesto', 'Retenedor Aceite', 'Darrow', 16, '40*55*5', 3, 'Unidad', 1.00, 0.00, 1.00, 4000.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-14 09:25:52', '2026-10-14 11:03:27'),
 (144, 'RetAceit002', 25, 'repuesto', 'Retenedor Aceite', 'Darrow', 16, '32*52*7', 3, 'Unidad', 1.00, 0.00, 1.00, 4000.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-14 09:25:52', '2026-10-14 11:04:11'),
 (145, 'RetAceit003', 25, 'repuesto', 'Retenedor Aceite', 'Darrow', 16, '34*50*7', 3, 'Unidad', 1.00, 0.00, 1.00, 4000.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-14 09:25:52', '2026-10-14 11:04:41'),
@@ -2393,13 +3002,13 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (168, 'RetAceit024', 25, 'repuesto', 'Retenedor Aceite', 'Darrow', 16, '12*18*5', 3, 'Unidad', 1.00, 0.00, 1.00, 4000.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-14 09:25:52', '2026-10-14 11:08:25'),
 (169, 'RetAceit025', 25, 'repuesto', 'Retenedor Aceite', 'Darrow', 16, '10*17*5', 3, 'Unidad', 1.00, 0.00, 1.00, 4000.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-14 09:25:52', '2026-10-14 11:08:25'),
 (170, 'RetAceit026', 25, 'repuesto', 'Retenedor Aceite', 'Darrow', 16, '6.5*14.5*7', 3, 'Unidad', 1.00, 0.00, 1.00, 4000.00, 5000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-14 09:25:52', '2026-10-14 11:08:25'),
-(171, ' AnilloEsc002', 25, 'repuesto', 'Anillo Escape 04Q165M', 'Darrow', 16, '04Q165M', 3, 'Unidad', 5.00, 0.00, 1.00, 1440.00, 5000.00, 'Vitrina', '7 707008 705915', NULL, 1, '2026-10-14 11:56:15', '2026-10-14 11:56:56'),
-(172, ' PeraFrenDel001 ', 24, 'repuesto', ' Pera Freno Delantero ', 'Sin marca', 3, '', 3, 'Unidad', 5.00, 0.00, 1.00, 800.00, 5000.00, 'Vitrina', '', NULL, 1, '2026-10-14 12:02:19', '2026-10-26 09:38:23'),
+(171, ' AnilloEsc002', 25, 'repuesto', 'Anillo Escape 04Q165M', 'Darrow', 16, '04Q165M', 3, 'Unidad', 3.00, 0.00, 1.00, 1440.00, 5000.00, 'Vitrina', '7 707008 705915', 'uploads/parts/85884ac8416d56bd39b3d7f46219fd53.jpg', 1, '2026-10-14 11:56:15', '2026-11-27 09:01:51'),
+(172, ' PeraFrenDel001 ', 24, 'repuesto', ' Pera Freno Delantero ', 'Sin marca', 3, '', 3, 'Unidad', 6.00, 0.00, 1.00, 800.00, 5000.00, 'Vitrina', '', 'uploads/parts/ed0a2bdc45915df21c736d1d7be2ece8.jpg', 1, '2026-10-14 12:02:19', '2026-11-20 01:16:56'),
 (173, 'RodBol-6201-Pfi', 16, 'repuesto', 'Rodamiento Bolas 6201-2rs c3', 'Pfi', 4, '6201-2RS-C3', 3, 'Unidad', 0.00, 0.00, 2.00, 2000.00, 6000.00, 'Vitrina', 'N/A', NULL, 1, '2026-10-11 10:40:02', '2026-10-16 14:22:30'),
 (174, 'RodBol6301Pfi', 16, 'repuesto', 'Rodamiento de Bolas 6301Pfi', 'Pfi', 4, '6301Pfi', 6, 'Unidad', 0.00, 0.00, 1.00, 3500.00, 5000.00, 'Vitrina', '', NULL, 1, '2026-10-17 16:02:03', '2026-10-17 16:05:20'),
 (175, 'PeraFrenTras002', 24, 'repuesto', 'Pera Freno Trasero Pines', 'Sin marca', 3, 'NA', 6, 'Unidad', 4.00, 0.00, 2.00, 1600.00, 8000.00, 'Vitrina', 'NA', NULL, 1, '2026-10-06 18:33:42', '2026-10-06 18:35:42'),
 (176, 'KitCarb001 ', 26, 'repuesto', 'Kit Carburador 001', 'Vitrix', 28, 'VK40024', 3, 'Unidad', 0.00, 0.00, 1.00, 17000.00, 19300.00, 'Vitrina', '903907 032710', NULL, 1, '2026-10-24 09:18:00', '2026-11-03 18:32:34'),
-(178, 'CunDir008', 16, 'repuesto', 'Cunas de dirección YO-0002-BXR-PLSR-DISC', 'Nxt', 53, 'BX3080', 3, 'Unidad', 1.00, 0.00, 1.00, 17000.00, 19000.00, 'Vitrina', '', NULL, 1, '2026-10-24 10:12:57', '2026-10-24 10:15:06'),
+(178, 'CunDir008', 16, 'repuesto', 'Cunas de dirección YO-0002-BXR-PLSR-DISC', 'Nxt', 53, 'BX3080', 3, 'Unidad', 0.00, 0.00, 1.00, 17000.00, 26000.00, 'Vitrina', '', NULL, 1, '2026-10-24 10:12:57', '2026-11-20 16:58:11'),
 (179, ' CadRep002', 4, 'repuesto', 'Cadena de repartición', 'Casarella', 2, '4090V*90', 3, 'Unidad', 1.00, 0.00, 1.00, 20000.00, 24000.00, 'Vitrina', '00051551', NULL, 1, '2026-10-24 10:25:50', '2026-10-24 10:26:53'),
 (180, ' Escob004', 24, 'repuesto', 'Escobillas de arranque Splendor eco', 'Evol', 26, 'ESC2506', 3, 'Unidad', 2.00, 0.00, 1.00, 1550.00, 2000.00, 'Vitrina', '', NULL, 1, '2026-11-04 11:26:27', '2026-11-04 11:26:48'),
 (181, 'Cdi003', 24, 'repuesto', 'Cdi Neoxact Agility', 'Neoxact', 46, 'AZ3217', 3, 'Unidad', 1.00, 0.00, 1.00, 45850.00, 55900.00, 'Vitrina', '', NULL, 1, '2026-11-05 12:21:39', '2026-11-05 12:22:16'),
@@ -2408,7 +3017,16 @@ INSERT INTO `partes` (`id`, `codigo`, `categoria_id`, `tipo`, `nombre`, `marca`,
 (184, 'Refrig001', 14, 'repuesto', 'Refrigerante Motul', 'Motul', 54, 'MotoCool expert', 3, 'Unidad', 0.00, 0.00, 1.00, 32000.00, 38000.00, 'Vitrina', '', NULL, 1, '2026-11-05 18:10:12', '2026-11-05 18:10:12'),
 (185, 'MandoL001', 16, 'repuesto', 'Mando izquierdo Crypton 115', 'Gx', 23, '827740', 3, 'Unidad', 1.00, 0.00, 1.00, 9200.00, 15000.00, 'NA', '', NULL, 1, '2026-07-13 17:56:39', '2026-11-06 09:20:48'),
 (186, 'Escob005', 24, 'repuesto', 'Escobillas de arranque Viva Fd', 'Mec Electric Corp.', 55, 'ESCS230007', 3, 'Unidad', 1.00, 0.00, 1.00, 2000.00, 0.00, 'Vitrina', '', NULL, 1, '2026-11-06 15:43:40', '2026-11-06 15:47:04'),
-(187, 'RodBol007', 16, 'repuesto', 'Rodamiento Bolas 	6300', 'Rinova', 7, '', 6, 'Unidad', 1.00, 0.00, 2.00, 3000.00, 5000.00, 'Vitrina', '', NULL, 1, '2026-11-13 11:38:55', '2026-11-13 11:40:40');
+(187, 'RodBol007', 16, 'repuesto', 'Rodamiento Bolas 	6300', 'Rinova', 7, '', 6, 'Unidad', 1.00, 0.00, 2.00, 3000.00, 5000.00, 'Vitrina', '', NULL, 1, '2026-11-13 11:38:55', '2026-11-13 11:40:40'),
+(188, '6301-2RS-Gx', 16, 'repuesto', 'Rodamiento 630-2Rs-Gx', 'Gx', 23, '6301-2RS', 3, 'Unidad', 1.00, 0.00, 0.00, 2000.00, 6000.00, 'Vitrina', '', NULL, 1, '2026-11-21 09:27:41', '2026-11-21 09:34:07'),
+(189, 'PastFren', 7, 'repuesto', 'Pastillas freno CB CBF', 'Japan', 45, '1017747', 3, 'Unidad', 0.00, 0.00, 1.00, 18450.00, 23000.00, 'Vitrina', '', NULL, 1, '2026-11-26 08:54:56', '2026-11-28 16:18:24'),
+(190, 'Retenedor Aceite ', 25, 'repuesto', 'Retenedor Aceite 12*22*5', 'Darrow', 16, '40R016', 3, 'Unidad', 2.00, 0.00, 1.00, 1750.00, 3500.00, 'Vitrina', '', NULL, 1, '2026-11-26 09:02:44', '2026-11-28 16:19:32'),
+(191, 'Empaque tapa cluth', 25, 'repuesto', 'Empaque tapa cluth v80', 'Darrow', 16, '', 3, 'Unidad', 0.00, 0.00, 1.00, 2500.00, 3500.00, 'Vitrina', '', NULL, 1, '2026-11-26 10:02:00', '2026-11-26 10:03:32'),
+(192, 'Fusible N', 24, 'repuesto', 'Fusible de inserción. 7.5Amp', 'Sin marca', 3, '', 3, 'Unidad', 5.00, 0.00, 1.00, 2000.00, 3000.00, 'Vitrina', '', NULL, 1, '2026-11-30 10:54:35', '2026-11-30 10:55:11'),
+(193, 'Bandas Freno', 7, 'repuesto', 'Bandas de freno Japan 101017', 'Japan', 45, '101017', 3, 'Unidad', 1.00, 0.00, 1.00, 18000.00, 25000.00, 'Vitrina', '', NULL, 1, '2026-11-30 11:50:05', '2026-11-30 11:50:43'),
+(194, 'GuíasCarcaza8*14', 4, 'repuesto', 'Guías Carcaza8*14', 'Sin marca', 3, '', 3, 'Unidad', 12.00, 0.00, 1.00, 3000.00, 5000.00, 'Caja Madera Pared', '', 'uploads/parts/d1fbfdbd8923c01cac69f74c31450db3.jpg', 1, '2026-12-07 15:49:08', '2026-12-07 15:54:21'),
+(195, 'TornCon6mm', 19, 'repuesto', 'Tornillo Cónico 6mm', 'Sin marca', 3, '', 3, 'Unidad', 10.00, 0.00, 1.00, 600.00, 1200.00, 'Tornillera', '', NULL, 1, '2026-12-09 19:54:01', '2026-12-09 19:59:09'),
+(196, ' TornCon5mm', 19, 'repuesto', ' Tornillo Cónico 5mm ', NULL, NULL, '', 3, 'Unidad', 6.00, 0.00, 1.00, 800.00, 1200.00, 'Tornillera', '', NULL, 1, '2026-12-09 19:56:21', '2026-12-09 19:58:40');
 
 -- --------------------------------------------------------
 
@@ -2458,7 +3076,34 @@ INSERT INTO `pendientes` (`id`, `vehiculo_id`, `caso_origen_id`, `caso_resuelto_
 (23, 16, 181, 185, 6, 'Cobrar rodBol pfi 6301-2rs c3*2, \r\nDeja posapiés traseros para reconstrucción.', 'resuelto', '2026-10-06 16:49:38', '2026-10-17 16:05:20'),
 (24, 88, 183, NULL, 6, 'Cambiar eje soporte gato central.', 'pendiente', '2026-10-06 22:47:07', NULL),
 (25, 158, 205, NULL, 6, 'Cambiar Palanca de cambios.', 'pendiente', '2026-10-21 22:09:05', NULL),
-(26, 175, 233, NULL, 3, 'Cambiar eje de cambios, palanca nueva queda floja por desgaste del eje.', 'pendiente', '2026-11-04 18:37:28', NULL);
+(26, 175, 233, NULL, 3, 'Cambiar eje de cambios, palanca nueva queda floja por desgaste del eje.', 'pendiente', '2026-11-04 18:37:28', NULL),
+(27, 56, 273, NULL, 3, 'Sensor de velocímetro dañado.', 'pendiente', '2026-11-30 15:25:42', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `proveedores`
+--
+
+CREATE TABLE `proveedores` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `identificacion` varchar(50) DEFAULT NULL,
+  `telefono` varchar(30) DEFAULT NULL,
+  `direccion` varchar(200) DEFAULT NULL,
+  `observaciones` text DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `proveedores`
+--
+
+INSERT INTO `proveedores` (`id`, `nombre`, `identificacion`, `telefono`, `direccion`, `observaciones`, `activo`, `fecha_creacion`) VALUES
+(1, 'Compra sin proveedor identificado', NULL, NULL, NULL, NULL, 1, '2026-11-20 01:16:14'),
+(2, 'Chiquimotos', '  ', NULL, NULL, NULL, 1, '2026-11-20 01:16:14'),
+(3, 'Eléctricos el apagón.', '  ', NULL, NULL, NULL, 1, '2026-11-20 01:16:14');
 
 -- --------------------------------------------------------
 
@@ -2626,7 +3271,7 @@ INSERT INTO `sesiones_trabajo` (`id`, `caso_id`, `mecanico_id`, `fecha_inicio`, 
 (233, 165, 6, '2026-09-28', '17:26:20', '2026-09-28', '17:26:49', 420),
 (234, 166, 3, '2026-09-29', '17:39:46', '2026-10-05', '19:23:04', 9163),
 (235, 167, 3, '2026-09-30', '11:28:14', NULL, NULL, 0),
-(236, 168, 3, '2026-09-30', '19:04:24', NULL, NULL, 0),
+(236, 168, 3, '2026-09-30', '19:04:24', '2026-11-30', '10:30:10', 87746),
 (237, 115, 6, '2026-09-30', '19:11:10', '2026-09-30', '19:13:57', 423),
 (238, 169, 6, '2026-09-30', '19:16:22', NULL, NULL, 0),
 (239, 170, 3, '2026-10-01', '16:01:37', '2026-10-01', '16:02:13', 421),
@@ -2649,7 +3294,7 @@ INSERT INTO `sesiones_trabajo` (`id`, `caso_id`, `mecanico_id`, `fecha_inicio`, 
 (256, 186, 6, '2026-10-07', '12:15:50', '2026-10-07', '17:33:03', 737),
 (257, 180, 6, '2026-10-07', '17:35:10', NULL, NULL, 0),
 (258, 177, 3, '2026-10-08', '09:36:22', '2026-10-08', '16:34:07', 838),
-(259, 180, 3, '2026-10-08', '10:58:50', NULL, NULL, 0),
+(259, 180, 3, '2026-10-08', '10:58:50', '2026-11-30', '10:12:04', 76693),
 (260, 188, 3, '2026-10-08', '19:40:34', '2026-10-08', '19:50:56', 430),
 (261, 190, 6, '2026-10-09', '09:36:12', '2026-10-09', '09:37:21', 421),
 (262, 191, 6, '2026-10-09', '11:09:45', NULL, NULL, 0),
@@ -2688,7 +3333,7 @@ INSERT INTO `sesiones_trabajo` (`id`, `caso_id`, `mecanico_id`, `fecha_inicio`, 
 (295, 207, 3, '2026-10-23', '19:58:55', NULL, NULL, 0),
 (296, 182, 3, '2026-10-23', '20:03:59', NULL, NULL, 0),
 (297, 215, 3, '2026-10-23', '20:26:55', NULL, NULL, 0),
-(298, 216, 3, '2026-10-23', '20:31:27', NULL, NULL, 0),
+(298, 216, 3, '2026-10-23', '20:31:27', '2026-11-19', '09:10:45', 38619),
 (299, 217, 3, '2026-10-23', '20:37:18', NULL, NULL, 0),
 (300, 218, 6, '2026-10-26', '09:25:03', '2026-10-26', '09:25:57', 361),
 (301, 219, 6, '2026-10-26', '09:31:15', '2026-10-26', '09:36:45', 366),
@@ -2711,9 +3356,9 @@ INSERT INTO `sesiones_trabajo` (`id`, `caso_id`, `mecanico_id`, `fecha_inicio`, 
 (318, 232, 3, '2026-11-03', '09:50:15', '2026-11-03', '09:50:54', 361),
 (319, 233, 3, '2026-11-04', '13:33:05', '2026-11-05', '09:12:09', 1539),
 (320, 234, 3, '2026-11-04', '15:57:41', '2026-11-05', '09:11:46', 1394),
-(321, 235, 3, '2026-11-04', '18:53:59', NULL, NULL, 0),
+(321, 235, 3, '2026-11-04', '18:53:59', '2026-11-20', '12:02:15', 22988),
 (322, 236, 3, '2026-11-05', '11:16:13', NULL, NULL, 0),
-(323, 237, 3, '2026-11-05', '18:13:29', NULL, NULL, 0),
+(323, 237, 3, '2026-11-05', '18:13:29', '2026-12-03', '17:54:06', 40661),
 (324, 238, 3, '2026-11-06', '15:08:24', '2026-11-06', '15:08:43', 360),
 (325, 239, 3, '2026-11-06', '19:28:36', NULL, NULL, 0),
 (326, 240, 6, '2026-11-07', '16:19:56', '2026-11-07', '16:21:09', 361),
@@ -2723,7 +3368,7 @@ INSERT INTO `sesiones_trabajo` (`id`, `caso_id`, `mecanico_id`, `fecha_inicio`, 
 (330, 243, 6, '2026-11-10', '18:34:16', '2026-11-10', '18:34:41', 360),
 (331, 244, 6, '2026-11-10', '18:35:53', '2026-11-10', '19:00:48', 385),
 (332, 245, 3, '2026-11-11', '17:29:10', '2026-11-11', '17:29:34', 360),
-(333, 246, 3, '2026-11-11', '18:24:32', NULL, NULL, 0),
+(333, 246, 3, '2026-11-11', '18:24:32', '2026-11-17', '10:40:44', 8536),
 (334, 247, 6, '2026-11-12', '10:41:30', NULL, NULL, 0),
 (335, 72, 6, '2026-11-12', '14:20:44', NULL, NULL, 0),
 (336, 235, 6, '2026-11-12', '14:36:37', NULL, NULL, 0),
@@ -2732,7 +3377,40 @@ INSERT INTO `sesiones_trabajo` (`id`, `caso_id`, `mecanico_id`, `fecha_inicio`, 
 (339, 248, 3, '2026-11-13', '18:59:21', '2026-11-14', '18:09:52', 1751),
 (340, 249, 3, '2026-11-14', '13:21:07', NULL, NULL, 0),
 (341, 250, 3, '2026-11-14', '17:02:44', '2026-11-14', '17:03:22', 361),
-(342, 247, 3, '2026-11-14', '18:14:54', '2026-11-14', '18:16:20', 361);
+(342, 247, 3, '2026-11-14', '18:14:54', '2026-11-14', '18:16:20', 361),
+(343, 251, 3, '2026-11-17', '11:10:24', '2026-11-20', '11:59:41', 4729),
+(344, 252, 3, '2026-11-18', '11:20:14', '2026-11-18', '11:39:34', 379),
+(345, 253, 3, '2026-11-18', '17:28:36', NULL, NULL, 0),
+(346, 254, 3, '2026-11-19', '10:45:09', '2026-11-21', '16:01:54', 3557),
+(347, 255, 3, '2026-11-20', '11:05:26', '2026-11-21', '15:56:52', 2091),
+(348, 227, 3, '2026-11-20', '12:10:00', NULL, NULL, 0),
+(349, 249, 6, '2026-11-21', '09:12:10', NULL, NULL, 0),
+(350, 257, 3, '2026-11-21', '09:42:47', '2026-11-21', '16:13:47', 751),
+(351, 259, 3, '2026-11-21', '14:01:23', '2026-11-23', '18:52:34', 3531),
+(352, 260, 3, '2026-11-21', '20:09:30', '2026-11-21', '20:13:25', 364),
+(353, 261, 3, '2026-11-23', '10:27:00', '2026-11-23', '11:58:55', 452),
+(354, 262, 3, '2026-11-23', '15:02:45', '2026-11-23', '18:55:15', 593),
+(355, 263, 3, '2026-11-23', '18:49:51', '2026-12-06', '01:03:54', 18014),
+(356, 264, 3, '2026-11-24', '09:57:09', '2026-11-24', '10:02:25', 365),
+(357, 266, 3, '2026-11-24', '11:25:02', '2026-11-25', '18:55:56', 2251),
+(358, 256, 3, '2026-11-26', '09:21:29', NULL, NULL, 0),
+(359, 267, 3, '2026-11-26', '09:35:12', '2026-11-28', '16:27:53', 3653),
+(360, 265, 3, '2026-11-27', '09:00:47', '2026-11-28', '16:29:41', 2249),
+(361, 269, 3, '2026-11-27', '13:57:39', '2026-12-03', '13:55:47', 8998),
+(362, 272, 3, '2026-11-28', '16:17:59', NULL, NULL, 0),
+(363, 271, 3, '2026-11-28', '16:25:32', NULL, NULL, 0),
+(364, 273, 3, '2026-11-30', '10:23:12', '2026-11-30', '10:26:57', 364),
+(365, 274, 3, '2026-12-01', '10:58:59', '2026-12-09', '10:57:49', 11879),
+(366, 270, 3, '2026-12-01', '14:52:24', '2026-12-01', '16:42:05', 470),
+(367, 275, 3, '2026-12-02', '12:05:27', NULL, NULL, 0),
+(368, 276, 3, '2026-12-03', '18:42:15', NULL, NULL, 0),
+(369, 277, 3, '2026-12-05', '09:09:45', '2026-12-05', '09:10:21', 361),
+(370, 278, 3, '2026-12-05', '09:25:11', '2026-12-07', '13:11:22', 3466),
+(371, 279, 3, '2026-12-05', '09:32:33', '2026-12-06', '01:01:45', 1289),
+(372, 280, 3, '2026-12-05', '19:23:12', '2026-12-06', '00:59:55', 697),
+(373, 282, 3, '2026-12-09', '19:08:30', '2026-12-09', '19:18:03', 370),
+(374, 283, 3, '2026-12-09', '21:17:58', '2026-12-09', '21:19:32', 362),
+(375, 284, 3, '2026-12-09', '21:33:52', NULL, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -2802,7 +3480,8 @@ CREATE TABLE `usuarios` (
 INSERT INTO `usuarios` (`id`, `nombre`, `usuario`, `contraseña_hash`, `rol`, `fecha_creacion`) VALUES
 (3, 'Max Power', 'Max Power', '$2y$10$nt/Txex/5Cn289LMX27vbesaVUgdk.jE1kDCl6KMnyYbIkiX.efB6', 'admin', '2025-10-24 08:49:25'),
 (6, 'Oscar Molano', 'Oscar', '$2y$10$oNZ9rGRXqQpfJF74QmA9BewInx9SFeVlYFhisZUqsNL8gqz1UUzXG', 'mecanico', '2026-08-28 14:26:30'),
-(7, 'Jose Cuellar', 'Jose', '$2y$10$BpIvITK1l36loRkgz9BQtuhMJhwcGURhKGkSp6DUeu9Y0dLsaeoi2', 'admin', '2026-09-12 07:39:40');
+(7, 'Jose Cuellar', 'Jose', '$2y$10$BpIvITK1l36loRkgz9BQtuhMJhwcGURhKGkSp6DUeu9Y0dLsaeoi2', 'admin', '2026-09-12 07:39:40'),
+(9, 'Juan Carlos', 'Rex', '$2y$10$B3V2816ojyZ.TdXrCDohzO7mx4IpYO6SEnx.cUABFsTCJfqs1CLa.', 'mecanico', '2026-12-02 12:30:22');
 
 -- --------------------------------------------------------
 
@@ -2818,184 +3497,200 @@ CREATE TABLE `vehiculos` (
   `modelo_moto_id` int(11) DEFAULT NULL,
   `color` varchar(50) DEFAULT NULL,
   `propietario` varchar(200) DEFAULT NULL,
-  `telefono` varchar(20) DEFAULT NULL
+  `telefono` varchar(20) DEFAULT NULL,
+  `cliente_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `vehiculos`
 --
 
-INSERT INTO `vehiculos` (`id`, `placa`, `marca`, `modelo`, `modelo_moto_id`, `color`, `propietario`, `telefono`) VALUES
-(6, 'KNF36', 'Honda', 'XL 185', 1, 'Azul', 'Yo', NULL),
-(7, 'NQS51A', 'Suzuki', 'Gn 125', 48, 'Rojo', 'Arnulfo Pintor', NULL),
-(8, 'MEQ60E', 'Yamaha', 'Cripton Fi', 21, 'Rojo negro', 'Eibar', NULL),
-(9, 'BGQ86E', 'Akt', 'Flex 125', 54, 'Blanco', 'Doña', NULL),
-(10, 'IDB77B', 'Suzuki', 'Viva X', 73, 'Negra', 'Doña', NULL),
-(11, 'BXG49H', 'Bajaj', 'Ns 200', 49, 'Negra', 'Don', NULL),
-(12, 'RIY59F', 'Victory', 'Black', 75, 'Negro', 'Manuel', NULL),
-(13, 'OLO64B', 'Akt', 'Sl 125', 74, 'Rojo', 'Hermano Camilo', NULL),
-(14, 'OQO88E', 'Victory', 'One', 76, 'Negro', 'Maduros', NULL),
-(15, 'RKT70C', 'Bajaj', 'Pulsar 135', 30, 'Negro', 'Senador Cristian', NULL),
-(16, 'MEE17B', 'Kymco', 'Active 110', 77, 'Rojo/ Negro', 'Yolanda ', '3166429866'),
-(17, 'JYI69E', 'Honda', 'Cb110', 18, 'Rojo', 'Gustavo Yerno', NULL),
-(18, 'QMV60C', 'Akt', 'Evo 125', 78, 'Negro', '', NULL),
-(19, 'AML67', 'Yamaha', 'Xt 225', 79, 'Azul', 'Nelson Borbòn', NULL),
-(20, 'WAG02F', 'Akt', 'Nkd 125', 9, 'Negro', 'Don', NULL),
-(21, 'SYD47E', 'Yamaha', 'Fz 2', 80, 'Azul', 'Diana Marido', NULL),
-(22, 'RCQ54D', 'Bajaj', 'Discover m 100', 81, 'Negro', 'Victor', NULL),
-(23, 'JMB43C', 'Akt', 'Evo 150', 82, 'Rojo', 'Leonel Publicidad', NULL),
-(24, 'MKB89C', 'Suzuki', 'Viva X', 73, 'Negro', 'Jesùs vecino taller', NULL),
-(25, 'JHW47F', 'Victory', 'Life', 83, 'Negro', 'Diana Cuñado', NULL),
-(26, 'FVB22A', 'Suzuki', 'Ax 115', 85, 'Rojo', 'Camilo Muñóz', NULL),
-(27, 'QRB81C', 'Kymco', 'Agility 125', 44, 'Rojo', 'VecinoJoseManuelCuellarHurtado', NULL),
-(28, 'THZ82D', 'Bajaj', 'Discover 125', 10, 'Negro', 'Costeño Maduros', NULL),
-(29, 'TBE70C', 'Yamaha', 'Fz 160', 86, 'Blanco', 'Vecino', NULL),
-(30, 'JYN56E', 'Akt', 'Nkd 125', 9, 'Negro', 'Mauricio Quintero', NULL),
-(31, 'IWO76E', 'Yamaha', 'Xtz125', NULL, 'Azul', 'William Eduardo Arcos', '3118012876'),
-(32, 'KKH08C', 'Yamaha', 'Cripton 115', NULL, 'Negro', 'Miguel Malavides', '3133942347'),
-(33, 'HDT38B', 'Honda', 'WaveC100', NULL, 'Negro', 'crazyPeople', NULL),
-(35, 'BIC26C', 'Akt', 'Special 110', 52, 'Negro', 'Dayana Lizeth Clavijo', '3143486414'),
-(36, 'OCQ29F', 'Yamaha', 'Xtz150', NULL, 'Azul', 'Limber', NULL),
-(37, 'KKI09C', 'Honda', 'Invicta 150', 64, 'Rojo', 'Edilson', NULL),
-(38, 'TZG20C', 'Yamaha', 'Bwis 125', 51, 'Blanco', 'Felipe Ramos', NULL),
-(39, 'GIV26D', 'Kymco', 'Agility', NULL, 'Blanco', 'Estufa', NULL),
-(40, 'NSV68B', 'Yamaha', 'Bwis125', NULL, 'Negro', 'Fabian', NULL),
-(41, 'RVP05E', 'Akt', 'Nkd', NULL, 'Negro', 'Rosalba Estufas', NULL),
-(42, 'EIQ99D', 'Suzuki', 'VivaR', NULL, 'Negro', 'amigo Harold', NULL),
-(44, 'VZR08F', 'Bajaj', 'Dominar400', NULL, 'Negro', 'Jordan amigo Felipe Ramos', ''),
-(45, 'LMT72D', 'Tongko', 'Bwis125', NULL, 'Blanco', 'Vecino', NULL),
-(46, 'MIU26', 'Yamaha', 'Dt125', NULL, 'Azul', 'Fernando Motos', NULL),
-(47, 'KNA37D', 'Yamaha', 'Ybr125', NULL, 'Negro/ Azul', 'Fernando Motos', NULL),
-(48, 'GVN67D', 'Yamaha', 'Bwis125', NULL, 'Negro', 'Isabel', NULL),
-(49, 'MKE64C', 'Bajaj', 'Boxer Ct100', NULL, 'Verde', 'Cristian Papá', NULL),
-(50, 'RHA37F', 'Honda', 'Cb110', NULL, 'Negro', 'Fernando Motos', NULL),
-(51, 'LGF35C', 'Yamaha', 'Crypton', NULL, 'Negro / Azul', 'Edilson Girl', NULL),
-(52, 'KEM64G', 'Yamaha', 'fZ2.0', NULL, 'Azul', 'Fernando Motos', NULL),
-(53, 'RUD92E', 'Akt', 'Nkd', NULL, 'Negro', 'Fernando Motos', NULL),
-(54, 'YCK99G', 'Akt', 'Nkd', NULL, 'Negro', 'Eventos', NULL),
-(55, 'EDB36E', 'Kawasaki', 'Klx150', NULL, 'Negro/Verde', 'Fernando Motos', NULL),
-(56, 'PAA20D', 'Suzuki', 'Gs125', NULL, 'Negro', 'Nelson T/ñín', NULL),
-(57, 'SCW31C', 'Kymco', 'Agility', NULL, 'Blanco', 'Fernando Motos', NULL),
-(58, 'FZO38E', 'Honda', 'Cbr250', NULL, 'Rojo', 'José Manuel', NULL),
-(59, 'Silla', 'PgDrivers', 'Pg2', NULL, 'Negro', 'Hugo Borugo', NULL),
-(60, 'FYF14A', 'Jialing', '70', NULL, 'Rojo', 'Luís Oporapa', NULL),
-(62, 'PWC23E', 'Bajaj', 'Ns200', NULL, 'Azul', 'Diego Papelería', NULL),
-(63, 'NOPL4C4', 'Akt', 'Cr5', NULL, 'Verde', 'Fernando Motos', NULL),
-(64, 'ZLH11', 'Suzuki', 'VivaX', NULL, 'Negro', 'Fernando Motos', NULL),
-(65, 'CRYPTON', 'Yamaha', 'Crypton115', NULL, 'Negro', 'Fernando Motos', NULL),
-(66, 'PWA84D', 'Bajaj', 'Discover125St', NULL, 'Negro', 'Diana Isabella', NULL),
-(68, 'BIC79C', 'Honda', 'Cbf125', NULL, 'Amarillo', 'Fabian Zuares', NULL),
-(69, 'BJB03C', 'Yamaha', 'Crypton 110', NULL, 'Negro', 'Aldemar Prada', NULL),
-(70, 'OEQ80C', 'Honda', 'Eco Dlux', NULL, 'Negro', 'un varado', NULL),
-(72, 'JTC12B', 'Honda', 'Cbf150', NULL, 'Negro', 'John Jairo Fajardo', '3145941447'),
-(73, 'xxxxx', 'Suzuki', 'VivaX', NULL, 'Negro', 'Andrea andrea', '3115697437'),
-(74, 'KRY99C', 'Kymco', 'Agility Digital', NULL, 'Negro', 'Carolina Gómez', '3115393028'),
-(75, 'ZCT69C', 'Kymco', 'Agility Digital', NULL, 'Blanco', 'Santiago Gómez?', '3506872121'),
-(76, 'OPH32E', 'Yamaha', 'Bwis Fi', NULL, 'Blanco', 'Manuel', '3208790871'),
-(77, 'YNC43E', 'Yamaha', 'Bwis Fi', NULL, 'Azul', 'Jesús Cuellar', '3124509556'),
-(78, 'ZOG25F', 'Honda', 'Xr 190l', NULL, 'Negro/ Blanco', 'Fernando Motos', ''),
-(79, 'YL112M-2', 'Cormag', 'YL112M-2', NULL, 'Azul', 'Hector', '3107738282'),
-(80, 'CARGO1', 'Ayco', 'Cargo200', NULL, 'Verde', 'Cargueros', '3142067495'),
-(81, 'HDZ54G', 'Honda', 'Xr150l', NULL, 'Negro', 'NN', '0'),
-(82, 'BKF95E', 'Yamaha', 'Bwis125', NULL, 'Negro', 'NN', ''),
-(83, 'EPB64F', 'Honda', 'Xr150l', NULL, 'Negro', 'Jose Cuellar', '3203464628'),
-(84, 'UNJ53D', 'Bajaj', 'Discover100m', NULL, 'Negro', 'Luís DeJesús Bernal', '3138003636'),
-(85, 'FXP32', 'Honda', 'Eco Dlux', NULL, 'Negro', 'NN', '3212968271'),
-(86, 'PFG84A', 'Yamaha', 'Libero', NULL, 'Rojo', 'Fernando Motos', ''),
-(87, 'HNM14H', 'Bajaj', 'Boxer Ct', NULL, 'Azul', 'Salomón Artunduaga.', '3212919177'),
-(88, 'FKA24C', 'Jincheng', 'Rocket 110', NULL, 'Azul', 'Refrigeradores', ''),
-(89, 'WHV31G', 'Akt', 'Nkd', NULL, 'Gris', 'Jean Carlos', ''),
-(93, 'PWN16E', 'Bajaj', 'Discover 150', 12, 'Negro', 'venMotos Marcos', '3146381494'),
-(94, 'xxx12e', 'Bajaj', 'Discover 100', 11, 'Negro', 'cliente de prueba', '567890'),
-(95, 'XCE33E', 'Yamaha', 'Crypton 115', 13, 'Negro', 'Mono Jr', '3507529413'),
-(96, 'FLI23G', 'Tvs', 'Max 125', 17, 'Negro', 'NN', ''),
-(97, 'OCK28F', 'Honda', 'Cb 125', 20, 'Rojo', 'Diego Primo Cristian', '3187469791'),
-(98, 'LAF49E', 'Yamaha', 'CryptonFi 115', 21, 'Negro', 'Alexander Díaz', '3223146967'),
-(99, 'JYY52E', 'Bajaj', 'Discover 150', 12, 'Negro', 'Hugo', '3115710524'),
-(100, 'LLT78A', 'Yamaha', 'Crypton 110', 22, 'Verde', 'NN', ''),
-(101, 'PUA24C', 'Akt', 'Xm 180', 23, 'Azul', 'Alexander Casas', '3212004951'),
-(102, 'TEST01', 'Suzuki', 'Gp 125', 7, 'Gris', 'Adolfo Fajardo', '3145941447'),
-(103, 'RZN46H', 'Akt', 'Ttr 125', 8, 'Negro', 'Juan Carlos Casas', '3114050324'),
-(104, 'CARGO2', 'Vaisand', 'Zh 200', 24, 'Negro / Naranja', 'NN', '3142067495'),
-(105, 'EZV96H', 'Suzuki', 'Burgman 125', 25, 'Negro', 'Hugo Claros', '3128717172'),
-(106, 'XAR65G', 'Yamaha', 'Xtz 150', 26, 'Negro', 'NN', '0'),
-(107, 'IGF92C', 'Yamaha', 'Fazer 160', 27, 'Negro', 'NN', '0'),
-(108, 'GAP91I', 'Bajaj', 'Boxer 125', 28, 'Negro', 'Jeferson', '3134848115'),
-(109, '00035', 'Vaisand', 'Zh 200', 24, 'Gris', 'Gerardo Cargueros', '3115373603'),
-(110, 'MKE41C', 'Kymco', 'Jetix 125', 29, 'Negro', 'NN', '0'),
-(111, 'HDD31D', 'Suzuki', 'Best 125', 40, 'Negro', 'Carlos Toño', ''),
-(112, 'EOL20F', 'Akt', 'Nkd 125', 9, 'Blanco', 'Fernando Motos', ''),
-(113, 'LAP06E', 'Victory', 'Advance 110', 41, 'Negro', 'NN', '0'),
-(114, 'BIW43C', 'Honda', 'Cbf 150', 16, 'Rojo', 'Luís Oporapa (hijo)', '0'),
-(115, '242AET', 'Ceronte', 'Ceronte 200', 42, 'Blanco', 'la pezca', '0'),
-(116, 'PVY18E', 'Hero', 'iSmart 110', 43, '', 'Negro Azul', '3214621632'),
-(117, 'MOTOR', '', '', NULL, 'Gris', 'Manuel Cbr', '3102605538'),
-(118, 'TMI41D', 'Kymco', 'Agiglity 125', 44, 'Negro', 'Fernando motos', ''),
-(119, 'KLG92C', 'Tvs', 'Apache 180', 46, 'Blanco', 'Eibar Dog', ''),
-(120, 'ETB55B', 'Yamaha', 'Bws 100', 47, 'Violeta', 'Einer Conductor Frente', '3146879327'),
-(121, 'KNB77C', 'Suzuki', 'Gn 125', 48, 'Negro', 'Luís Hijo', '0'),
-(122, 'Ns Vale', 'Bajaj', 'Ns 200', 49, 'Negro', 'Prino Valentina', '0'),
-(123, 'KNL39B', 'Bajaj', 'Discover 125', 50, 'Negro', 'Luís Casas Jr', '0'),
-(125, 'IVQ45D', 'Yamaha', 'Bws 125', 51, 'Blanco', 'Fernando motos', '0'),
-(126, 'HOB21H', 'Suzuki', 'Gn 125', 48, 'Negro', 'Valentina la mejor', '3219284744'),
-(127, 'QYX29G', 'Honda', 'Eco 100', 19, 'Negro', 'Agua Fina', '3208711560'),
-(128, 'BIL76C', 'Honda', 'Eco 100', 19, 'Negro', 'Yuri Alexandra Mazabel', '3113375077'),
-(129, 'SZW48D', 'Yamaha', 'Crypton 115', 13, 'Azul', 'Claudia Trujillo', '3102641876'),
-(130, 'OWC89B', 'Bajaj', 'Boxer Ct 100', 60, 'Azul', 'Alejandro', '3223822705'),
-(131, 'LGP39E', 'Kymco', 'Agiglity 125', 44, 'Blanco', 'Fernando motos', ''),
-(132, 'FZ50', 'Suzuki', 'Fz 50', 61, 'Blanco', 'Estella', '3114778595'),
-(133, 'BDM29A', 'Honda', 'Eco 100', 19, 'Negro', 'Fernando Motos', ''),
-(134, 'GWF52D', 'Kymco', 'Jetix 125', 29, 'Rojo', 'Tìo Manuel Carros', ''),
-(135, 'PLACA', 'Yamaha', 'Crypton 115', 13, 'Rojo', 'Oscar Arturo Gómez', ''),
-(136, 'GJM09D', 'Yamaha', 'Crypton 115', 13, 'Negro', 'Harold Parra Gil', ''),
-(137, 'DLE50C', 'Bajaj', 'Pulsar 180', 55, 'Verde', 'Wilson Cuellar', ''),
-(138, 'FDV87F', 'Bajaj', 'Discover Str 125', 89, 'Rojo', 'Daniel Cruz', ''),
-(139, 'RVO15F', 'Yamaha', 'Crypton Fi 115', 21, 'Negro', 'Jason xm', '3218560634'),
-(140, 'FIL94H', 'Hero', 'Hunk 160', 90, 'Blanco', 'Refrigeradores', ''),
-(141, 'FKT51G', 'Akt', 'Special R 110', 91, 'Negro', 'Jason Vecino', '3138075756'),
-(142, 'JNE50B', 'Yamaha', 'Bws 100', 47, 'Negro', 'Fernando Motos', ''),
-(143, 'PWW76E', 'Akt', 'Nkd 125', 9, 'Negro', 'Edison Hijo Gustavo.', ''),
-(144, 'ZWW54C', 'Honda', 'Splendor Nxg 110', 92, 'Negro', 'David', '3124834753'),
-(145, 'YKQ37G', 'Akt', 'Nkd 125', 9, 'Gris', 'Hijo Julian', ''),
-(146, 'DQF75E', 'Yamaha', 'Bws 125', 51, 'Rojo', 'Helen', '3157973526'),
-(147, 'JYU58E', 'Akt', 'Nkd 125', 9, 'Negro', 'Blanco motos', ''),
-(148, 'OCJ06F', 'Keeway', 'Rks 125', 93, 'Negro', 'Sebastián Hugo', '3248255625'),
-(149, 'fkh80c', 'Suzuki', 'Best 125', 40, 'Rojo', 'Hija Gustavo.', ''),
-(150, 'RGG55F', 'Keeway', 'Rks 125', 93, 'GRIS', 'AMIGO MONO', 'N'),
-(151, 'FYH24B', 'Yamaha', 'Bws 100', 47, 'Gris', 'Fernando Motos', '3205182584'),
-(152, 'HTS34', 'Yamaha', 'V 80', 111, 'Negro', 'Fernando Motos', ''),
-(153, 'FIJ55H', 'Bajaj', 'Boxer Bm 150', 37, 'Negro', 'NO SABO', ''),
-(154, 'JFI01D', 'Honda', 'Invicta 150', 64, 'Negro', 'Pancho Delgado', '3165337076'),
-(155, 'OLX91F', 'Bajaj', 'Boxer Ct 100', 60, 'Negro', 'Daniela Lopera Vargas', '3227569011'),
-(156, 'BBY057', 'Honda', 'Civic 1600', 112, 'Azul', 'Rafael', '3175004040'),
-(157, 'KART01', 'Vortex', 'GoKart 125', 113, 'Negro', 'Rafael', '3175004040'),
-(158, 'ACI73D', 'Bajaj', 'Discover St 125', 35, 'Negro', 'Marìa', '3113956720'),
-(159, 'HNZ21H', 'Yamaha', 'Nmax 155', 114, 'Negro', 'Desconocido', ''),
-(160, 'KTA24D', 'Kawasaki', 'Z 250', 115, 'Blanco', 'Claudia Trujillo.', '3102641876'),
-(161, 'LJV71D', 'Suzuki', 'Viva X 115', 73, 'Rojo', 'Oscar Molano', '3128356195'),
-(162, 'FVZ45A', 'Yamaha', 'V 80', 111, 'Violeta', 'Blanco motos', ''),
-(163, 'OXX27E', 'Keeway', 'target 125', 116, 'Rojo', 'Gente de paso', '0'),
-(164, 'UUZ55F', 'Yamaha', 'Crypton Fi 115', 21, 'Negro', 'Mono David', '3208542603'),
-(165, 'RLT70B', 'Honda', 'Eco 100', 19, 'Negro', 'William Rivera', '3228588433'),
-(166, 'WillCam', 'Suzuki', 'Gs 125', 58, 'Negro', 'William Camilo', '3188052530'),
-(167, 'GJV82D', 'Bajaj', 'Pulsar 135', 30, 'Negro', 'Ruben Darío Fajardo', '3125389436'),
-(168, 'IGQ56C', 'Kymco', 'Agility Rs 125', 117, 'Rojo Negro', 'Fernando Motos', ''),
-(169, 'CRYWIL', 'Yamaha', 'Crypton 110', 22, 'Rojo', 'Wilmer Jimenez Gómez', '3214361019'),
-(170, 'HQI81H', 'Royal Enfield', 'Super Meteor 650', 118, 'Negro', 'Blanco motos', ''),
-(171, 'AYH11A', 'Yamaha', 'V 80', 111, 'Negro', 'Maurucio Quintero', '3134558946'),
-(172, 'HTS45', 'Suzuki', 'Best 125', 40, 'Rojo', 'Fanny Ayerbe', '3166205433'),
-(173, 'wgp80d', 'Suzuki', 'Gs 125', 58, 'Negro', 'Brian', '3186359371'),
-(174, 'SJX35C', 'Honda', 'Splendor Nxg 110', 92, 'Negro', 'Carlos Delgado', '3115351224'),
-(175, 'nsx71g', 'Yamaha', 'Xtz 125', 119, 'Blanco', '@Yeison07', '3'),
-(176, 'EUL14E', 'Honda', 'Cb 190', 96, 'Negro', 'Paola Feliang', ''),
-(177, 'DSV16E', 'Bajaj', 'Pulsar 180', 55, 'Rojo', 'Henry Cruz', ''),
-(178, 'NYS20A', 'Suzuki', 'Viva Fd 115', 120, 'Azul', 'Vecino', ''),
-(179, 'NkdBoxer', 'Akt', 'Nkd 125', 9, 'Negro', 'Boxer Fusibles', '5'),
-(180, 'NkdPorv', 'Akt', 'Nkd 125', 9, 'Negro', 'Préstamos', ''),
-(181, 'fwi55a', 'Yamaha', 'Crypton 110', 22, 'Azul', 'Vecina', '3'),
-(182, 'jyw84e', 'Bajaj', 'Discover 100', 11, 'Negro', 'Vecino Esquina', ''),
-(183, 'AKJ90G', 'Suzuki', 'Gn 125', 48, 'Rojo', 'Marcos motos', ''),
-(184, 'CYO43D', 'Bajaj', 'Discover 100', 11, 'Negro', 'Rocío', '3226072569');
+INSERT INTO `vehiculos` (`id`, `placa`, `marca`, `modelo`, `modelo_moto_id`, `color`, `propietario`, `telefono`, `cliente_id`) VALUES
+(6, 'KNF36', 'Honda', 'XL 185', 1, 'Azul', 'Yo', NULL, NULL),
+(7, 'NQS51A', 'Suzuki', 'Gn 125', 48, 'Rojo', 'Arnulfo Pintor', NULL, NULL),
+(8, 'MEQ60E', 'Yamaha', 'Cripton Fi', 21, 'Rojo negro', 'Eibar', NULL, NULL),
+(9, 'BGQ86E', 'Akt', 'Flex 125', 54, 'Blanco', 'Doña', NULL, NULL),
+(10, 'IDB77B', 'Suzuki', 'Viva X', 73, 'Negra', 'Doña', NULL, NULL),
+(11, 'BXG49H', 'Bajaj', 'Ns 200', 49, 'Negra', 'Don', NULL, NULL),
+(12, 'RIY59F', 'Victory', 'Black', 75, 'Negro', 'Manuel', NULL, NULL),
+(13, 'OLO64B', 'Akt', 'Sl 125', 74, 'Rojo', 'Hermano Camilo', NULL, NULL),
+(14, 'OQO88E', 'Victory', 'One', 76, 'Negro', 'Maduros', NULL, NULL),
+(15, 'RKT70C', 'Bajaj', 'Pulsar 135', 30, 'Negro', 'Senador Cristian', NULL, NULL),
+(16, 'MEE17B', 'Kymco', 'Active 110', 77, 'Rojo/ Negro', 'Yolanda ', '3166429866', NULL),
+(17, 'JYI69E', 'Honda', 'Cb110', 18, 'Rojo', 'Gustavo Yerno', NULL, NULL),
+(18, 'QMV60C', 'Akt', 'Evo 125', 78, 'Negro', '', NULL, NULL),
+(19, 'AML67', 'Yamaha', 'Xt 225', 79, 'Azul', 'Nelson Borbòn', NULL, NULL),
+(20, 'WAG02F', 'Akt', 'Nkd 125', 9, 'Negro', 'Don', NULL, NULL),
+(21, 'SYD47E', 'Yamaha', 'Fz 2', 80, 'Azul', 'Diana Marido', NULL, NULL),
+(22, 'RCQ54D', 'Bajaj', 'Discover m 100', 81, 'Negro', 'Victor', NULL, NULL),
+(23, 'JMB43C', 'Akt', 'Evo 150', 82, 'Rojo', 'Leonel Publicidad', NULL, NULL),
+(24, 'MKB89C', 'Suzuki', 'Viva X', 73, 'Negro', 'Jesùs vecino taller', NULL, NULL),
+(25, 'JHW47F', 'Victory', 'Life', 83, 'Negro', 'Diana Cuñado', NULL, NULL),
+(26, 'FVB22A', 'Suzuki', 'Ax 115', 85, 'Rojo', 'Camilo Muñóz', NULL, NULL),
+(27, 'QRB81C', 'Kymco', 'Agility 125', 44, 'Rojo', 'VecinoJoseManuelCuellarHurtado', NULL, NULL),
+(28, 'THZ82D', 'Bajaj', 'Discover 125', 10, 'Negro', 'Costeño Maduros', NULL, NULL),
+(29, 'TBE70C', 'Yamaha', 'Fz 160', 86, 'Blanco', 'Vecino', NULL, NULL),
+(30, 'JYN56E', 'Akt', 'Nkd 125', 9, 'Negro', 'Mauricio Quintero', NULL, NULL),
+(31, 'IWO76E', 'Yamaha', 'Xtz125', NULL, 'Azul', 'William Eduardo Arcos', '3118012876', NULL),
+(32, 'KKH08C', 'Yamaha', 'Cripton 115', NULL, 'Negro', 'Miguel Malavides', '3133942347', NULL),
+(33, 'HDT38B', 'Honda', 'WaveC100', NULL, 'Negro', 'Lucena', '3107769338', NULL),
+(35, 'BIC26C', 'Akt', 'Special 110', 52, 'Negro', 'Dayana Lizeth Clavijo', '3143486414', NULL),
+(36, 'OCQ29F', 'Yamaha', 'Xtz150', NULL, 'Azul', 'Limber', NULL, NULL),
+(37, 'KKI09C', 'Honda', 'Invicta 150', 64, 'Rojo', 'Edilson', NULL, NULL),
+(38, 'TZG20C', 'Yamaha', 'Bwis 125', 51, 'Blanco', 'Felipe Ramos', NULL, NULL),
+(39, 'GIV26D', 'Kymco', 'Agility', NULL, 'Blanco', 'Estufa', NULL, NULL),
+(40, 'NSV68B', 'Yamaha', 'Bwis125', NULL, 'Negro', 'Fabian', NULL, NULL),
+(41, 'RVP05E', 'Akt', 'Nkd', NULL, 'Negro', 'Rosalba Estufas', NULL, NULL),
+(42, 'EIQ99D', 'Suzuki', 'VivaR', NULL, 'Negro', 'amigo Harold', NULL, NULL),
+(44, 'VZR08F', 'Bajaj', 'Dominar400', NULL, 'Negro', 'Jordan amigo Felipe Ramos', '', NULL),
+(45, 'LMT72D', 'Tongko', 'Bwis125', NULL, 'Blanco', 'Vecino', NULL, NULL),
+(46, 'MIU26', 'Yamaha', 'Dt125', NULL, 'Azul', 'Fernando Motos', NULL, NULL),
+(47, 'KNA37D', 'Yamaha', 'Ybr125', NULL, 'Negro/ Azul', 'Fernando Motos', NULL, NULL),
+(48, 'GVN67D', 'Yamaha', 'Bwis125', NULL, 'Negro', 'Isabel', NULL, NULL),
+(49, 'MKE64C', 'Bajaj', 'Boxer Ct100', NULL, 'Verde', 'Cristian Papá', NULL, NULL),
+(50, 'RHA37F', 'Honda', 'Cb110', NULL, 'Negro', 'Fernando Motos', NULL, NULL),
+(51, 'LGF35C', 'Yamaha', 'Crypton', NULL, 'Negro / Azul', 'Edilson Girl', NULL, NULL),
+(52, 'KEM64G', 'Yamaha', 'fZ2.0', NULL, 'Azul', 'Fernando Motos', NULL, NULL),
+(53, 'RUD92E', 'Akt', 'Nkd', NULL, 'Negro', 'Fernando Motos', NULL, NULL),
+(54, 'YCK99G', 'Akt', 'Nkd', NULL, 'Negro', 'Eventos', NULL, NULL),
+(55, 'EDB36E', 'Kawasaki', 'Klx150', NULL, 'Negro/Verde', 'Fernando Motos', NULL, NULL),
+(56, 'PAA20D', 'Suzuki', 'Gs125', NULL, 'Negro', 'Nelson T/ñín', NULL, NULL),
+(57, 'SCW31C', 'Kymco', 'Agility', NULL, 'Blanco', 'Fernando Motos', NULL, NULL),
+(58, 'FZO38E', 'Honda', 'Cbr250', NULL, 'Rojo', 'José Manuel', NULL, NULL),
+(59, 'Silla', 'PgDrivers', 'Pg2', NULL, 'Negro', 'Hugo Borugo', NULL, NULL),
+(60, 'FYF14A', 'Jialing', '70', NULL, 'Rojo', 'Luís Oporapa', NULL, NULL),
+(62, 'PWC23E', 'Bajaj', 'Ns200', NULL, 'Azul', 'Diego Papelería', NULL, NULL),
+(63, 'NOPL4C4', 'Akt', 'Cr5', NULL, 'Verde', 'Fernando Motos', NULL, NULL),
+(64, 'ZLH11', 'Suzuki', 'VivaX', NULL, 'Negro', 'Fernando Motos', NULL, NULL),
+(65, 'CRYPTON', 'Yamaha', 'Crypton115', NULL, 'Negro', 'Fernando Motos', NULL, NULL),
+(66, 'PWA84D', 'Bajaj', 'Discover125St', NULL, 'Negro', 'Diana Isabella', NULL, NULL),
+(68, 'BIC79C', 'Honda', 'Cbf125', NULL, 'Amarillo', 'Fabian Zuares', NULL, NULL),
+(69, 'BJB03C', 'Yamaha', 'Crypton 110', NULL, 'Negro', 'Aldemar Prada', NULL, NULL),
+(70, 'OEQ80C', 'Honda', 'Eco Dlux', NULL, 'Negro', 'un varado', NULL, NULL),
+(72, 'JTC12B', 'Honda', 'Cbf150', NULL, 'Negro', 'John Jairo Fajardo', '3145941447', NULL),
+(73, 'xxxxx', 'Suzuki', 'VivaX', NULL, 'Negro', 'Andrea andrea', '3115697437', NULL),
+(74, 'KRY99C', 'Kymco', 'Agility Digital', NULL, 'Negro', 'Carolina Gómez', '3115393028', NULL),
+(75, 'ZCT69C', 'Kymco', 'Agility Digital', NULL, 'Blanco', 'Santiago Gómez?', '3506872121', NULL),
+(76, 'OPH32E', 'Yamaha', 'Bwis Fi', NULL, 'Blanco', 'Manuel', '3208790871', NULL),
+(77, 'YNC43E', 'Yamaha', 'Bwis Fi', NULL, 'Azul', 'Jesús Cuellar', '3124509556', NULL),
+(78, 'ZOG25F', 'Honda', 'Xr 190l', NULL, 'Negro/ Blanco', 'Fernando Motos', '', NULL),
+(79, 'YL112M-2', 'Cormag', 'YL112M-2', NULL, 'Azul', 'Hector', '3107738282', NULL),
+(80, 'CARGO1', 'Ayco', 'Cargo200', NULL, 'Verde', 'Cargueros', '3142067495', NULL),
+(81, 'HDZ54G', 'Honda', 'Xr150l', NULL, 'Negro', 'Fernando Motos', '3214621632', 2),
+(82, 'BKF95E', 'Yamaha', 'Bwis125', NULL, 'Negro', 'NN', '', NULL),
+(83, 'EPB64F', 'Honda', 'Xr150l', NULL, 'Negro', 'Jose Cuellar', '3203464628', NULL),
+(84, 'UNJ53D', 'Bajaj', 'Discover100m', NULL, 'Negro', 'Luís DeJesús Bernal', '3138003636', NULL),
+(85, 'FXP32', 'Honda', 'Eco Dlux', NULL, 'Negro', 'NN', '3212968271', NULL),
+(86, 'PFG84A', 'Yamaha', 'Libero', NULL, 'Rojo', 'Fernando Motos', '', NULL),
+(87, 'HNM14H', 'Bajaj', 'Boxer Ct', NULL, 'Azul', 'Salomón Artunduaga.', '3212919177', NULL),
+(88, 'FKA24C', 'Jincheng', 'Rocket 110', NULL, 'Azul', 'Refrigeradores', '', NULL),
+(89, 'WHV31G', 'Akt', 'Nkd', NULL, 'Gris', 'Jean Carlos', '', NULL),
+(93, 'PWN16E', 'Bajaj', 'Discover 150', 12, 'Negro', 'venMotos Marcos', '3146381494', NULL),
+(94, 'xxx12e', 'Bajaj', 'Discover 100', 11, 'Negro', 'cliente de prueba', '567890', NULL),
+(95, 'XCE33E', 'Yamaha', 'Crypton 115', 13, 'Negro', 'Mono Jr', '3507529413', NULL),
+(96, 'FLI23G', 'Tvs', 'Max 125', 17, 'Negro', 'NN', '', NULL),
+(97, 'OCK28F', 'Honda', 'Cb 125', 20, 'Rojo', 'Diego Primo Cristian', '3187469791', NULL),
+(98, 'LAF49E', 'Yamaha', 'CryptonFi 115', 21, 'Negro', 'Alexander Díaz', '3223146967', NULL),
+(99, 'JYY52E', 'Bajaj', 'Discover 150', 12, 'Negro', 'Hugo', '3115710524', NULL),
+(100, 'LLT78A', 'Yamaha', 'Crypton 110', 22, 'Verde', 'NN', '', NULL),
+(101, 'PUA24C', 'Akt', 'Xm 180', 23, 'Azul', 'Alexander Casas', '3212004951', NULL),
+(102, 'TEST01', 'Suzuki', 'Gp 125', 7, 'Gris', 'Adolfo Fajardo', '3145941447', NULL),
+(103, 'RZN46H', 'Akt', 'Ttr 125', 8, 'Negro', 'Juan Carlos Casas', '3114050324', NULL),
+(104, 'CARGO2', 'Vaisand', 'Zh 200', 24, 'Negro / Naranja', 'NN', '3142067495', NULL),
+(105, 'EZV96H', 'Suzuki', 'Burgman 125', 25, 'Negro', 'Hugo Claros', '3128717172', NULL),
+(106, 'XAR65G', 'Yamaha', 'Xtz 150', 26, 'Negro', 'NN', '0', NULL),
+(107, 'IGF92C', 'Yamaha', 'Fazer 160', 27, 'Negro', 'NN', '0', NULL),
+(108, 'GAP91I', 'Bajaj', 'Boxer 125', 28, 'Negro', 'Jeferson', '3134848115', NULL),
+(109, '00035', 'Vaisand', 'Zh 200', 24, 'Gris', 'Gerardo Cargueros', '3115373603', NULL),
+(110, 'MKE41C', 'Kymco', 'Jetix 125', 29, 'Negro', 'NN', '0', NULL),
+(111, 'HDD31D', 'Suzuki', 'Best 125', 40, 'Negro', 'Carlos Toño', '', NULL),
+(112, 'EOL20F', 'Akt', 'Nkd 125', 9, 'Blanco', 'Fernando Motos', '', NULL),
+(113, 'LAP06E', 'Victory', 'Advance 110', 41, 'Negro', 'NN', '0', NULL),
+(114, 'BIW43C', 'Honda', 'Cbf 150', 16, 'Rojo', 'Luís Oporapa (hijo)', '0', NULL),
+(115, '242AET', 'Ceronte', 'Ceronte 200', 42, 'Blanco', 'la pezca', '0', NULL),
+(116, 'PVY18E', 'Hero', 'iSmart 110', 43, '', 'Negro Azul', '3214621632', NULL),
+(117, 'MOTOR', '', '', NULL, 'Gris', 'Manuel Cbr', '3102605538', NULL),
+(118, 'TMI41D', 'Kymco', 'Agiglity 125', 44, 'Negro', 'Fernando motos', '', NULL),
+(119, 'KLG92C', 'Tvs', 'Apache 180', 46, 'Blanco', 'Eibar Dog', '', NULL),
+(120, 'ETB55B', 'Yamaha', 'Bws 100', 47, 'Violeta', 'Einer Conductor Frente', '3146879327', NULL),
+(121, 'KNB77C', 'Suzuki', 'Gn 125', 48, 'Negro', 'Luís Hijo', '0', NULL),
+(122, 'Ns Vale', 'Bajaj', 'Ns 200', 49, 'Negro', 'Prino Valentina', '0', NULL),
+(123, 'KNL39B', 'Bajaj', 'Discover 125', 50, 'Negro', 'Luís Casas Jr', '0', NULL),
+(125, 'IVQ45D', 'Yamaha', 'Bws 125', 51, 'Blanco', 'Fernando motos', '0', NULL),
+(126, 'HOB21H', 'Suzuki', 'Gn 125', 48, 'Negro', 'Valentina la mejor', '3219284744', NULL),
+(127, 'QYX29G', 'Honda', 'Eco 100', 19, 'Negro', 'Agua Fina', '3208711560', NULL),
+(128, 'BIL76C', 'Honda', 'Eco 100', 19, 'Negro', 'Yuri Alexandra Mazabel', '3113375077', NULL),
+(129, 'SZW48D', 'Yamaha', 'Crypton 115', 13, 'Azul', 'Claudia Trujillo', '3102641876', NULL),
+(130, 'OWC89B', 'Bajaj', 'Boxer Ct 100', 60, 'Azul', 'Alejandro', '3223822705', NULL),
+(131, 'LGP39E', 'Kymco', 'Agiglity 125', 44, 'Blanco', 'Fernando motos', '', NULL),
+(132, 'FZ50', 'Suzuki', 'Fz 50', 61, 'Blanco', 'Estella', '3114778595', NULL),
+(133, 'BDM29A', 'Honda', 'Eco 100', 19, 'Negro', 'Fernando Motos', '', NULL),
+(134, 'GWF52D', 'Kymco', 'Jetix 125', 29, 'Rojo', 'Tìo Manuel Carros', '', NULL),
+(135, 'FJY99C', 'Yamaha', 'Crypton 115', 13, 'Rojo', 'Oscar Arturo Gómez', '3132027991', NULL),
+(136, 'GJM09D', 'Yamaha', 'Crypton 115', 13, 'Negro', 'Harold Parra Gil', '', NULL),
+(137, 'DLE50C', 'Bajaj', 'Pulsar 180', 55, 'Verde', 'Wilson Cuellar', '', NULL),
+(138, 'FDV87F', 'Bajaj', 'Discover Str 125', 89, 'Rojo', 'Daniel Cruz', '', NULL),
+(139, 'RVO15F', 'Yamaha', 'Crypton Fi 115', 21, 'Negro', 'Jason xm', '3218560634', NULL),
+(140, 'FIL94H', 'Hero', 'Hunk 160', 90, 'Blanco', 'Refrigeradores', '', NULL),
+(141, 'FKT51G', 'Akt', 'Special R 110', 91, 'Negro', 'Jason Vecino', '3138075756', NULL),
+(142, 'JNE50B', 'Yamaha', 'Bws 100', 47, 'Negro', 'Fernando Motos', '', NULL),
+(143, 'PWW76E', 'Akt', 'Nkd 125', 9, 'Negro', 'Edison Hijo Gustavo.', '', NULL),
+(144, 'ZWW54C', 'Honda', 'Splendor Nxg 110', 92, 'Negro', 'David', '3124834753', NULL),
+(145, 'YKQ37G', 'Akt', 'Nkd 125', 9, 'Gris', 'Hijo Julian', '', NULL),
+(146, 'DQF75E', 'Yamaha', 'Bws 125', 51, 'Rojo', 'Helen', '3157973526', NULL),
+(147, 'JYU58E', 'Akt', 'Nkd 125', 9, 'Negro', 'Blanco motos', '', NULL),
+(148, 'OCJ06F', 'Keeway', 'Rks 125', 93, 'Negro', 'Sebastián Hugo', '3248255625', NULL),
+(149, 'fkh80c', 'Suzuki', 'Best 125', 40, 'Rojo', 'Hija Gustavo.', '', NULL),
+(150, 'RGG55F', 'Keeway', 'Rks 125', 93, 'GRIS', 'AMIGO MONO', 'N', NULL),
+(151, 'FYH24B', 'Yamaha', 'Bws 100', 47, 'Gris', 'Fernando Motos', '3205182584', NULL),
+(152, 'HTS34', 'Yamaha', 'V 80', 111, 'Negro', 'Nelson conductor', '', NULL),
+(153, 'FIJ55H', 'Bajaj', 'Boxer Bm 150', 37, 'Negro', 'NO SABO', '', NULL),
+(154, 'JFI01D', 'Honda', 'Invicta 150', 64, 'Negro', 'Pancho Delgado', '3165337076', NULL),
+(155, 'OLX91F', 'Bajaj', 'Boxer Ct 100', 60, 'Negro', 'Daniela Lopera Vargas', '3227569011', NULL),
+(156, 'BBY057', 'Honda', 'Civic 1600', 112, 'Azul', 'Rafael', '3175004040', NULL),
+(157, 'KART01', 'Vortex', 'GoKart 125', 113, 'Negro', 'Rafael', '3175004040', NULL),
+(158, 'ACI73D', 'Bajaj', 'Discover St 125', 35, 'Negro', 'Marìa', '3113956720', NULL),
+(159, 'HNZ21H', 'Yamaha', 'Nmax 155', 114, 'Negro', 'Desconocido', '', NULL),
+(160, 'KTA24D', 'Kawasaki', 'Z 250', 115, 'Blanco', 'Claudia Trujillo.', '3102641876', NULL),
+(161, 'LJV71D', 'Suzuki', 'Viva X 115', 73, 'Rojo', 'Oscar Molano', '3128356195', NULL),
+(162, 'FVZ45A', 'Yamaha', 'V 80', 111, 'Violeta', 'Blanco motos', '', NULL),
+(163, 'OXX27E', 'Keeway', 'target 125', 116, 'Rojo', 'Gente de paso', '0', NULL),
+(164, 'UUZ55F', 'Yamaha', 'Crypton Fi 115', 21, 'Negro', 'Mono David', '3208542603', NULL),
+(165, 'RLT70B', 'Honda', 'Eco 100', 19, 'Negro', 'William Rivera', '3228588433', NULL),
+(166, 'WillCam', 'Suzuki', 'Gs 125', 58, 'Negro', 'William Camilo', '3188052530', NULL),
+(167, 'GJV82D', 'Bajaj', 'Pulsar 135', 30, 'Negro', 'Ruben Darío Fajardo', '3125389436', NULL),
+(168, 'IGQ56C', 'Kymco', 'Agility Rs 125', 117, 'Rojo Negro', 'Fernando Motos', '', NULL),
+(169, 'CRYWIL', 'Yamaha', 'Crypton 110', 22, 'Rojo', 'Wilmer Jimenez Gómez', '3214361019', NULL),
+(170, 'HQI81H', 'Royal Enfield', 'Super Meteor 650', 118, 'Negro', 'Blanco motos', '', NULL),
+(171, 'AYH11A', 'Yamaha', 'V 80', 111, 'Negro', 'Maurucio Quintero', '3134558946', NULL),
+(172, 'HTS45', 'Suzuki', 'Best 125', 40, 'Rojo', 'Fanny Ayerbe', '3166205433', NULL),
+(173, 'wgp80d', 'Suzuki', 'Gs 125', 58, 'Negro', 'Brian', '3186359371', NULL),
+(174, 'SJX35C', 'Honda', 'Splendor Nxg 110', 92, 'Negro', 'Carlos Delgado', '3115351224', NULL),
+(175, 'nsx71g', 'Yamaha', 'Xtz 125', 119, 'Blanco', '@Yeison07', '3', NULL),
+(176, 'EUL14E', 'Honda', 'Cb 190', 96, 'Negro', 'Paola Feliang', '', NULL),
+(177, 'DSV16E', 'Bajaj', 'Pulsar 180', 55, 'Rojo', 'Henry Cruz', '', NULL),
+(178, 'NYS20A', 'Suzuki', 'Viva Fd 115', 120, 'Azul', 'Vecino', '', NULL),
+(179, 'NkdBoxer', 'Akt', 'Nkd 125', 9, 'Negro', 'Boxer Fusibles', '5', NULL),
+(180, 'NkdPorv', 'Akt', 'Nkd 125', 9, 'Negro', 'Préstamos', '', NULL),
+(181, 'fwi55a', 'Yamaha', 'Crypton 110', 22, 'Azul', 'Vecina', '3', NULL),
+(182, 'jyw84e', 'Bajaj', 'Discover 100', 11, 'Negro', 'Vecino Esquina', '', NULL),
+(183, 'AKJ90G', 'Suzuki', 'Gn 125', 48, 'Rojo', 'Marcos motos', '', NULL),
+(184, 'CYO43D', 'Bajaj', 'Discover 100', 11, 'Negro', 'Rocío', '3226072569', NULL),
+(185, 'LCV20C', 'Yamaha', 'Bws 125', 51, 'Rojo', 'Vecino', '', NULL),
+(186, 'XZE11E', 'Honda', 'Cb 110', 18, 'Negro', 'Marcos motos', '', NULL),
+(187, 'KKI46C', 'Honda', 'Splendor Nxg 110', 92, 'Blanco', 'Arnulfo pintor Jr.', '3222105723', NULL),
+(188, 'GXO57G', 'Victory', 'Life 125', 83, 'Gris', 'Vecino', '3112476776', NULL),
+(189, 'RLO82C', 'Kymco', 'Agiglity 125', 44, 'Azul', 'Vecino', '', NULL),
+(190, 'LKZ77B', 'Akt', 'Sl 125', 74, 'Rojo', 'Faiver Rojas', '3227637070', NULL),
+(191, 'OQO31F', 'Honda', 'Cb 110', 18, 'Negro', 'Vecina delgada', '', NULL),
+(192, 'EVO01', 'Akt', 'Evo 125', 78, 'Rojo', 'Lina Paola 8a', '', 1),
+(193, 'YKT16H', 'Bajaj', 'Boxer Ct 100', 60, 'Verde', 'Jordan @riggs99', '', 3),
+(194, 'XKZ53C', 'Bajaj', 'Ns 200', 49, 'Azul', 'Fernando Motos', '3214621632', 2),
+(195, 'FKG54G', 'Yamaha', 'Crypton 115', 13, 'Rojo', 'Fernando Motos', '3214621632', 2),
+(196, 'BIB71C', 'Honda', 'Cbf 150', 16, 'Negro', 'Oscar Molano', '3128356195', 4),
+(197, 'MGR32D', 'Suzuki', 'Gixxer 150', 121, 'Negro', 'Marcos Motos', '3146381494', 5),
+(198, 'TTR150', 'Akt', 'Ttr 150', 66, 'Negro', 'Vendo motos', '', 6),
+(199, 'YLA43G', 'Akt', 'Flex 125', 54, 'Gris', 'Claudia?', '', 7);
 
 --
 -- Indexes for dumped tables
@@ -3043,6 +3738,14 @@ ALTER TABLE `categorias_partes`
   ADD UNIQUE KEY `uk_categoria_nombre` (`nombre`);
 
 --
+-- Indexes for table `clientes`
+--
+ALTER TABLE `clientes`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_clientes_nombre` (`nombre`),
+  ADD KEY `idx_clientes_telefono` (`telefono`);
+
+--
 -- Indexes for table `compras_caso`
 --
 ALTER TABLE `compras_caso`
@@ -3050,6 +3753,16 @@ ALTER TABLE `compras_caso`
   ADD KEY `idx_compras_caso` (`caso_id`),
   ADD KEY `idx_compras_usuario` (`usuario_id`),
   ADD KEY `idx_compras_fecha` (`fecha`);
+
+--
+-- Indexes for table `compras_inventario`
+--
+ALTER TABLE `compras_inventario`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_compra_proveedor` (`proveedor_id`),
+  ADD KEY `idx_compra_usuario` (`usuario_id`),
+  ADD KEY `idx_compra_fecha` (`fecha_compra`),
+  ADD KEY `idx_compra_estado` (`estado`);
 
 --
 -- Indexes for table `cuentas_financieras`
@@ -3060,11 +3773,30 @@ ALTER TABLE `cuentas_financieras`
   ADD UNIQUE KEY `uq_cuenta_tipo` (`tipo`);
 
 --
+-- Indexes for table `detalle_compra_inventario`
+--
+ALTER TABLE `detalle_compra_inventario`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_detalle_compra` (`compra_id`),
+  ADD KEY `idx_detalle_parte` (`parte_id`);
+
+--
 -- Indexes for table `fabricante_repuesto`
 --
 ALTER TABLE `fabricante_repuesto`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `uk_fabricante_nombre` (`nombre`);
+
+--
+-- Indexes for table `financiacion_compras_caso`
+--
+ALTER TABLE `financiacion_compras_caso`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_fin_compra_movimiento` (`movimiento_id`),
+  ADD KEY `idx_fin_compra` (`compra_id`),
+  ADD KEY `idx_fin_origen` (`origen`),
+  ADD KEY `idx_fin_cuenta` (`cuenta_id`),
+  ADD KEY `idx_fin_usuario` (`usuario_id`);
 
 --
 -- Indexes for table `gastos`
@@ -3097,6 +3829,16 @@ ALTER TABLE `modelos_moto`
   ADD KEY `idx_cilindrada` (`cilindrada`);
 
 --
+-- Indexes for table `movimientos_credito_clientes`
+--
+ALTER TABLE `movimientos_credito_clientes`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_credito_token` (`token_operacion`),
+  ADD KEY `idx_credito_cliente` (`cliente_id`),
+  ADD KEY `idx_credito_caso` (`caso_id`),
+  ADD KEY `idx_credito_usuario` (`registrado_por`);
+
+--
 -- Indexes for table `movimientos_financieros`
 --
 ALTER TABLE `movimientos_financieros`
@@ -3115,7 +3857,8 @@ ALTER TABLE `movimientos_inventario`
   ADD KEY `idx_parte` (`parte_id`),
   ADD KEY `idx_usuario` (`usuario_id`),
   ADD KEY `idx_caso` (`caso_id`),
-  ADD KEY `idx_fecha` (`fecha`);
+  ADD KEY `idx_fecha` (`fecha`),
+  ADD KEY `idx_movimiento_detalle_compra` (`detalle_compra_id`);
 
 --
 -- Indexes for table `pagos_casos`
@@ -3126,6 +3869,28 @@ ALTER TABLE `pagos_casos`
   ADD KEY `idx_pago_caso` (`caso_id`,`fecha_pago`),
   ADD KEY `fk_pc_cuenta` (`cuenta_id`),
   ADD KEY `fk_pc_usuario` (`registrado_por`);
+
+--
+-- Indexes for table `pagos_compra_inventario`
+--
+ALTER TABLE `pagos_compra_inventario`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_pago_movimiento_financiero` (`movimiento_financiero_id`),
+  ADD KEY `idx_pago_compra` (`compra_id`),
+  ADD KEY `idx_pago_cuenta` (`cuenta_id`),
+  ADD KEY `idx_pago_usuario` (`usuario_id`),
+  ADD KEY `idx_pago_fecha` (`fecha_pago`);
+
+--
+-- Indexes for table `pagos_obligaciones_compras`
+--
+ALTER TABLE `pagos_obligaciones_compras`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_pago_obligacion_movimiento` (`movimiento_id`),
+  ADD KEY `idx_pago_obligacion` (`financiacion_id`),
+  ADD KEY `idx_pago_obligacion_cuenta` (`cuenta_id`),
+  ADD KEY `idx_pago_obligacion_usuario` (`usuario_id`),
+  ADD KEY `idx_pago_obligacion_fecha` (`fecha_pago`);
 
 --
 -- Indexes for table `partes`
@@ -3150,6 +3915,14 @@ ALTER TABLE `pendientes`
   ADD KEY `caso_origen_id` (`caso_origen_id`),
   ADD KEY `caso_resuelto_id` (`caso_resuelto_id`),
   ADD KEY `usuario_id` (`usuario_id`);
+
+--
+-- Indexes for table `proveedores`
+--
+ALTER TABLE `proveedores`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_proveedores_nombre` (`nombre`),
+  ADD KEY `idx_proveedores_activo` (`activo`);
 
 --
 -- Indexes for table `reaperturas_caso`
@@ -3199,7 +3972,8 @@ ALTER TABLE `usuarios`
 ALTER TABLE `vehiculos`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `placa` (`placa`),
-  ADD KEY `idx_modelo_moto` (`modelo_moto_id`);
+  ADD KEY `idx_modelo_moto` (`modelo_moto_id`),
+  ADD KEY `idx_vehiculos_cliente` (`cliente_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -3215,19 +3989,19 @@ ALTER TABLE `aplicacion_parte`
 -- AUTO_INCREMENT for table `avances`
 --
 ALTER TABLE `avances`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=792;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=892;
 
 --
 -- AUTO_INCREMENT for table `casos`
 --
 ALTER TABLE `casos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=251;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=285;
 
 --
 -- AUTO_INCREMENT for table `caso_repuestos`
 --
 ALTER TABLE `caso_repuestos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=136;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=169;
 
 --
 -- AUTO_INCREMENT for table `categorias_partes`
@@ -3236,10 +4010,22 @@ ALTER TABLE `categorias_partes`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
+-- AUTO_INCREMENT for table `clientes`
+--
+ALTER TABLE `clientes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
 -- AUTO_INCREMENT for table `compras_caso`
 --
 ALTER TABLE `compras_caso`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=139;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=222;
+
+--
+-- AUTO_INCREMENT for table `compras_inventario`
+--
+ALTER TABLE `compras_inventario`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `cuentas_financieras`
@@ -3248,16 +4034,28 @@ ALTER TABLE `cuentas_financieras`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
+-- AUTO_INCREMENT for table `detalle_compra_inventario`
+--
+ALTER TABLE `detalle_compra_inventario`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
 -- AUTO_INCREMENT for table `fabricante_repuesto`
 --
 ALTER TABLE `fabricante_repuesto`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
 
 --
+-- AUTO_INCREMENT for table `financiacion_compras_caso`
+--
+ALTER TABLE `financiacion_compras_caso`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=74;
+
+--
 -- AUTO_INCREMENT for table `gastos`
 --
 ALTER TABLE `gastos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `marcas_moto`
@@ -3269,37 +4067,61 @@ ALTER TABLE `marcas_moto`
 -- AUTO_INCREMENT for table `modelos_moto`
 --
 ALTER TABLE `modelos_moto`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=122;
+
+--
+-- AUTO_INCREMENT for table `movimientos_credito_clientes`
+--
+ALTER TABLE `movimientos_credito_clientes`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `movimientos_financieros`
 --
 ALTER TABLE `movimientos_financieros`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
 
 --
 -- AUTO_INCREMENT for table `movimientos_inventario`
 --
 ALTER TABLE `movimientos_inventario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=275;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=321;
 
 --
 -- AUTO_INCREMENT for table `pagos_casos`
 --
 ALTER TABLE `pagos_casos`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+
+--
+-- AUTO_INCREMENT for table `pagos_compra_inventario`
+--
+ALTER TABLE `pagos_compra_inventario`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `pagos_obligaciones_compras`
+--
+ALTER TABLE `pagos_obligaciones_compras`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `partes`
 --
 ALTER TABLE `partes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=188;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=197;
 
 --
 -- AUTO_INCREMENT for table `pendientes`
 --
 ALTER TABLE `pendientes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+
+--
+-- AUTO_INCREMENT for table `proveedores`
+--
+ALTER TABLE `proveedores`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `reaperturas_caso`
@@ -3311,7 +4133,7 @@ ALTER TABLE `reaperturas_caso`
 -- AUTO_INCREMENT for table `sesiones_trabajo`
 --
 ALTER TABLE `sesiones_trabajo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=343;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=376;
 
 --
 -- AUTO_INCREMENT for table `tipos_moto`
@@ -3329,13 +4151,13 @@ ALTER TABLE `transferencias_financieras`
 -- AUTO_INCREMENT for table `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `vehiculos`
 --
 ALTER TABLE `vehiculos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=185;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=200;
 
 --
 -- Constraints for dumped tables
@@ -3378,6 +4200,29 @@ ALTER TABLE `compras_caso`
   ADD CONSTRAINT `fk_compras_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`);
 
 --
+-- Constraints for table `compras_inventario`
+--
+ALTER TABLE `compras_inventario`
+  ADD CONSTRAINT `fk_compra_proveedor` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`),
+  ADD CONSTRAINT `fk_compra_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`);
+
+--
+-- Constraints for table `detalle_compra_inventario`
+--
+ALTER TABLE `detalle_compra_inventario`
+  ADD CONSTRAINT `fk_detalle_compra` FOREIGN KEY (`compra_id`) REFERENCES `compras_inventario` (`id`),
+  ADD CONSTRAINT `fk_detalle_parte` FOREIGN KEY (`parte_id`) REFERENCES `partes` (`id`);
+
+--
+-- Constraints for table `financiacion_compras_caso`
+--
+ALTER TABLE `financiacion_compras_caso`
+  ADD CONSTRAINT `fk_fin_compra_compra` FOREIGN KEY (`compra_id`) REFERENCES `compras_caso` (`id`),
+  ADD CONSTRAINT `fk_fin_compra_cuenta` FOREIGN KEY (`cuenta_id`) REFERENCES `cuentas_financieras` (`id`),
+  ADD CONSTRAINT `fk_fin_compra_movimiento` FOREIGN KEY (`movimiento_id`) REFERENCES `movimientos_financieros` (`id`),
+  ADD CONSTRAINT `fk_fin_compra_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`);
+
+--
 -- Constraints for table `gastos`
 --
 ALTER TABLE `gastos`
@@ -3392,6 +4237,14 @@ ALTER TABLE `modelos_moto`
   ADD CONSTRAINT `fk_modelo_tipo` FOREIGN KEY (`tipo_moto_id`) REFERENCES `tipos_moto` (`id`) ON UPDATE CASCADE;
 
 --
+-- Constraints for table `movimientos_credito_clientes`
+--
+ALTER TABLE `movimientos_credito_clientes`
+  ADD CONSTRAINT `fk_credito_caso` FOREIGN KEY (`caso_id`) REFERENCES `casos` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_credito_cliente` FOREIGN KEY (`cliente_id`) REFERENCES `clientes` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_credito_usuario` FOREIGN KEY (`registrado_por`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE;
+
+--
 -- Constraints for table `movimientos_financieros`
 --
 ALTER TABLE `movimientos_financieros`
@@ -3404,6 +4257,7 @@ ALTER TABLE `movimientos_financieros`
 --
 ALTER TABLE `movimientos_inventario`
   ADD CONSTRAINT `fk_movimiento_caso` FOREIGN KEY (`caso_id`) REFERENCES `casos` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_movimiento_detalle_compra` FOREIGN KEY (`detalle_compra_id`) REFERENCES `detalle_compra_inventario` (`id`),
   ADD CONSTRAINT `fk_movimiento_parte` FOREIGN KEY (`parte_id`) REFERENCES `partes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_movimiento_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE;
 
@@ -3415,6 +4269,24 @@ ALTER TABLE `pagos_casos`
   ADD CONSTRAINT `fk_pc_cuenta` FOREIGN KEY (`cuenta_id`) REFERENCES `cuentas_financieras` (`id`),
   ADD CONSTRAINT `fk_pc_movimiento` FOREIGN KEY (`movimiento_id`) REFERENCES `movimientos_financieros` (`id`),
   ADD CONSTRAINT `fk_pc_usuario` FOREIGN KEY (`registrado_por`) REFERENCES `usuarios` (`id`);
+
+--
+-- Constraints for table `pagos_compra_inventario`
+--
+ALTER TABLE `pagos_compra_inventario`
+  ADD CONSTRAINT `fk_pago_compra` FOREIGN KEY (`compra_id`) REFERENCES `compras_inventario` (`id`),
+  ADD CONSTRAINT `fk_pago_cuenta` FOREIGN KEY (`cuenta_id`) REFERENCES `cuentas_financieras` (`id`),
+  ADD CONSTRAINT `fk_pago_movimiento_financiero` FOREIGN KEY (`movimiento_financiero_id`) REFERENCES `movimientos_financieros` (`id`),
+  ADD CONSTRAINT `fk_pago_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`);
+
+--
+-- Constraints for table `pagos_obligaciones_compras`
+--
+ALTER TABLE `pagos_obligaciones_compras`
+  ADD CONSTRAINT `fk_pago_obligacion_cuenta` FOREIGN KEY (`cuenta_id`) REFERENCES `cuentas_financieras` (`id`),
+  ADD CONSTRAINT `fk_pago_obligacion_financiacion` FOREIGN KEY (`financiacion_id`) REFERENCES `financiacion_compras_caso` (`id`),
+  ADD CONSTRAINT `fk_pago_obligacion_movimiento` FOREIGN KEY (`movimiento_id`) REFERENCES `movimientos_financieros` (`id`),
+  ADD CONSTRAINT `fk_pago_obligacion_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`);
 
 --
 -- Constraints for table `partes`
@@ -3461,7 +4333,8 @@ ALTER TABLE `transferencias_financieras`
 -- Constraints for table `vehiculos`
 --
 ALTER TABLE `vehiculos`
-  ADD CONSTRAINT `fk_vehiculo_modelo` FOREIGN KEY (`modelo_moto_id`) REFERENCES `modelos_moto` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_vehiculo_modelo` FOREIGN KEY (`modelo_moto_id`) REFERENCES `modelos_moto` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_vehiculos_cliente` FOREIGN KEY (`cliente_id`) REFERENCES `clientes` (`id`) ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
