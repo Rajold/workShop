@@ -17,106 +17,131 @@
   <link rel="stylesheet" href="bootstrap/icons/bootstrap-icons.min.css">
 </head>
 
+
 <body>
 
+  <div class="app-layout">
 
+    <aside class="app-sidebar">
 
-  <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-sticky">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#">Taller</a>
-      <div class="collapse navbar-collapse">
-        <ul class="navbar-nav me-auto">
-          <?php if (!empty($_SESSION['user_id'])): ?>
-            <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin'): ?>
-              <li class="nav-item"><a class="nav-link" href="index.php?controller=admin&action=dashboard"><i class="bi bi-emoji-sunglasses"></i>Admin</a></li>
-            <?php endif; ?>
-            <li class="nav-item"><a class="nav-link" href="index.php?controller=mechanic&action=dashboard"><i class="bi bi-tools"></i>Taller</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.php?controller=report&action=form"><i class="bi bi-file-earmark-text"></i>Reportes</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.php?controller=inventory&action=index"><i class="bi bi-box-seam"></i> Inventario</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.php?controller=modelo_moto&action=index"><i class="bi bi-scooter"></i> Motocicletas</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.php?controller=expense&action=index"> <i class="bi bi-cash-coin"></i><i class="bi bi-hand-thumbs-down"></i> Gastos</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.php?controller=finance&action=index"> <i class="bi bi-cash-coin"></i><i class="bi bi-hand-thumbs-up"></i>Caja</a></li>
-          <?php endif; ?>
-        </ul>
-        <ul class="navbar-nav">
-          <?php if (!empty($_SESSION['user_id'])): ?>
-            <li class="nav-item"><span class="nav-link">Logueado como: <?= htmlspecialchars($_SESSION['user_name']) ?></span></li>
-            <li class="nav-item"><a class="nav-link" href="index.php?controller=auth&action=logout">Cerrar sesión</a></li>
-          <?php endif; ?>
-        </ul>
+      <div class="sidebar-brand">
+        <a href="index.php?controller=mechanic&action=dashboard">
+          WorkShop
+        </a>
       </div>
-    </div>
-  </nav>
 
-  <?php if (!empty($_SESSION['success'])): ?>
+      <?php if (!empty($_SESSION['user_id'])): ?>
 
-    <div class="alert alert-success alert-dismissible fade show">
+        <?php $activeController = $_GET['controller'] ?? ''; ?>
 
-      <?= htmlspecialchars($_SESSION['success']) ?>
+        <nav class="sidebar-nav">
 
-      <button
-        type="button"
-        class="btn-close"
-        data-bs-dismiss="alert"></button>
+          <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+            <div class="sidebar-section">
 
-    </div>
+              <span class="sidebar-section-title">
+                ADMINISTRACIÓN
+              </span>
 
-    <?php unset($_SESSION['success']); ?>
+              <a href="index.php?controller=admin&action=dashboard"
+                class="<?= $activeController === 'admin' ? 'active' : '' ?>">
+                <i class="bi bi-speedometer2"></i>
+                <span>Admin</span>
+              </a>
 
-  <?php endif; ?>
+              <a href="index.php?controller=finance&action=index"
+                class="<?= $activeController === 'finance' ? 'active' : '' ?>">
+                <i class="bi bi-bank"></i>
+                <span>Caja y bancos</span>
+              </a>
+
+            </div>
+          <?php endif; ?>
+
+          <div class="sidebar-section">
+
+            <span class="sidebar-section-title">
+              OPERACIONES
+            </span>
+
+            <a href="index.php?controller=mechanic&action=dashboard"
+              class="<?= $activeController === 'mechanic' ? 'active' : '' ?>">
+              <i class="bi bi-tools"></i>
+              <span>Taller</span>
+            </a>
+
+            <a href="index.php?controller=inventory&action=index"
+              class="<?= $activeController === 'inventory' ? 'active' : '' ?>">
+              <i class="bi bi-box-seam"></i>
+              <span>Inventario</span>
+            </a>
+
+            <a href="index.php?controller=modelo_moto&action=index"
+              class="<?= $activeController === 'modelo_moto' ? 'active' : '' ?>">
+              <i class="bi bi-scooter"></i>
+              <span>Motocicletas</span>
+            </a>
+
+            <a href="index.php?controller=expense&action=index"
+              class="<?= $activeController === 'expense' ? 'active' : '' ?>">
+              <i class="bi bi-cash-coin"></i>
+              <span>Gastos</span>
+            </a>
+
+            <a href="index.php?controller=report&action=form"
+              class="<?= $activeController === 'report' ? 'active' : '' ?>">
+              <i class="bi bi-file-earmark-text"></i>
+              <span>Reportes</span>
+            </a>
+
+          </div>
+
+        </nav>
 
 
-  <?php if (!empty($_SESSION['error'])): ?>
 
-    <div class="alert alert-danger alert-dismissible fade show">
+        <div class="sidebar-user">
 
-      <?= htmlspecialchars($_SESSION['error']) ?>
+          <?php
+          $userName = $_SESSION['user_name'] ?? 'Usuario';
+          $userRole = $_SESSION['user_role'] ?? '';
+          $userInitials = strtoupper(substr(trim($userName), 0, 1));
+          $roleLabel = $userRole === 'admin' ? 'Administrador' : 'Mecánico';
+          ?>
 
-      <button
-        type="button"
-        class="btn-close"
-        data-bs-dismiss="alert"></button>
+          <div class="sidebar-user-profile">
 
-    </div>
+            <div class="sidebar-user-avatar">
+              <?= htmlspecialchars($userInitials, ENT_QUOTES, 'UTF-8') ?>
+            </div>
 
-    <?php unset($_SESSION['error']); ?>
+            <div class="sidebar-user-info">
+              <strong>
+                <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?>
+              </strong>
 
-  <?php endif; ?>
+              <small>
+                <?= htmlspecialchars($roleLabel, ENT_QUOTES, 'UTF-8') ?>
+              </small>
+            </div>
+
+          </div>
+
+          <a class="sidebar-logout"
+            href="index.php?controller=auth&action=logout">
+
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Cerrar sesión</span>
+
+          </a>
+
+        </div>
 
 
-  <?php if (!empty($_SESSION['warning'])): ?>
+      <?php endif; ?>
 
-    <div class="alert alert-warning alert-dismissible fade show">
+    </aside>
 
-      <?= htmlspecialchars($_SESSION['warning']) ?>
+    <main class="app-main">
 
-      <button
-        type="button"
-        class="btn-close"
-        data-bs-dismiss="alert"></button>
-
-    </div>
-
-    <?php unset($_SESSION['warning']); ?>
-
-  <?php endif; ?>
-
-
-  <?php if (!empty($_SESSION['info'])): ?>
-
-    <div class="alert alert-info alert-dismissible fade show">
-
-      <?= htmlspecialchars($_SESSION['info']) ?>
-
-      <button
-        type="button"
-        class="btn-close"
-        data-bs-dismiss="alert"></button>
-
-    </div>
-
-    <?php unset($_SESSION['info']); ?>
-
-  <?php endif; ?>
-
-  <div class="container mt-4">
+      <div class="container-fluid mt-4">
