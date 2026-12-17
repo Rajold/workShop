@@ -3634,24 +3634,31 @@
 <?php endif; ?>
 
 <script>
-    (function() {
-        function ubicarModalNuevoCaso() {
-            const modal = document.getElementById('modalNuevoCaso');
+   (function() {
+    function ubicarModales() {
+        const modales = [
+            'modalNuevoCaso',
+            'modalEditarVehiculo'
+        ];
+
+        modales.forEach(function(id) {
+            const modal = document.getElementById(id);
 
             if (modal && modal.parentElement !== document.body) {
                 document.body.appendChild(modal);
             }
-        }
+        });
+    }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener(
-                'DOMContentLoaded',
-                ubicarModalNuevoCaso
-            );
-        } else {
-            ubicarModalNuevoCaso();
-        }
-    })();
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            ubicarModales
+        );
+    } else {
+        ubicarModales();
+    }
+})();
 </script>
 
 
